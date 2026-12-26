@@ -356,7 +356,7 @@ document.getElementById('q').addEventListener('input', e => {
 // Individual entries
 const article = (e, { back, extra = '', after = '' }) => page(e.out, {
   title: e.title, description: e.description,
-  body: `<article>
+  body: `<article${e.out.startsWith('blog/') ? ' class="blog-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}">${back[1]}</a></p>` : ''}
 <h1>${esc(e.title)}</h1>
 ${day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
