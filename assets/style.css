@@ -691,3 +691,12 @@ html::-webkit-scrollbar{
 .library .cats a[aria-current="page"]:hover svg{
   color:inherit;
 }
+
+
+/* Reduce the gap between the share controls and the introductory summary */
+.blog-article>.share-page{
+  margin-bottom:.45em;
+}
+.blog-article>.lead{
+  margin-top:.45em;
+}
