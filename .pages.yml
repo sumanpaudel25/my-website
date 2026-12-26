@@ -46,6 +46,7 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date }
+      - { name: author, label: Author name, type: string, default: "Er. Suman Paudel", description: "Shown with the article date. Defaults to Er. Suman Paudel; change it when another author writes the article." }
       - { name: description, label: Summary, type: text, description: One line shown in lists. }
       - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Article, type: rich-text, options: { media: images } }
