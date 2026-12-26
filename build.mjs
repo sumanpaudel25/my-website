@@ -436,6 +436,7 @@ ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidd
 <h1>${esc(e.title)}</h1>
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
+<div class="share-page" aria-label="Share this page"><span class="share-label">Share this page</span><div class="share-icons"><a class="share-action facebook" data-share="facebook" href="#" aria-label="Share on Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a class="share-action messenger" data-share="messenger" href="#" aria-label="Share on Messenger" title="Messenger"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a><a class="share-action x-twitter" data-share="x" href="#" aria-label="Share on X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a class="share-action linkedin" data-share="linkedin" href="#" aria-label="Share on LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a class="share-action whatsapp" data-share="whatsapp" href="#" aria-label="Share on WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><a class="share-action telegram" data-share="telegram" href="#" aria-label="Share on Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a><button class="share-action copy-page-url" data-share="copy" type="button" aria-label="Copy page URL" title="Copy page URL"><i class="fa-solid fa-link" aria-hidden="true"></i></button></div><span class="share-feedback" aria-live="polite"></span></div>
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
 ${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
@@ -450,6 +451,42 @@ const article = (e, options) => page(e.out, {
   title: e.title, description: e.description,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
+(() => {
+  const shareUrl = window.location.href;
+  const shareTitle = document.title;
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedText = encodeURIComponent(shareTitle + " " + shareUrl);
+  const destinations = {
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    messenger: `https://www.facebook.com/dialog/send?link=${encodedUrl}`,
+    x: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(shareTitle)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    whatsapp: `https://api.whatsapp.com/send?text=${encodedText}`,
+    telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(shareTitle)}`
+  };
+  document.querySelectorAll("[data-share]").forEach(control => {
+    const service = control.dataset.share;
+    if (service !== "copy") {
+      control.href = destinations[service] || "#";
+      control.target = "_blank";
+      control.rel = "noopener noreferrer";
+      if (service === "messenger") control.addEventListener("click", event => {
+        if (navigator.share) { event.preventDefault(); navigator.share({title: shareTitle, url: shareUrl}).catch(() => {}); }
+      });
+      return;
+    }
+    control.addEventListener("click", async () => {
+      const feedback = control.closest(".share-page").querySelector(".share-feedback");
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(shareUrl);
+        else { const field = document.createElement("textarea"); field.value = shareUrl; field.style.position = "fixed"; field.style.opacity = "0"; document.body.appendChild(field); field.select(); const copied = document.execCommand("copy"); field.remove(); if (!copied) throw new Error("Copy failed"); }
+        feedback.textContent = "Page URL copied!";
+      } catch { feedback.textContent = "Unable to copy. Please copy the address bar URL."; }
+    });
+  });
+})();
+</script>
+<script>
 window.MathJax = {
   tex: {
     inlineMath: [['\\\\(', '\\\\)']],
