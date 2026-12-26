@@ -27,9 +27,10 @@ content:
       - { name: category, label: Category, type: reference, required: true, options: { collection: categories, value: "{basename}", label: "{fields.title}", search: fields.title } }
       - { name: description, label: Short description, type: text, description: One line shown in lists. }
       - { name: date, label: Date, type: date, description: Newest items show first. }
+      - { name: image, label: Cover image, type: image, options: { media: images }, description: "Upload or select a cover image. To paste from your clipboard, use Ctrl+V in Notes below (or drag and drop it there), then select the uploaded image here." }
       - { name: file, label: File to download, type: file, options: { media: files }, description: Adds a Download button. }
       - { name: link, label: External link, type: string, description: "Use a full https:// address for external sites or a site-relative path such as /tools/isolated-footing/ for tools hosted on this website." }
-      - { name: body, label: Notes, type: rich-text, options: { media: images } }
+      - { name: body, label: Notes, type: rich-text, options: { media: images }, description: "You can paste images with Ctrl+V or drag and drop them here. After upload, choose the same image in Cover image above if you want it displayed as the page cover." }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: blog
@@ -48,8 +49,8 @@ content:
       - { name: date, label: Date, type: date }
       - { name: author, label: Author name, type: string, default: "Er. Suman Paudel", description: "Shown with the article date. Defaults to Er. Suman Paudel; change it when another author writes the article." }
       - { name: description, label: Summary, type: text, description: One line shown in lists. }
-      - { name: image, label: Cover image, type: image, options: { media: images } }
-      - { name: body, label: Article, type: rich-text, options: { media: images } }
+      - { name: image, label: Cover image, type: image, options: { media: images }, description: "Upload or select a cover image. To paste from your clipboard, use Ctrl+V in the Article editor below (or drag and drop it there), then select the uploaded image here." }
+      - { name: body, label: Article, type: rich-text, options: { media: images }, description: "You can paste images with Ctrl+V or drag and drop them here. After upload, choose the same image in Cover image above if you want it displayed as the article cover." }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: pages
