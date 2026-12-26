@@ -538,12 +538,6 @@ main.wrap{flex:1 0 auto}
 @media(max-width:480px){.share-page{gap:8px 10px}.share-icons{gap:6px}.share-action{width:32px;height:32px}}
 
 
-/* About page: compact circular portrait beside the biography on desktop */
-.about-content{display:flex;align-items:flex-start;gap:clamp(22px,4vw,42px);max-width:58rem;margin:22px auto 0}
-.about-photo{width:clamp(112px,16vw,176px);height:clamp(112px,16vw,176px);flex:0 0 auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center;box-shadow:0 8px 24px rgba(20,36,58,.12)}
-.about-content .prose{flex:1;min-width:0;margin-top:0}
-@media(max-width:760px){.about-content{flex-direction:column;align-items:center;gap:16px;margin-top:18px}.about-photo{width:116px;height:116px}.about-content .prose{width:100%}}
-
 /* Match individual resource and blog summaries to the full article content width */
 .blog-article>.lead{
   max-width:none;
@@ -826,12 +820,18 @@ html::-webkit-scrollbar{
 }
 @media(prefers-reduced-motion:reduce){.resource-library .item{transition:none}}
 
-/* About page: intro line and contact links */
-.about-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:58rem;margin:-.6em auto 0;padding-bottom:22px;border-bottom:1px solid var(--rule)}
-.about-intro p{margin:0;font-size:1.15rem;font-weight:600;color:var(--soft)}
-.about-intro .button i{margin-left:6px;font-size:.85em}
-.about-content .prose>:first-child{margin-top:0}
-.about-content .prose h2{margin:1.5em 0 .4em;font-size:1.25rem}
+/* About page: name and role with the portrait on the right (below the name on phones), then contact links */
+.about-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name photo" "role photo";grid-template-rows:auto auto;align-content:center;column-gap:32px;max-width:58rem;margin:0 auto;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.about-head h1{grid-area:name;align-self:end;margin:0;font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.12;letter-spacing:-.04em}
+.about-head p{grid-area:role;align-self:start;margin:10px 0 0;font-size:1.15rem;font-weight:600;color:var(--soft)}
+.about-photo{grid-area:photo;align-self:center;width:176px;height:176px;border-radius:50%;object-fit:cover;box-shadow:0 8px 24px rgba(20,36,58,.12)}
+.about-prose{max-width:58rem;margin:24px auto 0}
+.about-prose>:first-child{margin-top:0}
+@media(max-width:760px){
+  .about-head{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "photo" "role";justify-items:center;text-align:center}
+  .about-photo{width:148px;height:148px;margin-top:18px}
+  .about-head p{margin-top:14px}
+}
 .contact{max-width:58rem;margin:40px auto 0;padding-top:8px;border-top:1px solid var(--rule);scroll-margin-top:90px}
 .contact h2{margin:.9em 0 .8em}
 .contact ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:0;padding:0;list-style:none}

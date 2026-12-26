@@ -17,18 +17,10 @@ Namaste! I’m Suman, a civil engineer who enjoys turning ideas and drawings int
 
 I completed my Bachelor’s degree in Civil Engineering at **Purwanchal Campus, Dharan**, under the Institute of Engineering (IOE).
 
-## Design and analysis
-
 After graduating, I worked on a range of residential and commercial buildings, covering design, drafting, 3D modelling and structural analysis. That work taught me how much a good building depends on clear drawings and careful calculation.
-
-## Teaching
 
 I also spent about three years as a **Lecturer at a CTEVT college**. Explaining engineering to students sharpened my own understanding of the basics, and it is a big part of why I like sharing what I know.
 
-## What I do now
-
 For the last two years I have been working as a **Billing Engineer at a hydropower company**, where accuracy in quantities, rates and documentation matters every day.
-
-## Why this website
 
 This is where I share resources, tools and notes that I find useful, for students, fresh graduates and fellow engineers. If you have a question, a suggestion or a project to discuss, I would be glad to hear from you.
