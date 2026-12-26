@@ -5,11 +5,10 @@ description: >-
   Design single or multiple sloped/flat isolated column footings to IS 456:2000.
   Includes axial load and biaxial moments, soil-pressure and structural checks,
   reinforcement, anchorage, drawings, schedules, PDF and Excel outputs.
+image: /images/image-5.png
 link: /tools/isolated-footing/
 draft: false
 ---
-![image.png](/images/image-5.png)
-
 An interactive reinforced-concrete footing design tool for centrally located columns supported on individual pad footings. It can assess both **flat-bottomed and sloped isolated footings** and is intended to help with preliminary proportioning, reinforcement design and preparation of calculation reports.
 
 ## Key features
