@@ -3,7 +3,7 @@ title: "Concrete Quality Control on Site: A Practical Guide for Civil Engineers"
 date: 2026-12-26
 author: Er. Suman Paudel
 description: "A practical site guide to checking materials, batching, workability, placing, compaction, curing and concrete test records—before small mistakes become expensive defects."
-image: https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=85
+imageUrl: https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=85
 draft: false
 ---
 

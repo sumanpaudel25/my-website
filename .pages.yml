@@ -49,7 +49,8 @@ content:
       - { name: date, label: Date, type: date }
       - { name: author, label: Author name, type: string, default: "Er. Suman Paudel", description: "Shown with the article date. Defaults to Er. Suman Paudel; change it when another author writes the article." }
       - { name: description, label: Summary, type: text, description: One line shown in lists. }
-      - { name: image, label: Cover image, type: image, options: { media: images }, description: "Upload or select a cover image. To paste from your clipboard, use Ctrl+V in the Article editor below (or drag and drop it there), then select the uploaded image here." }
+      - { name: image, label: Cover image (upload), type: image, options: { media: images }, description: "Upload or select a picture from this site. It is used instead of the web link below." }
+      - { name: imageUrl, label: Cover image (web link), type: string, description: "Or paste a full https:// picture address. Used only when no picture is uploaded above." }
       - { name: body, label: Article, type: rich-text, options: { media: images }, description: "You can paste images with Ctrl+V or drag and drop them here. After upload, choose the same image in Cover image above if you want it displayed as the article cover." }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 

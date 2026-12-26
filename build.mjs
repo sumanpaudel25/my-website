@@ -31,6 +31,8 @@ function collection(dir, rootLevel = false) {
       const slug = f.slice(0, -3)
       return {
         ...data,
+        // An uploaded cover wins over a pasted web link
+        image: data.image || data.imageUrl,
         title: data.title || slug.replace(/-/g, ' '),
         url: rootLevel ? `/${encodeURI(slug)}` : `/${dir}/${encodeURI(slug)}`,
         out: rootLevel ? `${slug}.html` : `${dir}/${slug}.html`,

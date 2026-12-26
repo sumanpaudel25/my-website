@@ -3,7 +3,7 @@ title: "Hill Road Construction: Cut-Slope Stability, Drainage and Practical Site
 date: 2026-12-26
 author: Er. Suman Paudel
 description: "How to plan and supervise hill-road excavation by understanding ground conditions, slope geometry, surface drainage, protection measures and monsoon risks."
-image: https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85
+imageUrl: https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85
 draft: false
 ---
 

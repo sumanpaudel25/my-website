@@ -3,7 +3,7 @@ title: "Reinforcement Detailing and Bar Bending Schedules: From Drawing to Site"
 date: 2026-12-26
 author: Er. Suman Paudel
 description: "A practical workflow for reading reinforcement drawings, checking laps and anchorage, preparing a bar bending schedule, estimating steel and reducing site wastage."
-image: https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=85
+imageUrl: https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=85
 draft: false
 ---
 
@@ -61,25 +61,19 @@ For a regularly spaced layer, the number of bars is generally determined from th
 
 A commonly used theoretical estimate for the mass of a reinforcing bar is:
 
-\[
-w = \frac{d^2}{162}
-\]
+**w = d² / 162**
 
 where:
-- \(w\) = approximate mass in kg/m
-- \(d\) = nominal bar diameter in mm
+- *w* = approximate mass in kg/m
+- *d* = nominal bar diameter in mm
 
 For a 16 mm bar:
 
-\[
-w = \frac{16^2}{162} \approx 1.58\;\text{kg/m}
-\]
+**w = 16² / 162 ≈ 1.58 kg/m**
 
 If the scheduled total length is 120 m, the approximate theoretical mass is:
 
-\[
-120 \times 1.58 \approx 189.6\;\text{kg}
-\]
+**120 × 1.58 ≈ 189.6 kg**
 
 This is a useful estimating check. For contractual measurement and procurement, follow the applicable standard, supplier documentation and project measurement rules.
 

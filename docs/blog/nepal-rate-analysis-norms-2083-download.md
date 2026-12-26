@@ -3,7 +3,7 @@ title: "Nepal Rate Analysis Norms 2083 – PDF Downloads"
 date: 2026-12-26
 author: Er. Suman Paudel
 description: "Download Nepal's 2083 rate-analysis norms for building, road and bridge, irrigation, water supply and sewerage, and trail bridge works."
-image: https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=85
+imageUrl: https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=85
 draft: false
 ---
 

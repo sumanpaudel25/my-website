@@ -3,7 +3,7 @@ title: "Download and Install AutoCAD on Windows 11: A Safe, Official Guide"
 date: 2025-09-21
 author: Suman Paudel
 description: "A practical guide to getting AutoCAD on Windows 11 through Autodesk, understanding older-version availability, and completing a safe installation without modified or cracked files."
-image: https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-WhatsNew/images/GUID-320D3460-642D-442B-943A-E93B6BFAC583.png
+imageUrl: https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-WhatsNew/images/GUID-320D3460-642D-442B-943A-E93B6BFAC583.png
 draft: false
 ---
 
