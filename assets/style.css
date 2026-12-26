@@ -477,6 +477,6 @@ main.wrap{flex:1 0 auto}
 }
 
 
-/* Wider content area for individual resource pages */
-.resource-article{max-width:72rem}
+/* Comfortable content width for individual resource pages */
+.resource-article{max-width:66rem}
 @media(max-width:760px){.resource-article{max-width:100%}}
