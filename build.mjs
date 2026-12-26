@@ -204,7 +204,7 @@ page('index.html', {
 <figure class="visual">${visual}</figure>
 <div class="columns">
   <section>
-    <h2>Recently added</h2>
+    <h2>Recently Added Resources</h2>
     ${resources.length ? list(resources.slice(0, 5), r => groupOf(r) === OTHER ? '' : groupOf(r).name) : '<p>The first files are on the way.</p>'}
   </section>
   ${posts.length ? `<section><h2>From the blog</h2>${list(posts.slice(0, 3), p => day(p.date))}</section>` : ''}
