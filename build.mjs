@@ -348,7 +348,7 @@ const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' 
   <div>
     <h2>${esc(p.title)}</h2>
     ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-    <p class="tags">${day(p.date) ? `<span>${day(p.date)}</span>` : ''}<span>By ${esc(authorOf(p))}</span><span>${minutes(p)} min read</span></p>
+    <p class="tags">${day(p.date) ? `<span>${day(p.date)}</span>` : ''}<span>${minutes(p)} min read</span></p>
   </div>
   <a class="post-card-link" href="${p.url}" aria-label="Read article: ${esc(p.title)}"></a>
 </li>`
