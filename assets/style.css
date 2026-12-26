@@ -525,3 +525,14 @@ main.wrap{flex:1 0 auto}
     min-width:0;
   }
 }
+
+
+/* Social sharing controls on individual blog and resource pages */
+.share-page{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:-.8em 0 1.6em;padding:0}
+.share-label{font-size:.88rem;font-weight:700;color:var(--soft);white-space:nowrap}
+.share-icons{display:flex;align-items:center;gap:8px}
+.share-action{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;background:var(--tint);color:var(--blue);font-size:1rem;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.share-action:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}
+.share-action:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.share-feedback{font-size:.78rem;color:var(--soft)}
+@media(max-width:480px){.share-page{gap:8px 10px}.share-icons{gap:6px}.share-action{width:32px;height:32px}}
