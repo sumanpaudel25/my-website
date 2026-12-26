@@ -27,7 +27,8 @@ content:
       - { name: category, label: Category, type: reference, required: true, options: { collection: categories, value: "{basename}", label: "{fields.title}", search: fields.title } }
       - { name: description, label: Short description, type: text, description: One line shown in lists. }
       - { name: date, label: Date, type: date, description: Newest items show first. }
-      - { name: image, label: Cover image, type: image, options: { media: images }, description: "Upload or select a cover image. To paste from your clipboard, use Ctrl+V in Notes below (or drag and drop it there), then select the uploaded image here." }
+      - { name: image, label: Cover image (upload), type: image, options: { media: images }, description: "Upload or select a picture from this site. It is used instead of the web link below. To paste from your clipboard, paste it into Notes below, then select the uploaded image here." }
+      - { name: imageUrl, label: Cover image (web link), type: string, description: "Or paste a full https:// picture address. Used only when no picture is uploaded above." }
       - { name: file, label: File to download, type: file, options: { media: files }, description: Adds a Download button. }
       - { name: link, label: External link, type: string, description: "Use a full https:// address for external sites or a site-relative path such as /tools/isolated-footing/ for tools hosted on this website." }
       - { name: body, label: Notes, type: rich-text, options: { media: images }, description: "You can paste images with Ctrl+V or drag and drop them here. After upload, choose the same image in Cover image above if you want it displayed as the page cover." }
