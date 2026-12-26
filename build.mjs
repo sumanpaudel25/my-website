@@ -34,9 +34,14 @@ const resources = collection('resources')
 const posts = collection('blog')
 const pages = collection('pages')
 
-const GROUPS = ['Tools', 'Excel sheets', 'Norms', 'PDFs', 'Software', 'Other']
-const groupOf = r => GROUPS.includes(r.category) ? r.category : 'Other'
-const idOf = g => g.toLowerCase().replace(/ /g, '-')
+// Categories are managed in Pages CMS (docs/categories). A resource stores the category's file name.
+const slugOf = v => String(v || '').split('/').pop().replace(/\.md$/, '').trim().toLowerCase().replace(/\s+/g, '-')
+const categories = collection('categories')
+  .map(c => ({ id: slugOf(c.out.replace(/\.html$/, '')), name: c.title, icon: c.icon, order: c.order ?? 99 }))
+  .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
+const OTHER = { id: 'other', name: 'Other', icon: 'Folder' }
+const groupOf = r => categories.find(c => c.id === slugOf(r.category)) || categories.find(c => slugOf(c.name) === slugOf(r.category)) || OTHER
+const groups = [...categories, ...(resources.some(r => groupOf(r) === OTHER) ? [OTHER] : [])]
 
 const nav = [['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About'],
   ...pages.filter(p => p.menu).map(p => [p.url, p.title])]
@@ -86,7 +91,7 @@ ${script}
   writeFileSync('dist/' + out, html)
 }
 
-const row = (r, meta) => `<li data-text="${esc(`${r.title} ${r.description || ''} ${r.category || ''}`.toLowerCase())}">
+const row = (r, meta) => `<li data-text="${esc(`${r.title} ${r.description || ''} ${groupOf(r).name}`.toLowerCase())}">
   <a href="${r.url}"><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</a>
   ${meta ? `<span class="meta">${esc(meta)}</span>` : ''}
 </li>`
@@ -103,18 +108,18 @@ const visual = home.image
   ? `<img src="${esc(encodeURI(home.image))}" alt="${esc(home.imageAlt || '')}">`
   : readFileSync('assets/scene.svg', 'utf8')
 const icons = {
-  Tools: '<path d="M6 27L27 6l5 5-21 21H6zM22 11l5 5"/>',
-  'Excel sheets': '<path d="M6 7h26v24H6zM6 15h26M6 23h26M16 7v24"/>',
-  Norms: '<path d="M5 30V8l28 22zM12 24v-6l8 6z"/>',
-  PDFs: '<path d="M9 5h14l7 7v21H9zM23 5v7h7M14 19h11M14 25h11"/>',
-  Software: '<path d="M5 8h28v19H5zM14 33h10M19 27v6M14 14l-4 4 4 4M24 14l4 4-4 4"/>',
-  Other: '<path d="M5 10h11l3 4h14v18H5z"/>'
+  Pencil: '<path d="M6 27L27 6l5 5-21 21H6zM22 11l5 5"/>',
+  Table: '<path d="M6 7h26v24H6zM6 15h26M6 23h26M16 7v24"/>',
+  'Set square': '<path d="M5 30V8l28 22zM12 24v-6l8 6z"/>',
+  Document: '<path d="M9 5h14l7 7v21H9zM23 5v7h7M14 19h11M14 25h11"/>',
+  Computer: '<path d="M5 8h28v19H5zM14 33h10M19 27v6M14 14l-4 4 4 4M24 14l4 4-4 4"/>',
+  Folder: '<path d="M5 10h11l3 4h14v18H5z"/>'
 }
-const types = GROUPS.map(g => [g, resources.filter(r => groupOf(r) === g).length]).filter(([g, n]) => g !== 'Other' || n)
-  .map(([g, n]) => {
-    const inner = `<svg viewBox="0 0 38 38" aria-hidden="true">${icons[g]}</svg><span class="name">${g}</span><span class="meta">${n ? `${n} item${n > 1 ? 's' : ''}` : 'Coming soon'}</span>`
-    return `<li>${n ? `<a href="/resources/#${idOf(g)}">${inner}</a>` : `<div>${inner}</div>`}</li>`
-  }).join('')
+const types = groups.map(g => {
+  const n = resources.filter(r => groupOf(r) === g).length
+  const inner = `<svg viewBox="0 0 38 38" aria-hidden="true">${icons[g.icon] || icons.Folder}</svg><span class="name">${esc(g.name)}</span><span class="meta">${n ? `${n} item${n > 1 ? 's' : ''}` : 'Coming soon'}</span>`
+  return `<li>${n ? `<a href="/resources/#${encodeURI(g.id)}">${inner}</a>` : `<div>${inner}</div>`}</li>`
+}).join('')
 page('index.html', {
   title: 'Home', description: home.description,
   body: `<section class="hero">
@@ -129,7 +134,7 @@ page('index.html', {
 <div class="columns">
   <section>
     <h2>Recently added</h2>
-    ${resources.length ? list(resources.slice(0, 5), r => r.category) : '<p>The first files are on the way.</p>'}
+    ${resources.length ? list(resources.slice(0, 5), r => groupOf(r) === OTHER ? '' : groupOf(r).name) : '<p>The first files are on the way.</p>'}
   </section>
   ${posts.length ? `<section><h2>From the blog</h2>${list(posts.slice(0, 3), p => day(p.date))}</section>` : ''}
 </div>`
@@ -143,9 +148,9 @@ page('resources/index.html', {
 <p class="lead">${esc(res.intro || 'Files and notes, sorted by type.')}</p>
 <p class="search"><label for="q">Search resources</label><input id="q" type="search" placeholder="footing, BOQ, IS code"></p>
 <p id="none" hidden>Nothing matches that. Try a shorter word.</p>
-${GROUPS.map(g => {
+${groups.map(g => {
     const items = resources.filter(r => groupOf(r) === g)
-    return items.length ? `<section class="group" id="${idOf(g)}"><h2>${g}</h2>${list(items, r => day(r.date))}</section>` : ''
+    return items.length ? `<section class="group" id="${esc(g.id)}"><h2>${esc(g.name)}</h2>${list(items, r => day(r.date))}</section>` : ''
   }).join('')}`,
   script: `<script>
 const q = document.getElementById('q')
@@ -190,7 +195,8 @@ for (const r of resources) {
     r.file && `<a class="button" href="${esc(encodeURI(r.file))}" download>Download file</a>`,
     r.link && `<a class="button ghost" href="${esc(r.link)}">Open link</a>`
   ].filter(Boolean).join('')
-  article(r, { back: [`/resources/#${idOf(groupOf(r))}`, `All ${groupOf(r) === 'Other' ? 'resources' : groupOf(r)}`], extra: buttons && `<p class="actions">${buttons}</p>` })
+  const g = groupOf(r)
+  article(r, { back: [`/resources/#${encodeURI(g.id)}`, `All ${g === OTHER ? 'resources' : esc(g.name)}`], extra: buttons && `<p class="actions">${buttons}</p>` })
 }
 for (const p of posts) article(p, { back: ['/blog/', 'All articles'] })
 for (const p of pages) article(p, {})

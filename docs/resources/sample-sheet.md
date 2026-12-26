@@ -1,6 +1,6 @@
 ---
 title: 'Sample: BOQ sheet'
-category: Excel sheets
+category: excel-sheets
 description: Replace this with your own sheet.
 ---
 

@@ -10,6 +10,21 @@ media:
     categories: [image]
 
 content:
+  - name: categories
+    label: Resource categories
+    type: collection
+    path: docs/categories
+    filename: "{primary}.md"
+    view:
+      fields: [title, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Category name, type: string, required: true }
+      - { name: icon, label: Icon, type: select, default: Folder, options: { values: [Pencil, Table, Set square, Document, Computer, Folder] } }
+      - { name: order, label: Position, type: number, description: Smaller numbers show first. }
+
   - name: resources
     label: Resources
     type: collection
@@ -24,7 +39,7 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: category, label: Category, type: select, required: true, options: { values: [Tools, Excel sheets, Norms, PDFs, Software] } }
+      - { name: category, label: Category, type: reference, required: true, options: { collection: categories, value: "{basename}", label: "{fields.title}", search: fields.title } }
       - { name: description, label: Short description, type: text, description: One line shown in lists. }
       - { name: date, label: Date, type: date, description: Newest items show first. }
       - { name: file, label: File to download, type: file, options: { media: files }, description: Adds a Download button. }
