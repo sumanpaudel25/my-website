@@ -57,9 +57,10 @@ content:
     path: docs/pages
     filename: "{primary}.md"
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: Title, type: string, required: true, description: "The page URL is created directly from the title, e.g. title 'My Projects' becomes /my-projects (no /pages/ prefix)." }
       - { name: menu, label: Show in the top menu, type: boolean }
       - { name: description, label: Summary, type: text }
+      - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
@@ -96,6 +97,7 @@ content:
     path: docs/about.md
     fields:
       - { name: title, label: Title, type: string }
+      - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
 
   - name: resources_page
