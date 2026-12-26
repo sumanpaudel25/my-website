@@ -7,7 +7,7 @@ import { marked } from 'marked'
 marked.setOptions({ gfm: true, breaks: false })
 
 const basePath = process.env.SITE_BASE_PATH || ''
-const host = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'sumanpdl-resources.vercel.app') + basePath
+const host = (process.env.SITE_URL || 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'sumanpdl-resources.vercel.app')).replace(/\/$/, '') + basePath
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const read = f => existsSync(f) ? matter(readFileSync(f, 'utf8')) : { data: {}, content: '' }
 const settings = {
@@ -56,11 +56,29 @@ const nav = [['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About
   ...pages.filter(p => p.menu).map(p => [p.url, p.title])]
 
 const urls = []
-function page(out, { title, description, image, body, script = '' }) {
+const lastmod = {}
+// Share image: a prepared 1200x630 copy if there is one, otherwise the page's own image
+const shareImage = image => {
+  if (/^https:\/\/images\.unsplash\.com/.test(image || '')) return image.split('?')[0] + '?auto=format&fit=crop&w=1200&h=630&fm=jpg&q=80'
+  if (/^https?:\/\//i.test(image || '')) return image
+  const name = String(image || '').split('/').pop().replace(/\.\w+$/, '').replace(/ /g, '-')
+  const og = name && existsSync(`docs/public/og/${name}.jpg`) ? `/og/${name}.jpg` : image || '/og/default.jpg'
+  return host + encodeURI(og.startsWith('/') ? og : '/' + og)
+}
+const json = o => JSON.stringify(o).replace(/</g, '\\u003c')
+function page(out, { title, description, image, body, script = '', date, author }) {
   const path = '/' + out.replace(/(index)?\.html$/, '')
   if (out !== '404.html') urls.push(host + encodeURI(path))
+  const iso = date && !isNaN(new Date(date)) ? new Date(date).toISOString().slice(0, 10) : ''
+  if (iso) lastmod[host + encodeURI(path)] = iso
   const full = out === 'index.html' ? `${settings.name}: ${settings.tagline}` : `${title} | ${settings.name}`
-  const socialImage = image ? (/^https?:\/\//i.test(image) ? image : host + (image.startsWith('/') ? image : '/' + image)) : ''
+  const socialImage = shareImage(image)
+  const sized = socialImage.includes('/og/') || socialImage.includes('w=1200&h=630')
+  const url = host + encodeURI(path)
+  const person = { '@type': 'Person', name: settings.name, url: host + '/about', jobTitle: 'Civil Engineer' }
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: settings.name, alternateName: settings.tagline, url: host + '/', publisher: person }]
+  if (out.startsWith('blog/') && out !== 'blog/index.html') ld.push({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, image: socialImage, datePublished: iso || undefined, author: { ...person, name: author || settings.name }, mainEntityOfPage: url })
+  if (path !== '/') ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', host + '/'], [title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) })
   const links = nav.map(([href, text]) => `<a href="${href}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(text)}</a>`).join('')
   const html = `<!doctype html>
 <html lang="en">
@@ -73,13 +91,26 @@ function page(out, { title, description, image, body, script = '' }) {
 <link rel="canonical" href="${host}${encodeURI(path)}">
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description || settings.tagline)}">
-<meta property="og:type" content="article">
-${socialImage ? '<meta property="og:image" content="' + esc(socialImage) + '">' : ''}
-<meta name="twitter:card" content="${socialImage ? 'summary_large_image' : 'summary'}">
+<meta property="og:type" content="${out.startsWith('blog/') && out !== 'blog/index.html' ? 'article' : 'website'}">
+<meta property="og:site_name" content="${esc(settings.name)}">
+<meta property="og:url" content="${url}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="${esc(socialImage)}">
+<meta property="og:image:alt" content="${esc(title)}">
+${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' : ''}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(full)}">
 <meta name="twitter:description" content="${esc(description || settings.tagline)}">
-${socialImage ? '<meta name="twitter:image" content="' + esc(socialImage) + '">' : ''}
+<meta name="twitter:image" content="${esc(socialImage)}">
+<meta name="robots" content="${out === '404.html' ? 'noindex' : 'index, follow, max-image-preview:large'}">
+<meta name="author" content="${esc(settings.name)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="${esc(settings.name)}" href="/feed.xml">
+<script type="application/ld+json">${json(ld)}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -88,7 +119,7 @@ ${socialImage ? '<meta name="twitter:image" content="' + esc(socialImage) + '">'
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top site-header">
-  <a class="brand" href="/" aria-label="${esc(settings.name)} home"><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
+  <a class="brand" href="/" aria-label="${esc(settings.name)} home"><img src="/logo.svg" alt="" width="44" height="44"><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
   <button class="mobile-nav-trigger" id="mobile-nav-trigger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
   <nav id="main-nav" aria-label="Main">${links}</nav>
   <div class="theme-switcher" id="theme-switcher">
@@ -215,9 +246,9 @@ page('index.html', {
 <div class="columns">
   <section>
     <h2>Recently Added Resources</h2>
-    ${resources.length ? list(resources.slice(0, 5), r => groupOf(r) === OTHER ? '' : groupOf(r).name) : '<p>The first files are on the way.</p>'}
+    ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
   </section>
-  ${posts.length ? `<section><h2>Newest Articles</h2>${list(posts.slice(0, 3), p => day(p.date))}</section>` : ''}
+  ${posts.length ? `<section><h2>Newest Articles</h2>${`<ul class="register">${posts.slice(0, 3).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(p.image || '/og/default.jpg'))}" alt="" width="72" height="54" loading="lazy"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
 </div>`
 })
 
@@ -455,7 +486,7 @@ ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this 
 </div>`
 }
 const article = (e, options) => page(e.out, {
-  title: e.title, description: e.description, image: e.image,
+  title: e.title, description: e.description, image: e.image, date: e.date, author: e.author,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
 (() => {
@@ -467,7 +498,7 @@ const article = (e, options) => page(e.out, {
   const encodedText = encodeURIComponent(shareText + " " + shareUrl);
   const destinations = {
     facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
-    messenger: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
+    messenger: "fb-messenger://share/?link=" + encodedUrl,
     x: "https://twitter.com/intent/tweet?url=" + encodedUrl + "&text=" + encodeURIComponent(shareText),
     linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodedUrl,
     whatsapp: "https://api.whatsapp.com/send?text=" + encodedText,
@@ -479,9 +510,18 @@ const article = (e, options) => page(e.out, {
       control.href = destinations[service] || "#";
       control.target = "_blank";
       control.rel = "noopener noreferrer";
-      if (service === "messenger") control.addEventListener("click", event => {
-        if (navigator.share) { event.preventDefault(); navigator.share({title: shareTitle, text: shareSummary, url: shareUrl}).catch(() => {}); }
-      });
+      if (service === "messenger") {
+        const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (mobile) control.removeAttribute("target");
+        else {
+          // Messenger has no desktop share link without a Facebook app ID: copy the link and open Messenger
+          control.href = "https://www.messenger.com/";
+          control.addEventListener("click", () => {
+            const feedback = control.closest(".share-page").querySelector(".share-feedback");
+            navigator.clipboard?.writeText(shareUrl).then(() => { feedback.textContent = "Link copied. Paste it into your Messenger chat."; }).catch(() => { feedback.textContent = "Copy the address bar link and paste it in Messenger."; });
+          });
+        }
+      }
       return;
     }
     control.addEventListener("click", async () => {
@@ -577,6 +617,12 @@ if (basePath) {
   rewrite('dist')
 }
 
-writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc></url>`).join('')}</urlset>`)
+for (const t of existsSync('dist/tools') ? readdirSync('dist/tools') : []) {
+  const f = `dist/tools/${t}/index.html`
+  writeFileSync(f, readFileSync(f, 'utf8').replaceAll('https://sumanpdl-resources.vercel.app', host))
+  urls.push(`${host}/tools/${t}/`)
+}
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc>${lastmod[u] ? `<lastmod>${lastmod[u]}</lastmod>` : ''}</url>`).join('')}</urlset>`)
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${host}/sitemap.xml\n`)
+writeFileSync('dist/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(settings.name)}</title><link>${host}/</link><description>${esc(settings.tagline)}</description>${posts.map(p => `<item><title>${esc(p.title)}</title><link>${host}${p.url}</link><guid>${host}${p.url}</guid><description>${esc(p.description || '')}</description></item>`).join('')}</channel></rss>`)
 console.log(`Built ${urls.length} pages`)

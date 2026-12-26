@@ -549,3 +549,9 @@ main.wrap{flex:1 0 auto}
   max-width:none;
   width:100%;
 }
+
+.register li>a.with-media{display:flex;gap:14px;align-items:center}
+.with-media>span:last-child{min-width:0}
+.with-media .ico{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:10px;background:var(--tint);color:var(--blue)}
+.with-media .thumb{flex:0 0 72px;width:72px;height:54px;object-fit:cover;border-radius:8px}
+.brand img{flex:0 0 44px;border-radius:50%}
