@@ -496,8 +496,8 @@ window.MathJax = {
 })
 for (const r of resources) {
   const buttons = [
-    r.file && `<a class="button" href="${esc(encodeURI(r.file))}" download>Download file</a>`,
-    r.link && `<a class="button ghost" href="${esc(r.link)}">Open link</a>`
+    r.file && `<a class="button" href="${esc(encodeURI(r.file))}" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download file</a>`,
+    r.link && `<a class="button ghost" href="${esc(r.link)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open link</a>`
   ].filter(Boolean).join('')
   const g = groupOf(r)
   article(r, { back: [`/resources/#${encodeURI(g.id)}`, `All ${g === OTHER ? 'resources' : esc(g.name)}`], extra: buttons && `<p class="actions">${buttons}</p>` })
