@@ -17,17 +17,20 @@ content:
     filename: "{primary}.md"
     exclude: [index.md]
     view:
-      fields: [title, category, date]
+      fields: [title, category, date, draft]
       primary: title
       sort: [date, title]
+      search: [title, category, description]
+      default: { sort: date, order: desc }
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: category, label: Category, type: select, required: true, options: { values: [Tools, Excel sheets, Norms, PDFs, Software] } }
-      - { name: description, label: Short description, type: text }
-      - { name: date, label: Date, type: date }
-      - { name: file, label: File to download, type: file, options: { media: files } }
-      - { name: link, label: External link, type: string }
+      - { name: description, label: Short description, type: text, description: One line shown in lists. }
+      - { name: date, label: Date, type: date, description: Newest items show first. }
+      - { name: file, label: File to download, type: file, options: { media: files }, description: Adds a Download button. }
+      - { name: link, label: External link, type: string, description: "Full address, starting with https://" }
       - { name: body, label: Notes, type: rich-text, options: { media: images } }
+      - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: blog
     label: Blog
@@ -36,15 +39,17 @@ content:
     filename: "{primary}.md"
     exclude: [index.md]
     view:
-      fields: [title, date]
+      fields: [title, date, draft]
       primary: title
       sort: [date, title]
+      default: { sort: date, order: desc }
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date }
-      - { name: description, label: Summary, type: text }
+      - { name: description, label: Summary, type: text, description: One line shown in lists. }
       - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Article, type: rich-text, options: { media: images } }
+      - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: pages
     label: Extra pages
@@ -56,6 +61,7 @@ content:
       - { name: menu, label: Show in the top menu, type: boolean }
       - { name: description, label: Summary, type: text }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
+      - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: home
     label: Home page
@@ -64,6 +70,9 @@ content:
     fields:
       - { name: heading, label: Heading, type: string }
       - { name: intro, label: Introduction, type: text }
+      - { name: button, label: Button text, type: string, description: "Leave empty for: Browse resources" }
+      - { name: image, label: Main picture, type: image, options: { media: images }, description: Upload a wide photo to replace the drawing. Leave empty to keep the drawing. }
+      - { name: imageAlt, label: Picture description, type: string, description: Say what the photo shows. }
       - { name: description, label: Search engine description, type: text }
 
   - name: about
@@ -74,11 +83,37 @@ content:
       - { name: title, label: Title, type: string }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
 
+  - name: resources_page
+    label: Resources page intro
+    type: file
+    path: docs/resources/index.md
+    fields:
+      - { name: title, label: Title, type: string, hidden: true }
+      - { name: intro, label: Introduction, type: text }
+      - { name: description, label: Search engine description, type: text }
+
+  - name: blog_page
+    label: Blog page intro
+    type: file
+    path: docs/blog/index.md
+    fields:
+      - { name: title, label: Title, type: string, hidden: true }
+      - { name: intro, label: Introduction, type: text }
+      - { name: description, label: Search engine description, type: text }
+
   - name: settings
-    label: Site settings
+    label: Site settings and footer
     type: file
     path: docs/settings.json
     fields:
       - { name: name, label: Your name, type: string }
       - { name: tagline, label: Tagline, type: string }
       - { name: email, label: Contact email, type: string }
+      - { name: note, label: Footer note, type: string }
+      - name: links
+        label: Footer links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: url, label: Address, type: string }

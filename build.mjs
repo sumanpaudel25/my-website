@@ -26,6 +26,7 @@ function collection(dir) {
       const slug = f.slice(0, -3)
       return { ...data, title: data.title || slug.replace(/-/g, ' '), url: `/${dir}/${encodeURI(slug)}`, out: `${dir}/${slug}.html`, content }
     })
+    .filter(e => !e.draft)
     .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || a.title.localeCompare(b.title))
 }
 
@@ -41,7 +42,7 @@ const nav = [['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About
   ...pages.filter(p => p.menu).map(p => [p.url, p.title])]
 
 const urls = []
-function page(out, { title, description, body, updated, script = '' }) {
+function page(out, { title, description, body, script = '' }) {
   const path = '/' + out.replace(/(index)?\.html$/, '')
   if (out !== '404.html') urls.push(host + encodeURI(path))
   const full = out === 'index.html' ? `${settings.name}: ${settings.tagline}` : `${title} | ${settings.name}`
@@ -70,12 +71,12 @@ function page(out, { title, description, body, updated, script = '' }) {
 <main id="main" class="wrap">
 ${body}
 </main>
-<footer class="wrap">
-  <dl class="titleblock">
-    <div><dt>Prepared by</dt><dd>${esc(settings.name)}</dd></div>
-    <div><dt>Sheet</dt><dd>${esc(title)}</dd></div>
-    <div><dt>${updated ? 'Dated' : 'Contact'}</dt><dd>${updated ? esc(updated) : settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : '<a href="/about">About me</a>'}</dd></div>
-  </dl>
+<footer class="wrap foot">
+  <p>© ${new Date().getFullYear()} ${esc(settings.name)}${settings.note ? `. ${esc(settings.note)}` : ''}</p>
+  <p>${[
+    settings.email && `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`,
+    ...(settings.links || []).filter(l => l && l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label || l.url)}</a>`)
+  ].filter(Boolean).join('')}</p>
 </footer>
 ${script}
 </body>
@@ -98,29 +99,40 @@ cpSync('assets', 'dist', { recursive: true })
 
 // Home
 const home = read('docs/index.md').data
-const drawing = readFileSync('assets/footing.svg', 'utf8')
-const counts = GROUPS.map(g => [g, resources.filter(r => groupOf(r) === g).length]).filter(([g, n]) => g !== 'Other' || n)
+const visual = home.image
+  ? `<img src="${esc(encodeURI(home.image))}" alt="${esc(home.imageAlt || '')}">`
+  : readFileSync('assets/scene.svg', 'utf8')
+const icons = {
+  Tools: '<path d="M6 27L27 6l5 5-21 21H6zM22 11l5 5"/>',
+  'Excel sheets': '<path d="M6 7h26v24H6zM6 15h26M6 23h26M16 7v24"/>',
+  Norms: '<path d="M5 30V8l28 22zM12 24v-6l8 6z"/>',
+  PDFs: '<path d="M9 5h14l7 7v21H9zM23 5v7h7M14 19h11M14 25h11"/>',
+  Software: '<path d="M5 8h28v19H5zM14 33h10M19 27v6M14 14l-4 4 4 4M24 14l4 4-4 4"/>',
+  Other: '<path d="M5 10h11l3 4h14v18H5z"/>'
+}
+const types = GROUPS.map(g => [g, resources.filter(r => groupOf(r) === g).length]).filter(([g, n]) => g !== 'Other' || n)
+  .map(([g, n]) => {
+    const inner = `<svg viewBox="0 0 38 38" aria-hidden="true">${icons[g]}</svg><span class="name">${g}</span><span class="meta">${n ? `${n} item${n > 1 ? 's' : ''}` : 'Coming soon'}</span>`
+    return `<li>${n ? `<a href="/resources/#${idOf(g)}">${inner}</a>` : `<div>${inner}</div>`}</li>`
+  }).join('')
 page('index.html', {
   title: 'Home', description: home.description,
   body: `<section class="hero">
+  <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
   <div>
-    <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
-    <p class="lead">${esc(home.intro || 'I’m a civil engineer. This is where I keep the sheets, codes, notes and software tips that I find useful, so you can use them too.')}</p>
-    <p><a class="button" href="/resources/">Browse resources</a></p>
+    <p class="lead">${esc(home.intro || '')}</p>
+    <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button ghost" href="/blog/">Read the blog</a></p>
   </div>
-  <figure>${drawing}<figcaption>Section through a sloped isolated footing</figcaption></figure>
 </section>
+<figure class="visual">${visual}</figure>
+<section aria-labelledby="types"><h2 id="types">What you can find here</h2><ul class="types">${types}</ul></section>
 <div class="columns">
   <section>
     <h2>Recently added</h2>
     ${resources.length ? list(resources.slice(0, 5), r => r.category) : '<p>The first files are on the way.</p>'}
   </section>
-  <section>
-    <h2>By type</h2>
-    <ul class="types">${counts.map(([g, n]) => `<li>${n ? `<a href="/resources/#${idOf(g)}">${g}</a>` : `<span>${g}</span>`}<span class="meta">${n || 'none yet'}</span></li>`).join('')}</ul>
-  </section>
-</div>
-${posts.length ? `<section><h2>From the blog</h2>${list(posts.slice(0, 3), p => day(p.date))}</section>` : ''}`
+  ${posts.length ? `<section><h2>From the blog</h2>${list(posts.slice(0, 3), p => day(p.date))}</section>` : ''}
+</div>`
 })
 
 // Resources index
@@ -161,10 +173,11 @@ ${posts.length ? list(posts, p => day(p.date)) : '<p>No articles yet.</p>'}`
 
 // Individual entries
 const article = (e, { back, extra = '' }) => page(e.out, {
-  title: e.title, description: e.description, updated: day(e.date),
+  title: e.title, description: e.description,
   body: `<article>
 ${back ? `<p class="back"><a href="${back[0]}">${back[1]}</a></p>` : ''}
 <h1>${esc(e.title)}</h1>
+${day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
 ${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
 ${extra}
