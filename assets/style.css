@@ -664,3 +664,19 @@ html::-webkit-scrollbar{
     align-self:start;
   }
 }
+
+/* Pin the Resources search and category controls in their original left column */
+@media(min-width:761px){
+  .library>aside{
+    position:fixed !important;
+    top:132px !important;
+    left:calc((100vw - min(100vw, 1160px))/2 + clamp(20px, 4vw, 48px)) !important;
+    width:250px !important;
+    max-height:none !important;
+    height:auto !important;
+    overflow:visible !important;
+    align-self:auto !important;
+    z-index:15;
+  }
+  .library>section{grid-column:2}
+}
