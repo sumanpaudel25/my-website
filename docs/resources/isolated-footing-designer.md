@@ -5,6 +5,7 @@ description: >-
   Design single or multiple sloped/flat isolated column footings to IS 456:2000.
   Includes axial load and biaxial moments, soil-pressure and structural checks,
   reinforcement, anchorage, drawings, schedules, PDF and Excel outputs.
+date: 2026-12-10
 image: /images/image-5.png
 link: /tools/isolated-footing/
 draft: false
