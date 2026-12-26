@@ -475,3 +475,8 @@ main.wrap{flex:1 0 auto}
 @media(max-width:760px){
   .blog-article .prose mjx-container[display="true"]{font-size:.92em}
 }
+
+
+/* Wider content area for individual resource pages */
+.resource-article{max-width:72rem}
+@media(max-width:760px){.resource-article{max-width:100%}}
