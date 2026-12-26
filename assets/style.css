@@ -284,8 +284,8 @@ main.wrap>h1+.lead{margin-bottom:0}
 }
 
 
-/* Compact horizontal blog cards: cover image on the left, text on the right */
-.posts{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+/* Compact horizontal blog cards: two columns and six posts (three rows) per page on desktop */
+.posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .post{display:grid;grid-template-columns:124px minmax(0,1fr);align-items:stretch;min-height:132px}
 .post img{width:124px;height:100%;min-height:132px;aspect-ratio:auto;object-fit:cover}
 .post>div,.latest>div{padding:14px 16px;align-self:center;min-width:0}
