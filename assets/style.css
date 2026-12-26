@@ -126,3 +126,38 @@ input[type=search]:focus{border-color:var(--blue)}
   .get{margin-left:64px}
 }
 @media print{header nav,footer,.actions,input,.back{display:none}}
+
+
+/* Modern visual refresh */
+:root{--ink:#14243a;--soft:#607087;--paper:#f7f9fc;--blue:#2459a6;--rule:#e1e7ef;--tint:#edf3fa;--red:#e07a54}
+body{font-size:16px;line-height:1.7;letter-spacing:.005em}
+.wrap{max-width:1160px;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px;border:0;border-bottom:1px solid rgba(220,228,239,.85);background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:"DM Sans",system-ui,sans-serif;line-height:1.15}
+.brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(145deg,#2864b5,#173d73);box-shadow:0 7px 18px rgba(36,89,166,.22);font-family:Bitter,Georgia,serif;font-size:1.35rem}
+.brand-copy{display:grid;gap:4px}.brand-copy strong{font-size:1.02rem;letter-spacing:-.025em}.brand-copy small{font-size:.72rem;font-weight:500;letter-spacing:.045em;color:var(--soft)}
+.site-header nav{gap:7px;align-items:center}.site-header nav a{padding:9px 14px;border-radius:999px;font-size:.94rem;font-weight:600;transition:background .2s,color .2s}
+.site-header nav a:hover,.site-header nav a[aria-current]{background:var(--tint);color:var(--blue);text-decoration:none}
+main.wrap{padding-top:clamp(42px,7vw,82px);padding-bottom:88px}
+.hero{gap:28px 64px;margin-bottom:42px;align-items:center}.hero h1{font-size:clamp(2.7rem,6.5vw,5rem);letter-spacing:-.045em;line-height:1.06;max-width:11ch}
+.lead{font-size:1.13rem;line-height:1.8;color:var(--soft)}.hero .lead{max-width:39em}
+.button{border-radius:999px;padding:12px 22px;box-shadow:0 6px 16px rgba(36,89,166,.12);transition:transform .2s,box-shadow .2s}
+.button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(36,89,166,.18)}.button.ghost{box-shadow:none;border-color:var(--rule)}
+.visual{border:1px solid var(--rule);box-shadow:0 18px 50px rgba(25,45,75,.08);border-radius:22px}
+h1,h2,h3{letter-spacing:-.025em}.pagehead{align-items:center;margin-bottom:38px}
+.library{grid-template-columns:250px minmax(0,1fr);gap:44px;margin-top:36px}
+.library aside{padding:16px;border:1px solid var(--rule);border-radius:18px;background:rgba(255,255,255,.55)}
+input[type=search]{border-radius:12px;padding:12px 14px;background:var(--paper)}
+.cats{gap:5px}.cats a{padding:10px 12px;border-radius:10px;font-weight:550}.cats a[aria-current=true]{box-shadow:0 5px 14px rgba(36,89,166,.18)}
+.items{display:grid;gap:12px}.item{margin:0;padding:20px;border-radius:16px;background:rgba(255,255,255,.62);transition:transform .2s,border-color .2s,box-shadow .2s}
+.item:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(25,45,75,.07)}.ico{width:54px;height:54px;border-radius:14px}
+.get{border-radius:999px;padding:9px 16px;background:var(--paper)}
+.posts{gap:22px}.post{border-radius:18px;background:rgba(255,255,255,.68);transition:transform .2s,box-shadow .2s,border-color .2s}
+.post:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(25,45,75,.09)}.post img{background:var(--tint)}.post>div{padding:24px}
+.post h2{font-size:1.32rem;line-height:1.3}.latest{background:linear-gradient(135deg,#edf4fc,#f8fafc);border-color:#dce7f5}
+.latest>div{padding:clamp(24px,4vw,42px)}.latest h2{font-size:clamp(1.7rem,3.5vw,2.45rem)}
+article{max-width:48rem}article>h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.12;letter-spacing:-.04em}
+.prose{font-size:1.06rem;line-height:1.85}.prose h2{margin-top:2.1em}.prose img{border-radius:14px}
+.prose pre{border:1px solid var(--rule);border-radius:12px}.foot{padding-top:20px;font-size:.9rem}
+@media(max-width:760px){.site-header{position:relative;align-items:flex-start;flex-direction:column;gap:12px}.site-header nav{width:100%;gap:4px;overflow-x:auto;padding-bottom:3px}.site-header nav a{white-space:nowrap;padding:8px 12px}.hero{gap:20px}.hero h1{max-width:14ch}.library{grid-template-columns:minmax(0,1fr);gap:22px}.library aside{position:static;padding:12px}.cats{overflow-x:auto}.cats a{white-space:nowrap}.item{gap:12px}.post>div{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
