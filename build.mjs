@@ -79,7 +79,7 @@ function page(out, { title, description, image, body, script = '', date, author 
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: settings.name, alternateName: settings.tagline, url: host + '/', publisher: person }]
   if (out.startsWith('blog/') && out !== 'blog/index.html') ld.push({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, image: socialImage, datePublished: iso || undefined, author: { ...person, name: author || settings.name }, mainEntityOfPage: url })
   if (path !== '/') ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', host + '/'], [title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) })
-  const links = nav.map(([href, text]) => `<a href="${href}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(text)}</a>`).join('')
+  const links = nav.map(([href, text]) => `<a href="${href}"${(href === '/' ? path === '/' : path === href || path.startsWith(href.endsWith('/') ? href : href + '/')) ? ' aria-current="page"' : ''}>${esc(text)}</a>`).join('')
   const html = `<!doctype html>
 <html lang="en">
 <head>
