@@ -308,3 +308,8 @@ main.wrap>h1+.lead{margin-bottom:0}
 
 /* Center individual article pages on wide screens */
 article{margin-left:auto;margin-right:auto}
+
+
+/* Wider centered reading column for individual blog articles */
+.blog-article{max-width:64rem}
+@media(max-width:760px){.blog-article{max-width:100%}}
