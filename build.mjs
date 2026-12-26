@@ -63,6 +63,7 @@ function page(out, { title, description, body, script = '' }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('site-theme')||'system';var d=t==='system'?matchMedia('(prefers-color-scheme: dark)').matches:t==='dark';document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.themeChoice=t}catch(e){}})()</script>
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description || settings.tagline)}">
 <link rel="canonical" href="${host}${encodeURI(path)}">
@@ -77,8 +78,18 @@ function page(out, { title, description, body, script = '' }) {
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top site-header">
-  <a class="brand" href="/" aria-label="${esc(settings.name)} home"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
+  <a class="brand" href="/" aria-label="${esc(settings.name)} home"><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
   <nav aria-label="Main">${links}</nav>
+  <div class="theme-switcher" id="theme-switcher">
+    <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose color theme">
+      <i class="fa-solid fa-circle-half-stroke theme-trigger-icon" aria-hidden="true"></i><span class="theme-trigger-label">System</span><i class="fa-solid fa-chevron-down theme-chevron" aria-hidden="true"></i>
+    </button>
+    <div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden>
+      <button type="button" data-theme-choice="light"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Day</span><i class="fa-solid fa-check theme-check" aria-hidden="true"></i></button>
+      <button type="button" data-theme-choice="dark"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Night</span><i class="fa-solid fa-check theme-check" aria-hidden="true"></i></button>
+      <button type="button" data-theme-choice="system"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span>System</span><i class="fa-solid fa-check theme-check" aria-hidden="true"></i></button>
+    </div>
+  </div>
 </header>
 <main id="main" class="wrap">
 ${body}
@@ -90,6 +101,42 @@ ${body}
     ...(settings.links || []).filter(l => l && l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label || l.url)}</a>`)
   ].filter(Boolean).join('')}</p>
 </footer>
+<script>
+(function(){
+  const root=document.documentElement, wrap=document.getElementById('theme-switcher');
+  if(wrap){
+    const trigger=document.getElementById('theme-trigger'), menu=document.getElementById('theme-menu');
+    const choices=[...menu.querySelectorAll('[data-theme-choice]')];
+    const media=matchMedia('(prefers-color-scheme: dark)');
+    const labels={light:['fa-sun','Day'],dark:['fa-moon','Night'],system:['fa-circle-half-stroke','System']};
+    let choice=root.dataset.themeChoice||'system';
+    function applyTheme(value,save){
+      choice=value;
+      const dark=value==='dark'||(value==='system'&&media.matches);
+      root.dataset.theme=dark?'dark':'light';root.dataset.themeChoice=value;
+      const [icon,label]=labels[value];
+      trigger.querySelector('.theme-trigger-icon').className='fa-solid '+icon+' theme-trigger-icon';
+      trigger.querySelector('.theme-trigger-label').textContent=label;
+      choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===value)));
+      if(save)try{localStorage.setItem('site-theme',value)}catch(e){}
+    }
+    function close(){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
+    trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden))});
+    choices.forEach(button=>button.addEventListener('click',()=>{applyTheme(button.dataset.themeChoice,true);close();trigger.focus()}));
+    document.addEventListener('click',e=>{if(!wrap.contains(e.target))close()});
+    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'){close();trigger.focus()}});
+    media.addEventListener?.('change',()=>{if(choice==='system')applyTheme('system',false)});
+    applyTheme(choice,false);
+  }
+  const revealTargets=document.querySelectorAll('main h1,main h2,main .hero,main .visual,main .columns>section,main .item,main .post,main article>*,main .library aside');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+    }),{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+    revealTargets.forEach((el,index)=>{el.classList.add('reveal-in');el.style.setProperty('--reveal-delay',Math.min(index%5,4)*55+'ms');observer.observe(el)});
+  }else revealTargets.forEach(el=>el.classList.add('is-visible'));
+})();
+</script>
 ${script}
 </body>
 </html>
