@@ -7,5 +7,6 @@ description: >-
 link: /tools/strap-footing-3-columns/
 draft: false
 ---
+![](/images/image-2.png)
 
 An interactive design application for three-column strap footings. Open the calculator to enter column loads and project data and generate the design report.
