@@ -99,8 +99,18 @@ content:
     path: docs/about.md
     fields:
       - { name: title, label: Title, type: string }
+      - { name: role, label: Professional title, type: string, description: Shown under your name. }
+      - { name: description, label: Search engine description, type: text }
       - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
+      - name: social
+        label: Contact and social links
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: Icon, type: string, description: "Font Awesome classes, for example fa-brands fa-youtube or fa-solid fa-phone." }
+          - { name: label, label: Name, type: string }
+          - { name: url, label: Address, type: string, description: "https://, mailto: or tel:" }
 
   - name: resources_page
     label: Resources page intro

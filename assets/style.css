@@ -825,3 +825,16 @@ html::-webkit-scrollbar{
   .rt-search>svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){.resource-library .item{transition:none}}
+
+/* About page: intro line and contact links */
+.about-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:58rem;margin:-.6em auto 0;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.about-intro p{margin:0;font-size:1.15rem;font-weight:600;color:var(--soft)}
+.about-intro .button i{margin-left:6px;font-size:.85em}
+.about-content .prose>:first-child{margin-top:0}
+.about-content .prose h2{margin:1.5em 0 .4em;font-size:1.25rem}
+.contact{max-width:58rem;margin:40px auto 0;padding-top:8px;border-top:1px solid var(--rule);scroll-margin-top:90px}
+.contact h2{margin:.9em 0 .8em}
+.contact ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.contact a{display:flex;align-items:center;gap:12px;height:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;color:var(--ink);font-size:.9rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;transition:border-color .16s,background .16s}
+.contact a:hover{border-color:var(--soft);background:var(--tint)}
+.contact i{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:var(--tint);color:var(--blue);font-size:1rem}

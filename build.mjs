@@ -450,24 +450,28 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const isEditorial = isBlog || isResource
   const isAbout = e.out === 'about.html'
   const share = isEditorial ? "<div class=\"share-page\" aria-label=\"Share this page\"><span class=\"share-label\">Share this page</span><div class=\"share-icons\"><a class=\"share-action facebook\" data-share=\"facebook\" href=\"#\" aria-label=\"Share on Facebook\" title=\"Facebook\"><i class=\"fa-brands fa-facebook-f\" aria-hidden=\"true\"></i></a><a class=\"share-action messenger\" data-share=\"messenger\" href=\"#\" aria-label=\"Share on Messenger\" title=\"Messenger\"><i class=\"fa-brands fa-facebook-messenger\" aria-hidden=\"true\"></i></a><a class=\"share-action x-twitter\" data-share=\"x\" href=\"#\" aria-label=\"Share on X\" title=\"X\"><i class=\"fa-brands fa-x-twitter\" aria-hidden=\"true\"></i></a><a class=\"share-action linkedin\" data-share=\"linkedin\" href=\"#\" aria-label=\"Share on LinkedIn\" title=\"LinkedIn\"><i class=\"fa-brands fa-linkedin-in\" aria-hidden=\"true\"></i></a><a class=\"share-action whatsapp\" data-share=\"whatsapp\" href=\"#\" aria-label=\"Share on WhatsApp\" title=\"WhatsApp\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i></a><a class=\"share-action telegram\" data-share=\"telegram\" href=\"#\" aria-label=\"Share on Telegram\" title=\"Telegram\"><i class=\"fa-brands fa-telegram\" aria-hidden=\"true\"></i></a><button class=\"share-action copy-page-url\" data-share=\"copy\" type=\"button\" aria-label=\"Copy page URL\" title=\"Copy page URL\"><i class=\"fa-solid fa-link\" aria-hidden=\"true\"></i></button></div><span class=\"share-feedback\" aria-live=\"polite\"></span></div>" : ''
-  const summary = e.description ? `<p class="lead">${esc(e.description)}</p>` : ''
+  const social = isAbout ? (e.social || []).filter(l => l && l.url) : []
+  const contact = social.length ? `<section class="contact" id="contact"><h2>Get in touch</h2><ul>${social.map(l => `<li><a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}><i class="${esc(l.icon || 'fa-solid fa-link')}" aria-hidden="true"></i><span>${esc(l.label || l.url)}</span></a></li>`).join('')}</ul></section>` : ''
+  const intro = isAbout && (e.role || contact) ? `<div class="about-intro">${e.role ? `<p>${esc(e.role)}</p>` : ''}${contact ? '<a class="button" href="#contact">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' : ''}</div>` : ''
+  const summary = e.description && !isAbout ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
 <h1>${esc(e.title)}</h1>
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
+${intro}
 ${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
-${isAbout ? '<div class="about-content">' + (e.image ? '<img class="about-photo" src="' + esc(encodeURI(e.image)) + '" alt="' + esc(e.title || "About") + '">' : '') + '<div class="prose">' + contentHtml + '</div></div>' : (e.image ? '<img class="cover" src="' + esc(e.image) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
+${isAbout ? '<div class="about-content">' + (e.image ? '<img class="about-photo" src="' + esc(encodeURI(e.image)) + '" alt="' + esc(e.title || "About") + '">' : '') + '<div class="prose">' + contentHtml + '</div></div>' + contact : (e.image ? '<img class="cover" src="' + esc(e.image) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
 ${after}
 </article>
 ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}
 </div>`
 }
 const article = (e, options) => page(e.out, {
-  title: e.title, description: e.description, image: e.image, date: e.date, author: e.author,
+  title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
 (() => {
