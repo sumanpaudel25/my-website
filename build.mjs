@@ -17,14 +17,20 @@ const day = d => {
   return t && !isNaN(t) ? t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : ''
 }
 
-function collection(dir) {
+function collection(dir, rootLevel = false) {
   if (!existsSync(`docs/${dir}`)) return []
   return readdirSync(`docs/${dir}`)
     .filter(f => f.endsWith('.md') && f !== 'index.md')
     .map(f => {
       const { data, content } = read(`docs/${dir}/${f}`)
       const slug = f.slice(0, -3)
-      return { ...data, title: data.title || slug.replace(/-/g, ' '), url: `/${dir}/${encodeURI(slug)}`, out: `${dir}/${slug}.html`, content }
+      return {
+        ...data,
+        title: data.title || slug.replace(/-/g, ' '),
+        url: rootLevel ? `/${encodeURI(slug)}` : `/${dir}/${encodeURI(slug)}`,
+        out: rootLevel ? `${slug}.html` : `${dir}/${slug}.html`,
+        content
+      }
     })
     .filter(e => !e.draft)
     .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || a.title.localeCompare(b.title))
@@ -32,7 +38,7 @@ function collection(dir) {
 
 const resources = collection('resources')
 const posts = collection('blog')
-const pages = collection('pages')
+const pages = collection('pages', true)
 
 // Categories are managed in Pages CMS (docs/categories). A resource stores the category's file name.
 const slugOf = v => String(v || '').split('/').pop().replace(/\.md$/, '').trim().toLowerCase().replace(/\s+/g, '-')
