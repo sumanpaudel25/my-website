@@ -5,6 +5,8 @@ intro: >-
   the way. It's simply a growing collection of things I find worth building,
   figuring out, and writing down. Glad you're here.
 description: >-
-  Civil engineering tools, Excel sheets, norms, PDFs and software notes by Er.
-  Suman Paudel.
+  Official Website of Er. Suman Paudel.
+
+  Collection of civil engineering tools, excel sheets, norms, PDFs, softwares,
+  blogs and articles.
 ---
