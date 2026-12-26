@@ -437,3 +437,8 @@ main.wrap{flex:1 0 auto}
   .blog-article .prose h2,
   .blog-article .prose h3{scroll-margin-top:76px}
 }
+
+/* Give the blog summary above the article a subtle italic style */
+.blog-article> .lead{
+  font-style:italic;
+}
