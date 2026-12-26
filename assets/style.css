@@ -680,3 +680,14 @@ html::-webkit-scrollbar{
   }
   .library>section{grid-column:2}
 }
+
+/* Keep the selected resource category readable when the pointer hovers over it */
+.library .cats a[aria-current="true"]:hover,
+.library .cats a[aria-current="page"]:hover{
+  background:var(--blue) !important;
+  color:var(--paper) !important;
+}
+.library .cats a[aria-current="true"]:hover svg,
+.library .cats a[aria-current="page"]:hover svg{
+  color:inherit;
+}
