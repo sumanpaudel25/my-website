@@ -736,3 +736,25 @@ html::-webkit-scrollbar{
 @media(prefers-reduced-motion:reduce){
   .mobile-toc summary::after{transition:none}
 }
+
+/* Keep the resource filter panel inside its grid column so it never covers file and note listings */
+@media(min-width:761px){
+  .library{grid-template-columns:250px minmax(0,1fr);gap:44px;align-items:start}
+  .library>aside{
+    position:sticky !important;
+    top:50vh !important;
+    left:auto !important;
+    transform:translateY(-50%);
+    width:auto !important;
+    max-height:calc(100vh - 40px) !important;
+    height:auto !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    align-self:start !important;
+    z-index:2;
+  }
+  .library>section{grid-column:auto;min-width:0}
+}
+@media(max-width:760px){
+  .library>aside{transform:none}
+}
