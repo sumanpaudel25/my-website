@@ -124,7 +124,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
   <nav id="main-nav" aria-label="Main">${links}</nav>
   <div class="theme-switcher" id="theme-switcher">
     <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose color theme">
-      <i class="fa-solid fa-circle-half-stroke theme-trigger-icon" aria-hidden="true"></i><span class="theme-trigger-label">System</span><i class="fa-solid fa-chevron-down theme-chevron" aria-hidden="true"></i>
+      <i class="fa-solid fa-circle-half-stroke theme-trigger-icon" aria-hidden="true"></i>
     </button>
     <div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden>
       <button type="button" data-theme-choice="light"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Day</span><i class="fa-solid fa-check theme-check" aria-hidden="true"></i></button>
@@ -175,7 +175,6 @@ ${body}
       root.dataset.theme=dark?'dark':'light';root.dataset.themeChoice=value;
       const [icon,label]=labels[value];
       trigger.querySelector('.theme-trigger-icon').className='fa-solid '+icon+' theme-trigger-icon';
-      trigger.querySelector('.theme-trigger-label').textContent=label;
       choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===value)));
       if(save)try{localStorage.setItem('site-theme',value)}catch(e){}
     }
