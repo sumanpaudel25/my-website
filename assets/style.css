@@ -647,3 +647,10 @@ html{scrollbar-gutter:stable}
 @supports not (scrollbar-gutter:stable){
   html{overflow-y:scroll}
 }
+
+
+/* Force the same vertical scrollbar gutter on every page to prevent centered-layout drift */
+html{
+  overflow-y:scroll !important;
+  scrollbar-gutter:auto !important;
+}
