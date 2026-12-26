@@ -590,3 +590,53 @@ main.wrap{flex:1 0 auto}
 :root[data-theme="dark"] .theme-menu button:hover,
 :root[data-theme="dark"] .theme-menu button[aria-pressed="true"]{background:#303030}
 :root[data-theme="dark"] .site-header{border-bottom-color:#383838}
+
+
+/* Final night-mode neutralization: override every page-level blue/navy surface */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#141414 !important;
+  --ink:#eeeeee !important;
+  --soft:#b8b8b8 !important;
+  --blue:#bdbdbd !important;
+  --rule:#363636 !important;
+  --tint:#262626 !important;
+  --sky:#262626 !important;
+  --far:#777777 !important;
+}
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body{
+  background:#141414 !important;
+  background-image:none !important;
+}
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] main,
+:root[data-theme="dark"] main.wrap,
+:root[data-theme="dark"] .wrap,
+:root[data-theme="dark"] .foot,
+:root[data-theme="dark"] .blog-article,
+:root[data-theme="dark"] .prose{
+  background-color:#141414 !important;
+  background-image:none !important;
+}
+:root[data-theme="dark"] .library aside,
+:root[data-theme="dark"] .item,
+:root[data-theme="dark"] .post,
+:root[data-theme="dark"] .latest,
+:root[data-theme="dark"] .mobile-category-trigger,
+:root[data-theme="dark"] .mobile-category-menu,
+:root[data-theme="dark"] .theme-menu,
+:root[data-theme="dark"] .mobile-toc,
+:root[data-theme="dark"] .desktop-toc,
+:root[data-theme="dark"] .visual,
+:root[data-theme="dark"] .toc{
+  background-color:#202020 !important;
+  background-image:none !important;
+  border-color:#363636;
+}
+:root[data-theme="dark"] .theme-menu button:hover,
+:root[data-theme="dark"] .theme-menu button[aria-pressed="true"],
+:root[data-theme="dark"] .mobile-category-option:hover,
+:root[data-theme="dark"] .mobile-category-option[aria-pressed="true"]{
+  background:#303030 !important;
+}
