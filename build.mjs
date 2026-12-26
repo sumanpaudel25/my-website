@@ -256,7 +256,7 @@ const svg = name => iconMarkup(name)
 const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
 const resourceRow = r => {
   const g = groupOf(r)
-  return `<li class="item" data-cat="${esc(g.id)}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
+  return `<li class="item" data-cat="${esc(g.id)}" data-title="${esc(r.title.toLowerCase())}" data-date="${esc(r.date || '')}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
   <span class="ico">${svg(g.icon)}</span>
   <div class="info">
     <h3><a href="${r.url}">${esc(r.title)}</a></h3>
@@ -271,108 +271,65 @@ page('resources/index.html', {
   title: 'Resources', description: res.description,
   body: `<h1>Resources</h1>
 <p class="lead">${esc(res.intro || 'Files and notes, sorted by type.')}</p>
-<div class="library">
-  <aside>
-    <input id="q" type="search" placeholder="Search resources" aria-label="Search resources">
-    <div class="mobile-category-picker" id="mobile-category-picker">
-      <span class="mobile-category-label">Browse by category</span>
-      <button class="mobile-category-trigger" id="mobile-category-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-category-menu">
-        <span class="mobile-category-current-icon">${iconMarkup('fa-layer-group')}</span>
-        <span class="mobile-category-current-label">All resources</span>
-        <i class="fa-solid fa-chevron-down mobile-category-chevron" aria-hidden="true"></i>
-      </button>
-      <div class="mobile-category-menu" id="mobile-category-menu" role="group" aria-label="Resource categories" inert>
-        <button class="mobile-category-option" type="button" data-id="all" aria-pressed="true">${iconMarkup('fa-layer-group')}<span>All resources</span><i class="fa-solid fa-check mobile-category-check" aria-hidden="true"></i></button>
-        ${groups.map(g => `<button class="mobile-category-option" type="button" data-id="${esc(g.id)}" aria-pressed="false">${iconMarkup(g.icon)}<span>${esc(g.name)}</span><i class="fa-solid fa-check mobile-category-check" aria-hidden="true"></i></button>`).join('')}
-      </div>
-    </div>
-    <nav class="desktop-categories" aria-label="Categories"><ul class="cats">
-      ${groups.map(g => chip(g.id, g.name, g.icon, resources.filter(r => groupOf(r) === g).length)).join('')}
-    </ul></nav>
-    <a id="clear-filter" class="clear-filter" href="/resources/" hidden>Clear filter</a>
-  </aside>
+<div class="resource-toolbar" aria-label="Resource controls">
+  <label class="resource-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="q" type="search" placeholder="Search resources" aria-label="Search resources"></label>
+  <label class="toolbar-field"><span>Category</span><select id="category-filter" aria-label="Filter by category"><option value="all">All resources</option>${groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select></label>
+  <label class="toolbar-field"><span>Sort by</span><select id="sort-order" aria-label="Sort resources"><option value="date-desc">Date added: newest first</option><option value="date-asc">Date added: oldest first</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select></label>
+  <div class="toolbar-field view-field"><span>Display</span><div class="view-switch" role="group" aria-label="Display style"><button type="button" id="list-view" class="is-active" aria-pressed="true" title="List view"><i class="fa-solid fa-list"></i></button><button type="button" id="grid-view" aria-pressed="false" title="Grid view"><i class="fa-solid fa-grip"></i></button></div></div>
+  <label class="toolbar-field size-field"><span>Size</span><select id="display-size" aria-label="Display size"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="large">Large</option></select></label>
+</div>
+<div class="library resource-library">
   <section aria-live="polite">
-    <h2 id="heading">All resources</h2>
+    <div class="resource-results-heading"><h2 id="heading">All resources</h2><span id="result-count">${resources.length} items</span></div>
     <ul class="items">${resources.map(resourceRow).join('')}</ul>
     <p id="none" class="empty"${resources.length ? ' hidden' : ''}>Nothing here yet.</p>
   </section>
 </div>`,
   script: `<script>
-const q = document.getElementById('q')
-const links = [...document.querySelectorAll('.cats a')]
-const items = [...document.querySelectorAll('.item')]
-const none = document.getElementById('none')
-const clearFilter = document.getElementById('clear-filter')
-const picker = document.getElementById('mobile-category-picker')
-const pickerTrigger = document.getElementById('mobile-category-trigger')
-const pickerMenu = document.getElementById('mobile-category-menu')
-const pickerOptions = [...pickerMenu.querySelectorAll('.mobile-category-option')]
-const currentIcon = pickerTrigger.querySelector('.mobile-category-current-icon')
-const currentLabel = pickerTrigger.querySelector('.mobile-category-current-label')
-let cat = 'all'
-function setPickerOpen(open) {
-  picker.classList.toggle('is-open', open)
-  pickerTrigger.setAttribute('aria-expanded', String(open))
-  pickerMenu.inert = !open
+const q=document.getElementById('q')
+const category=document.getElementById('category-filter')
+const sort=document.getElementById('sort-order')
+const size=document.getElementById('display-size')
+const list=document.querySelector('.items')
+const items=[...list.querySelectorAll('.item')]
+const none=document.getElementById('none')
+const heading=document.getElementById('heading')
+const count=document.getElementById('result-count')
+const listButton=document.getElementById('list-view')
+const gridButton=document.getElementById('grid-view')
+let cat=new URLSearchParams(location.hash.slice(1)).toString()
+cat=decodeURIComponent(location.hash.slice(1))
+if(category.querySelector('option[value="'+CSS.escape(cat)+'"]')) category.value=cat
+function render(){
+ const term=q.value.trim().toLowerCase()
+ const selected=category.value
+ const visible=items.filter(item=>(selected==='all'||item.dataset.cat===selected)&&item.dataset.text.includes(term))
+ const mode=sort.value
+ visible.sort((a,b)=>{
+  if(mode.startsWith('name')) return a.dataset.title.localeCompare(b.dataset.title)*(mode==='name-asc'?1:-1)
+  const diff=(Date.parse(a.dataset.date)||0)-(Date.parse(b.dataset.date)||0)
+  return diff*(mode==='date-asc'?1:-1)||a.dataset.title.localeCompare(b.dataset.title)
+ })
+ for(const item of items)item.hidden=!visible.includes(item)
+ for(const item of visible)list.appendChild(item)
+ heading.textContent=selected==='all'?'All resources':category.selectedOptions[0].textContent
+ count.textContent=visible.length+' '+(visible.length===1?'item':'items')
+ none.hidden=visible.length>0
+ none.textContent=term?'Nothing matches your search.':'No resources in this category yet.'
 }
-function syncPicker() {
-  const selected = pickerOptions.find(option => option.dataset.id === cat) || pickerOptions[0]
-  currentIcon.innerHTML = selected.querySelector('i').outerHTML
-  currentLabel.textContent = selected.querySelector('span').textContent
-  for (const option of pickerOptions) option.setAttribute('aria-pressed', String(option.dataset.id === cat))
+function setView(mode){
+ const grid=mode==='grid'
+ list.classList.toggle('is-grid',grid)
+ listButton.classList.toggle('is-active',!grid);gridButton.classList.toggle('is-active',grid)
+ listButton.setAttribute('aria-pressed',String(!grid));gridButton.setAttribute('aria-pressed',String(grid))
 }
-function show() {
-  const term = q.value.trim().toLowerCase()
-  let n = 0
-  for (const li of items) {
-    li.hidden = (cat !== 'all' && li.dataset.cat !== cat) || !li.dataset.text.includes(term)
-    if (!li.hidden) n++
-  }
-  for (const a of links) a.setAttribute('aria-current', a.dataset.id === cat)
-  syncPicker()
-  const current = links.find(a => a.dataset.id === cat)
-  document.getElementById('heading').textContent = current ? current.querySelector('span').textContent : 'All resources'
-  clearFilter.hidden = cat === 'all'
-  none.hidden = n > 0
-  none.textContent = term ? 'Nothing matches that search.' : 'Nothing here yet.'
-}
-function fromHash() {
-  const id = decodeURIComponent(location.hash.slice(1))
-  cat = links.some(a => a.dataset.id === id) ? id : 'all'
-  show()
-}
-for (const a of links) a.addEventListener('click', e => {
-  e.preventDefault()
-  cat = a.dataset.id
-  history.replaceState(null, '', a.getAttribute('href'))
-  show()
-})
-clearFilter.addEventListener('click', e => {
-  e.preventDefault()
-  cat = 'all'
-  history.replaceState(null, '', location.pathname)
-  show()
-})
-pickerTrigger.addEventListener('click', () => setPickerOpen(!picker.classList.contains('is-open')))
-for (const option of pickerOptions) option.addEventListener('click', () => {
-  cat = option.dataset.id
-  history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + encodeURIComponent(cat))
-  setPickerOpen(false)
-  show()
-  pickerTrigger.focus()
-})
-document.addEventListener('click', event => {
-  if (!picker.contains(event.target)) setPickerOpen(false)
-})
-picker.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    setPickerOpen(false)
-    pickerTrigger.focus()
-  }
-})
-q.addEventListener('input', show)
-addEventListener('hashchange', fromHash)
-fromHash()
+q.addEventListener('input',render)
+category.addEventListener('change',()=>{history.replaceState(null,'',category.value==='all'?location.pathname:'#'+encodeURIComponent(category.value));render()})
+sort.addEventListener('change',render)
+size.addEventListener('change',()=>list.dataset.size=size.value)
+listButton.addEventListener('click',()=>setView('list'))
+gridButton.addEventListener('click',()=>setView('grid'))
+render()
 </script>`
 })
 
