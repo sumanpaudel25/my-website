@@ -536,3 +536,10 @@ main.wrap{flex:1 0 auto}
 .share-action:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .share-feedback{font-size:.78rem;color:var(--soft)}
 @media(max-width:480px){.share-page{gap:8px 10px}.share-icons{gap:6px}.share-action{width:32px;height:32px}}
+
+
+/* About page: compact circular portrait beside the biography on desktop */
+.about-content{display:flex;align-items:flex-start;gap:clamp(22px,4vw,42px);max-width:58rem;margin:22px auto 0}
+.about-photo{width:clamp(112px,16vw,176px);height:clamp(112px,16vw,176px);flex:0 0 auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center;box-shadow:0 8px 24px rgba(20,36,58,.12)}
+.about-content .prose{flex:1;min-width:0;margin-top:0}
+@media(max-width:760px){.about-content{flex-direction:column;align-items:center;gap:16px;margin-top:18px}.about-photo{width:116px;height:116px}.about-content .prose{width:100%}}
