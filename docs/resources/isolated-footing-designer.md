@@ -7,6 +7,5 @@ description: >-
 link: /tools/isolated-footing/
 draft: false
 ---
-![image.png](/images/image.png)
 
 An interactive design application for isolated column footings. Open the calculator to enter project data and generate the design report.
