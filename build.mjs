@@ -79,7 +79,7 @@ function page(out, { title, description, body, script = '' }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top site-header">
   <a class="brand" href="/" aria-label="${esc(settings.name)} home"><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
-  <button class="mobile-nav-trigger" id="mobile-nav-trigger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+  <button class="mobile-nav-trigger" id="mobile-nav-trigger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
   <nav id="main-nav" aria-label="Main">${links}</nav>
   <div class="theme-switcher" id="theme-switcher">
     <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose color theme">
