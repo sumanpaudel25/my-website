@@ -92,7 +92,7 @@ input[type=search]:focus{border-color:var(--blue)}
 .info h3{margin:0;font-size:1.08rem}
 .info p{margin:2px 0 0;color:var(--soft);font-size:.95rem}
 .item h3 a,.post h2 a{color:var(--ink);text-decoration:none}
-.item h3 a::after,.post h2 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.item h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
 .tags{display:flex;flex-wrap:wrap;gap:0 14px;font-size:.85rem!important;color:var(--soft)}
 .get{position:relative;z-index:1;flex:none;border:1.5px solid var(--blue);border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;text-decoration:none}
 .get:hover{background:var(--blue);color:var(--paper)}
@@ -240,12 +240,9 @@ article{max-width:48rem}article>h1{font-size:clamp(2.3rem,5vw,3.7rem);line-heigh
 .theme-menu button[aria-pressed="true"] .theme-check{opacity:1}
 @keyframes theme-menu-in{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-/* Subtle scroll-in and hover feedback across the page */
-.reveal-in{opacity:0;transform:translateY(14px);transition:opacity .55s ease var(--reveal-delay,0ms),transform .55s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)}
-.reveal-in.is-visible{opacity:1;transform:translateY(0)}
-.item .ico,.cats a,.register li,.more a{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
-.cats a:hover,.more a:hover{transform:translateX(3px)}
-.register li:hover{transform:translateX(3px)}
+/* Lightweight interaction feedback without scroll-triggered motion */
+.cats a,.more a,.register li{transition:background-color .16s ease,border-color .16s ease}
+.cats a:hover,.more a:hover{background-color:var(--tint)}
 button:focus-visible,.theme-menu button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:760px){
   .site-header{flex-wrap:wrap;flex-direction:row;align-items:center;gap:10px}
@@ -257,7 +254,16 @@ button:focus-visible,.theme-menu button:focus-visible{outline:2px solid var(--re
 }
 @media(max-width:420px){.theme-trigger{gap:6px;padding:8px 10px}.theme-trigger-label{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){
-  .reveal-in{opacity:1;transform:none;transition:none!important}
   .theme-menu{animation:none!important}
   .theme-trigger,.theme-chevron,.cats a,.more a,.register li{transition:none!important}
+}
+
+/* Entire blog card is a single, keyboard-accessible click target */
+.post{cursor:pointer}
+.post-card-link{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.post-card-link:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.post h2{color:var(--ink);transition:color .16s ease}
+.post:hover h2{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){
+  .post h2{transition:none!important}
 }
