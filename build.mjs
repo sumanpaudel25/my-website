@@ -402,8 +402,8 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
 <article${isBlog ? ' class="blog-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}">${back[1]}</a></p>` : ''}
 <h1>${esc(e.title)}</h1>
-${day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
-${isBlog ? `<p class="date">By ${esc(authorOf(e))}</p>` : ''}
+${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
+${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
 ${summary}
 ${isBlog && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
 ${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
