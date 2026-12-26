@@ -52,7 +52,7 @@ const OTHER = { id: 'other', name: 'Other', icon: 'Folder' }
 const groupOf = r => categories.find(c => c.id === slugOf(r.category)) || categories.find(c => slugOf(c.name) === slugOf(r.category)) || OTHER
 const groups = [...categories, ...(resources.some(r => groupOf(r) === OTHER) ? [OTHER] : [])]
 
-const nav = [['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About'],
+const nav = [['/', 'Home'], ['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About'],
   ...pages.filter(p => p.menu).map(p => [p.url, p.title])]
 
 const urls = []
