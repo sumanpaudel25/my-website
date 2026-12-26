@@ -9,7 +9,6 @@ link: /tools/strap-footing-3-columns/
 draft: false
 ---
 
-# Three-Column Strap Footing Designer
 
 An interactive reinforced-concrete design tool for a **three-column connected foundation system**. The two outer columns (C1 and C3) are located at property lines, with their end footings arranged flush with the outer faces of the columns. The middle column (C2) is supported on an interior footing. A continuous rigid strap-beam arrangement connects the three footing locations.
 
