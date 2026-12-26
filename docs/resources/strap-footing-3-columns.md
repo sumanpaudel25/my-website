@@ -6,11 +6,11 @@ description: >-
   interior middle footing to IS 456:2000. Includes load/moment inputs,
   strap-beam analysis and design, checks, reinforcement, drawings and PDF
   report.
+date: 2026-12-20
 image: /images/image-2.png
 link: /tools/strap-footing-3-columns/
 draft: false
 ---
-
 An interactive reinforced-concrete design tool for a **three-column connected foundation system**. The two outer columns (C1 and C3) are located at property lines, with their end footings arranged flush with the outer faces of the columns. The middle column (C2) is supported on an interior footing. A continuous rigid strap-beam arrangement connects the three footing locations.
 
 This layout is intended for cases where both end columns are constrained by property boundaries and a conventional centred isolated footing cannot be placed at either end. The middle footing and connecting strap system are considered together in the design workflow.
