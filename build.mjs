@@ -6,7 +6,8 @@ import { marked } from 'marked'
 
 marked.setOptions({ gfm: true, breaks: false })
 
-const host = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'sumanpdl-resources.vercel.app')
+const basePath = process.env.SITE_BASE_PATH || ''
+const host = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'sumanpdl-resources.vercel.app') + basePath
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const read = f => existsSync(f) ? matter(readFileSync(f, 'utf8')) : { data: {}, content: '' }
 const settings = {
@@ -514,6 +515,25 @@ const about = read('docs/about.md')
 article({ title: 'About', ...about.data, out: 'about.html', content: about.content.replace(/^\s*# .*$/m, '') }, {})
 
 page('404.html', { title: 'Page not found', body: '<h1>Page not found</h1><p>The link may be old. <a href="/resources/">Look through the resources</a>.</p>' })
+
+// GitHub project Pages are served from a repository subpath. Prefix root-relative
+// asset and navigation URLs only when a base path is explicitly configured.
+if (basePath) {
+  const prefix = basePath.replace(/\\/$/, '')
+  const rewrite = dir => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const file = `${dir}/${entry.name}`
+      if (entry.isDirectory()) { rewrite(file); continue }
+      if (!/\\.(html|css|js|xml|txt|webmanifest)$/i.test(entry.name)) continue
+      const source = readFileSync(file, 'utf8')
+      const updated = source
+        .replace(/\\b(href|src|action|poster)=(["'])\\/(?!\\/)/g, (_, attr, quote) => `${attr}=${quote}${prefix}/`)
+        .replace(/url\\((\\s*["']?)\\/(?!\\/)/g, (_, quote) => `url(${quote}${prefix}/`)
+      if (updated !== source) writeFileSync(file, updated)
+    }
+  }
+  rewrite('dist')
+}
 
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc></url>`).join('')}</urlset>`)
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${host}/sitemap.xml\n`)
