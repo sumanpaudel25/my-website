@@ -313,3 +313,30 @@ article{margin-left:auto;margin-right:auto}
 /* Wider centered reading column for individual blog articles */
 .blog-article{max-width:64rem}
 @media(max-width:760px){.blog-article{max-width:100%}}
+
+
+/* Blog article table of contents: sticky desktop rail and collapsible mobile version */
+.blog-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(28px,4vw,64px);align-items:start;max-width:calc(64rem + 220px + 64px);margin:0 auto}
+.blog-layout .blog-article{max-width:none;min-width:0;width:100%;margin:0}
+.desktop-toc{position:sticky;top:104px;max-height:calc(100vh - 124px);overflow-y:auto;padding:14px 0 14px 16px;border-left:1px solid var(--rule)}
+.toc-title{margin:0 0 10px;font-size:.78rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.desktop-toc nav,.mobile-toc nav{display:grid;gap:4px}
+.toc-link{display:block;padding:6px 9px;border-left:2px solid transparent;border-radius:0 7px 7px 0;color:var(--soft);font-size:.84rem;line-height:1.45;text-decoration:none;transition:color .15s,border-color .15s,background .15s}
+.toc-link:hover{color:var(--blue);background:var(--tint)}
+.toc-link.is-active{color:var(--blue);border-left-color:var(--blue);background:var(--tint);font-weight:700}
+.toc-level-3{padding-left:20px;font-size:.8rem}
+.mobile-toc{display:none}
+.blog-article .prose h2,.blog-article .prose h3{scroll-margin-top:100px}
+@media(max-width:760px){
+  .blog-layout{display:block;max-width:100%}
+  .blog-layout .blog-article{max-width:100%;margin:0}
+  .desktop-toc{display:none}
+  .mobile-toc{display:block;margin:18px 0 24px;border:1px solid var(--rule);border-radius:12px;background:var(--tint);overflow:hidden}
+  .mobile-toc summary{padding:12px 15px;color:var(--ink);font-weight:700;cursor:pointer;list-style:none}
+  .mobile-toc summary::-webkit-details-marker{display:none}
+  .mobile-toc summary:after{content:"+";float:right;color:var(--blue);font-size:1.1rem;line-height:1}
+  .mobile-toc[open] summary:after{content:"−"}
+  .mobile-toc nav{padding:0 12px 12px}
+  .mobile-toc .toc-link{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){.toc-link{transition:none!important}}
