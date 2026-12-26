@@ -2,13 +2,12 @@
 title: Strap Footing Designer (2 Columns)
 category: website
 description: >-
-  Design a two-column strap footing for an edge column and an interior column
-  to IS 456:2000. Includes eccentric footing layout, strap-beam analysis and
+  Design a two-column strap footing for an edge column and an interior column to
+  IS 456:2000. Includes eccentric footing layout, strap-beam analysis and
   design, reinforcement, column bearing/dowels, drawings and a PDF report.
 link: /tools/strap-footing-2-columns/
 draft: false
 ---
-
 
 An interactive reinforced-concrete design tool for a **two-column strap footing system** where one column is close to a property boundary and the other column is supported on an interior footing. The edge footing is arranged flush with the outer face of the boundary-side column, and a strap beam connects the two footing units.
 
