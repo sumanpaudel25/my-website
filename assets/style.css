@@ -562,3 +562,31 @@ main.wrap{flex:1 0 auto}
 .theme-trigger-icon{font-size:1.08rem}
 .theme-chevron{display:none}
 @media(max-width:760px){.theme-trigger{width:38px;height:38px;padding:0}}
+
+
+/* Neutral charcoal night theme: remove blue cast from dark surfaces */
+:root[data-theme="dark"]{
+  --paper:#171717;
+  --ink:#eeeeee;
+  --soft:#b5b5b5;
+  --rule:#383838;
+  --tint:#292929;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] main.wrap,
+:root[data-theme="dark"] .foot{background-color:#171717}
+:root[data-theme="dark"] .library aside,
+:root[data-theme="dark"] .item,
+:root[data-theme="dark"] .post,
+:root[data-theme="dark"] .latest,
+:root[data-theme="dark"] .mobile-category-trigger,
+:root[data-theme="dark"] .mobile-category-menu,
+:root[data-theme="dark"] .theme-menu,
+:root[data-theme="dark"] .visual{
+  background:#202020;
+  background-image:none;
+}
+:root[data-theme="dark"] .theme-menu button:hover,
+:root[data-theme="dark"] .theme-menu button[aria-pressed="true"]{background:#303030}
+:root[data-theme="dark"] .site-header{border-bottom-color:#383838}
