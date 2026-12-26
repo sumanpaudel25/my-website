@@ -360,14 +360,45 @@ page('blog/index.html', {
   ${posts.length > 1 ? '<input id="q" type="search" placeholder="Search articles" aria-label="Search articles">' : ''}
 </div>
 ${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
+${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-label="Blog pages"></nav>' : ''}
 <p id="none" class="empty" hidden>Nothing matches that search.</p>`,
   script: posts.length > 1 ? `<script>
-document.getElementById('q').addEventListener('input', e => {
-  const term = e.target.value.trim().toLowerCase()
-  let n = 0
-  for (const li of document.querySelectorAll('.post')) { li.hidden = !li.dataset.text.includes(term); if (!li.hidden) n++ }
-  document.getElementById('none').hidden = n > 0
-})
+(() => {
+  const cards = [...document.querySelectorAll('.post')]
+  const search = document.getElementById('q')
+  const none = document.getElementById('none')
+  const pagination = document.getElementById('blog-pagination')
+  const pageSize = 6
+  let currentPage = 1
+  function render() {
+    const term = search ? search.value.trim().toLowerCase() : ''
+    const filtered = cards.filter(card => card.dataset.text.includes(term))
+    const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+    currentPage = Math.min(currentPage, pageCount)
+    const start = (currentPage - 1) * pageSize
+    cards.forEach(card => { card.hidden = true })
+    filtered.slice(start, start + pageSize).forEach(card => { card.hidden = false })
+    none.hidden = filtered.length > 0
+    if (!pagination) return
+    pagination.innerHTML = ''
+    if (pageCount <= 1) { pagination.hidden = true; return }
+    pagination.hidden = false
+    const addButton = (label, page, disabled, active = false) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = label
+      button.disabled = disabled
+      if (active) button.setAttribute('aria-current', 'page')
+      button.addEventListener('click', () => { currentPage = page; render() })
+      pagination.append(button)
+    }
+    addButton('Previous', currentPage - 1, currentPage === 1)
+    for (let page = 1; page <= pageCount; page++) addButton(String(page), page, false, page === currentPage)
+    addButton('Next', currentPage + 1, currentPage === pageCount)
+  }
+  if (search) search.addEventListener('input', () => { currentPage = 1; render() })
+  render()
+})()
 </script>` : ''
 })
 
