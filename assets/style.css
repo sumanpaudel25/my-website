@@ -447,3 +447,10 @@ main.wrap{flex:1 0 auto}
 .back a{text-decoration:none}
 .back .back-icon{text-decoration:none;display:inline-block;font-weight:600}
 .back .back-label{text-decoration:underline;text-underline-offset:3px}
+
+/* Blog card metadata: reading time sits on its own line below the date */
+.post .blog-meta{display:block;margin:0}
+.post .blog-read-time{margin-top:2px}
+/* Author link on individual blog articles should not be underlined */
+.blog-article>.date a{text-decoration:none}
+.blog-article>.date a:hover{text-decoration:none}
