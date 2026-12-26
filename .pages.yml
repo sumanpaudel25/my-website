@@ -10,21 +10,6 @@ media:
     categories: [image]
 
 content:
-  - name: categories
-    label: Resource categories
-    type: collection
-    path: docs/categories
-    filename: "{primary}.md"
-    view:
-      fields: [title, order]
-      primary: title
-      sort: [order, title]
-      default: { sort: order, order: asc }
-    fields:
-      - { name: title, label: Category name, type: string, required: true }
-      - { name: icon, label: Icon, type: select, default: Folder, options: { values: [Pencil, Table, Set square, Document, Computer, Folder] } }
-      - { name: order, label: Position, type: number, description: Smaller numbers show first. }
-
   - name: resources
     label: Resources
     type: collection
@@ -77,6 +62,21 @@ content:
       - { name: description, label: Summary, type: text }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
       - { name: draft, label: Hide from website, type: boolean, default: false }
+
+  - name: categories
+    label: Resource categories
+    type: collection
+    path: docs/categories
+    filename: "{primary}.md"
+    view:
+      fields: [title, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Category name, type: string, required: true }
+      - { name: icon, label: Icon name, type: string, default: fa-folder, description: 'Choose a free solid icon from [Font Awesome](https://fontawesome.com/search?o=r&m=free) and enter its class name without the fa-solid prefix. Examples: fa-calculator, fa-file-pdf, fa-file-excel, fa-table, fa-ruler-combined, fa-drafting-compass, fa-folder.' }
+      - { name: order, label: Position, type: number, description: Smaller numbers show first. }
 
   - name: home
     label: Home page
