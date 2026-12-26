@@ -4,6 +4,8 @@ import { dirname } from 'node:path'
 import matter from 'gray-matter'
 import { marked } from 'marked'
 
+marked.setOptions({ gfm: true, breaks: false })
+
 const host = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'sumanpdl-resources.vercel.app')
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const read = f => existsSync(f) ? matter(readFileSync(f, 'utf8')) : { data: {}, content: '' }
@@ -449,6 +451,19 @@ const article = (e, options) => page(e.out, {
   title: e.title, description: e.description,
   body: blogBody(e, options),
   script: e.out.startsWith('blog/') ? `<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\\\(', '\\\\)']],
+    displayMath: [['\\\\[', '\\\\]'], ['$', '$']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
 (() => {
   const links = [...document.querySelectorAll('.toc-link')]
   const headings = links.map(link => document.getElementById(link.dataset.tocId)).filter(Boolean)
