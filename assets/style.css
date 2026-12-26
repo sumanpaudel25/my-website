@@ -167,3 +167,8 @@ article{max-width:48rem}article>h1{font-size:clamp(2.3rem,5vw,3.7rem);line-heigh
 .cats i{width:20px;flex:none;text-align:center;font-size:1rem}
 .ico i{font-size:1.45rem;line-height:1}
 .types i{display:block;margin-bottom:12px;color:var(--blue);font-size:2rem}
+
+
+/* Plain-text control for clearing an active resource category filter */
+.clear-filter{display:inline-block;margin:12px 10px 0;color:var(--blue);font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.clear-filter:hover{color:var(--ink)}
