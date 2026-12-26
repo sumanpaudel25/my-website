@@ -179,11 +179,18 @@ page('resources/index.html', {
 <div class="library">
   <aside>
     <input id="q" type="search" placeholder="Search resources" aria-label="Search resources">
-    <label class="mobile-category-label" for="mobile-category">Choose a category</label>
-    <select id="mobile-category" class="mobile-category" aria-label="Filter resources by category">
-      <option value="all">All resources</option>
-      ${groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}
-    </select>
+    <div class="mobile-category-picker" id="mobile-category-picker">
+      <span class="mobile-category-label">Browse by category</span>
+      <button class="mobile-category-trigger" id="mobile-category-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-category-menu">
+        <span class="mobile-category-current-icon">${iconMarkup('fa-layer-group')}</span>
+        <span class="mobile-category-current-label">All resources</span>
+        <i class="fa-solid fa-chevron-down mobile-category-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="mobile-category-menu" id="mobile-category-menu" role="group" aria-label="Resource categories" inert>
+        <button class="mobile-category-option" type="button" data-id="all" aria-pressed="true">${iconMarkup('fa-layer-group')}<span>All resources</span><i class="fa-solid fa-check mobile-category-check" aria-hidden="true"></i></button>
+        ${groups.map(g => `<button class="mobile-category-option" type="button" data-id="${esc(g.id)}" aria-pressed="false">${iconMarkup(g.icon)}<span>${esc(g.name)}</span><i class="fa-solid fa-check mobile-category-check" aria-hidden="true"></i></button>`).join('')}
+      </div>
+    </div>
     <nav class="desktop-categories" aria-label="Categories"><ul class="cats">
       ${groups.map(g => chip(g.id, g.name, g.icon, resources.filter(r => groupOf(r) === g).length)).join('')}
     </ul></nav>
@@ -201,8 +208,24 @@ const links = [...document.querySelectorAll('.cats a')]
 const items = [...document.querySelectorAll('.item')]
 const none = document.getElementById('none')
 const clearFilter = document.getElementById('clear-filter')
-const mobileCategory = document.getElementById('mobile-category')
+const picker = document.getElementById('mobile-category-picker')
+const pickerTrigger = document.getElementById('mobile-category-trigger')
+const pickerMenu = document.getElementById('mobile-category-menu')
+const pickerOptions = [...pickerMenu.querySelectorAll('.mobile-category-option')]
+const currentIcon = pickerTrigger.querySelector('.mobile-category-current-icon')
+const currentLabel = pickerTrigger.querySelector('.mobile-category-current-label')
 let cat = 'all'
+function setPickerOpen(open) {
+  picker.classList.toggle('is-open', open)
+  pickerTrigger.setAttribute('aria-expanded', String(open))
+  pickerMenu.inert = !open
+}
+function syncPicker() {
+  const selected = pickerOptions.find(option => option.dataset.id === cat) || pickerOptions[0]
+  currentIcon.innerHTML = selected.querySelector('i').outerHTML
+  currentLabel.textContent = selected.querySelector('span').textContent
+  for (const option of pickerOptions) option.setAttribute('aria-pressed', String(option.dataset.id === cat))
+}
 function show() {
   const term = q.value.trim().toLowerCase()
   let n = 0
@@ -211,7 +234,7 @@ function show() {
     if (!li.hidden) n++
   }
   for (const a of links) a.setAttribute('aria-current', a.dataset.id === cat)
-  mobileCategory.value = cat
+  syncPicker()
   const current = links.find(a => a.dataset.id === cat)
   document.getElementById('heading').textContent = current ? current.querySelector('span').textContent : 'All resources'
   clearFilter.hidden = cat === 'all'
@@ -235,10 +258,22 @@ clearFilter.addEventListener('click', e => {
   history.replaceState(null, '', location.pathname)
   show()
 })
-mobileCategory.addEventListener('change', () => {
-  cat = mobileCategory.value
+pickerTrigger.addEventListener('click', () => setPickerOpen(!picker.classList.contains('is-open')))
+for (const option of pickerOptions) option.addEventListener('click', () => {
+  cat = option.dataset.id
   history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + encodeURIComponent(cat))
+  setPickerOpen(false)
   show()
+  pickerTrigger.focus()
+})
+document.addEventListener('click', event => {
+  if (!picker.contains(event.target)) setPickerOpen(false)
+})
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    setPickerOpen(false)
+    pickerTrigger.focus()
+  }
 })
 q.addEventListener('input', show)
 addEventListener('hashchange', fromHash)
