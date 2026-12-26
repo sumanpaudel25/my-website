@@ -400,7 +400,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const summary = e.description ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isBlog ? 'blog-layout' : 'entry-layout'}">
 <article${isBlog ? ' class="blog-article"' : ''}>
-${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span><span class="back-label">${back[1]}</span></a></p>` : ''}
+${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
 <h1>${esc(e.title)}</h1>
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
