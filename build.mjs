@@ -430,9 +430,10 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const tocLinks = headingItems.map(item => `<a class="toc-link toc-level-${item.depth}" href="#${encodeURIComponent(item.id)}" data-toc-id="${item.id}">${esc(item.text)}</a>`).join('')
   const toc = headingItems.length ? `<nav aria-label="On this page">${tocLinks}</nav>` : ''
   const isBlog = e.out.startsWith('blog/')
+  const isResource = e.out.startsWith('resources/')
   const summary = e.description ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isBlog ? 'blog-layout' : 'entry-layout'}">
-<article${isBlog ? ' class="blog-article"' : ''}>
+<article${isBlog ? ' class="blog-article"' : isResource ? ' class="resource-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
 <h1>${esc(e.title)}</h1>
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
