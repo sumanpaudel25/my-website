@@ -382,3 +382,10 @@ article{margin-left:auto;margin-right:auto}
   .site-header nav#main-nav{left:auto;right:0;border-right:0;border-left:1px solid var(--rule);border-radius:18px 0 0 18px;box-shadow:-18px 0 45px rgba(10,25,45,.16);transform:translateX(105%)}
   .site-header nav#main-nav.is-open{transform:translateX(0)}
 }
+
+/* Keep editorial and hero images compact on desktop without affecting mobile layouts */
+@media(min-width:761px){
+  .visual img{max-height:340px;object-fit:cover}
+  .cover{width:min(100%,680px);max-height:360px;object-fit:contain;margin-left:auto;margin-right:auto}
+  .prose img{width:auto;max-width:min(100%,680px);max-height:420px;object-fit:contain;margin-left:auto;margin-right:auto}
+}
