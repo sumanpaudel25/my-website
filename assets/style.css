@@ -466,3 +466,12 @@ main.wrap{flex:1 0 auto}
 .blog-pagination button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
 .blog-pagination button[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .blog-pagination button:disabled{opacity:.42;cursor:not-allowed}
+
+
+/* Mathematical notation in blog articles */
+.blog-article .prose mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.blog-article .prose mjx-container[display="true"]{margin:1.4em 0; padding:.15em 0}
+.blog-article .prose mjx-container[jax="CHTML"]{font-size:1.04em}
+@media(max-width:760px){
+  .blog-article .prose mjx-container[display="true"]{font-size:.92em}
+}
