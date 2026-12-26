@@ -454,3 +454,7 @@ main.wrap{flex:1 0 auto}
 /* Author link on individual blog articles should not be underlined */
 .blog-article>.date a{text-decoration:none}
 .blog-article>.date a:hover{text-decoration:none}
+
+/* Keep blog-list titles and summaries to a single line with an ellipsis */
+.posts .post h2,
+.posts .post>div>p:not(.tags){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
