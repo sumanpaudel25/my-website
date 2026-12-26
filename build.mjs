@@ -519,16 +519,16 @@ page('404.html', { title: 'Page not found', body: '<h1>Page not found</h1><p>The
 // GitHub project Pages are served from a repository subpath. Prefix root-relative
 // asset and navigation URLs only when a base path is explicitly configured.
 if (basePath) {
-  const prefix = basePath.replace(/\\/$/, '')
+  const prefix = basePath.endsWith('/') ? basePath.slice(0, -1) : basePath
   const rewrite = dir => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const file = `${dir}/${entry.name}`
       if (entry.isDirectory()) { rewrite(file); continue }
-      if (!/\\.(html|css|js|xml|txt|webmanifest)$/i.test(entry.name)) continue
+      if (!/\.(html|css|js|xml|txt|webmanifest)$/i.test(entry.name)) continue
       const source = readFileSync(file, 'utf8')
       const updated = source
-        .replace(/\\b(href|src|action|poster)=(["'])\\/(?!\\/)/g, (_, attr, quote) => `${attr}=${quote}${prefix}/`)
-        .replace(/url\\((\\s*["']?)\\/(?!\\/)/g, (_, quote) => `url(${quote}${prefix}/`)
+        .replace(/\b(href|src|action|poster)=(["'])\/(?!\/)/g, (_, attr, quote) => `${attr}=${quote}${prefix}/`)
+        .replace(/url\((\s*["']?)\/(?!\/)/g, (_, quote) => `url(${quote}${prefix}/`)
       if (updated !== source) writeFileSync(file, updated)
     }
   }
