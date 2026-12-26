@@ -179,7 +179,12 @@ page('resources/index.html', {
 <div class="library">
   <aside>
     <input id="q" type="search" placeholder="Search resources" aria-label="Search resources">
-    <nav aria-label="Categories"><ul class="cats">
+    <label class="mobile-category-label" for="mobile-category">Choose a category</label>
+    <select id="mobile-category" class="mobile-category" aria-label="Filter resources by category">
+      <option value="all">All resources</option>
+      ${groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}
+    </select>
+    <nav class="desktop-categories" aria-label="Categories"><ul class="cats">
       ${groups.map(g => chip(g.id, g.name, g.icon, resources.filter(r => groupOf(r) === g).length)).join('')}
     </ul></nav>
     <a id="clear-filter" class="clear-filter" href="/resources/" hidden>Clear filter</a>
@@ -196,6 +201,7 @@ const links = [...document.querySelectorAll('.cats a')]
 const items = [...document.querySelectorAll('.item')]
 const none = document.getElementById('none')
 const clearFilter = document.getElementById('clear-filter')
+const mobileCategory = document.getElementById('mobile-category')
 let cat = 'all'
 function show() {
   const term = q.value.trim().toLowerCase()
@@ -205,6 +211,7 @@ function show() {
     if (!li.hidden) n++
   }
   for (const a of links) a.setAttribute('aria-current', a.dataset.id === cat)
+  mobileCategory.value = cat
   const current = links.find(a => a.dataset.id === cat)
   document.getElementById('heading').textContent = current ? current.querySelector('span').textContent : 'All resources'
   clearFilter.hidden = cat === 'all'
@@ -228,6 +235,11 @@ clearFilter.addEventListener('click', e => {
   history.replaceState(null, '', location.pathname)
   show()
 })
+mobileCategory.addEventListener('change', () => {
+  cat = mobileCategory.value
+  history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + encodeURIComponent(cat))
+  show()
+})
 q.addEventListener('input', show)
 addEventListener('hashchange', fromHash)
 fromHash()
@@ -236,12 +248,13 @@ fromHash()
 
 // Blog index: newest article large, the rest in a grid
 const minutes = p => Math.max(1, Math.round(p.content.split(/\s+/).filter(Boolean).length / 200))
+const authorOf = p => p.author || 'Er. Suman Paudel'
 const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' has-image' : ''}" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
   ${p.image ? `<img src="${esc(encodeURI(p.image))}" alt="" loading="lazy">` : ''}
   <div>
     <h2><a href="${p.url}">${esc(p.title)}</a></h2>
     ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-    <p class="tags">${day(p.date) ? `<span>${day(p.date)}</span>` : ''}<span>${minutes(p)} min read</span></p>
+    <p class="tags">${day(p.date) ? `<span>${day(p.date)}</span>` : ''}<span>By ${esc(authorOf(p))}</span><span>${minutes(p)} min read</span></p>
   </div>
 </li>`
 const blog = read('docs/blog/index.md').data
@@ -270,6 +283,7 @@ const article = (e, { back, extra = '', after = '' }) => page(e.out, {
 ${back ? `<p class="back"><a href="${back[0]}">${back[1]}</a></p>` : ''}
 <h1>${esc(e.title)}</h1>
 ${day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
+${e.out.startsWith('blog/') ? `<p class="date">By ${esc(authorOf(e))}</p>` : ''}
 ${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
 ${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
 ${extra}
