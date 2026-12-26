@@ -454,7 +454,7 @@ const article = (e, options) => page(e.out, {
 window.MathJax = {
   tex: {
     inlineMath: [['\\\\(', '\\\\)']],
-    displayMath: [['\\\\[', '\\\\]'], ['$', '$']],
+    displayMath: [['\\\\[', '\\\\]']],
     processEscapes: true
   },
   options: {
