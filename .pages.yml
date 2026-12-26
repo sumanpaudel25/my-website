@@ -28,7 +28,7 @@ content:
       - { name: description, label: Short description, type: text, description: One line shown in lists. }
       - { name: date, label: Date, type: date, description: Newest items show first. }
       - { name: file, label: File to download, type: file, options: { media: files }, description: Adds a Download button. }
-      - { name: link, label: External link, type: string, description: "Full address, starting with https://" }
+      - { name: link, label: External link, type: string, description: "Use a full https:// address for external sites or a site-relative path such as /tools/isolated-footing/ for tools hosted on this website." }
       - { name: body, label: Notes, type: rich-text, options: { media: images } }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
