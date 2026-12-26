@@ -640,3 +640,10 @@ main.wrap{flex:1 0 auto}
 :root[data-theme="dark"] .mobile-category-option[aria-pressed="true"]{
   background:#303030 !important;
 }
+
+
+/* Keep horizontal alignment consistent when some pages need a vertical scrollbar */
+html{scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){
+  html{overflow-y:scroll}
+}
