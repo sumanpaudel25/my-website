@@ -354,21 +354,78 @@ document.getElementById('q').addEventListener('input', e => {
 })
 
 // Individual entries
-const article = (e, { back, extra = '', after = '' }) => page(e.out, {
-  title: e.title, description: e.description,
-  body: `<article${e.out.startsWith('blog/') ? ' class="blog-article"' : ''}>
+const tocSlug = value => String(value || '')
+  .replace(/<[^>]*>/g, '')
+  .replace(/&[a-z0-9#]+;/gi, '')
+  .toLowerCase().trim()
+  .replace(/[^\\w\\s-]/g, '')
+  .replace(/\\s+/g, '-')
+  .replace(/-+/g, '-')
+const blogBody = (e, { back, extra = '', after = '' }) => {
+  const markdown = e.content.replace(/<script setup>[\\s\\S]*?<\\/script>/g, '')
+  const headings = marked.lexer(markdown).filter(token => token.type === 'heading' && token.depth >= 2 && token.depth <= 3)
+  const used = new Map()
+  const headingItems = headings.map(token => {
+    const base = tocSlug(token.text) || 'section'
+    const count = used.get(base) || 0
+    used.set(base, count + 1)
+    return { id: count ? `${base}-${count + 1}` : base, text: token.text, depth: token.depth }
+  })
+  let headingIndex = 0
+  const contentHtml = marked.parse(markdown).replace(/<h([23])([^>]*)>([\\s\\S]*?)<\\/h[23]>/g, (match, level, attrs, inner) => {
+    const item = headingItems[headingIndex++]
+    return item ? `<h${level}${attrs} id="${item.id}">${inner}</h${level}>` : match
+  })
+  const tocLinks = headingItems.map(item => `<a class="toc-link toc-level-${item.depth}" href="#${encodeURIComponent(item.id)}" data-toc-id="${item.id}">${esc(item.text)}</a>`).join('')
+  const toc = headingItems.length ? `<nav aria-label="On this page">${tocLinks}</nav>` : ''
+  const isBlog = e.out.startsWith('blog/')
+  const summary = e.description ? `<p class="lead">${esc(e.description)}</p>` : ''
+  return `<div class="${isBlog ? 'blog-layout' : 'entry-layout'}">
+<article${isBlog ? ' class="blog-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}">${back[1]}</a></p>` : ''}
 <h1>${esc(e.title)}</h1>
 ${day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
-${e.out.startsWith('blog/') ? `<p class="date">By ${esc(authorOf(e))}</p>` : ''}
-${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
+${isBlog ? `<p class="date">By ${esc(authorOf(e))}</p>` : ''}
+${summary}
+${isBlog && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
 ${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
 ${extra}
-<div class="prose">${marked.parse(e.content.replace(/<script setup>[\s\S]*?<\/script>/g, ''))}</div>
+<div class="prose">${contentHtml}</div>
 ${after}
-</article>`
+</article>
+${isBlog && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}
+</div>`
+}
+const article = (e, options) => page(e.out, {
+  title: e.title, description: e.description,
+  body: blogBody(e, options),
+  script: e.out.startsWith('blog/') ? `<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc-link')]
+  const headings = links.map(link => document.getElementById(link.dataset.tocId)).filter(Boolean)
+  if (!('IntersectionObserver' in window) || !headings.length) return
+  const byId = new Map(links.map(link => [link.dataset.tocId, link]))
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)
+    if (!visible.length) return
+    const activeId = visible[0].target.id
+    links.forEach(link => {
+      const active = link.dataset.tocId === activeId
+      link.classList.toggle('is-active', active)
+      if (active) link.setAttribute('aria-current','location')
+      else link.removeAttribute('aria-current')
+    })
+  }, { rootMargin: '-15% 0px -72% 0px', threshold: 0 })
+  headings.forEach(heading => observer.observe(heading))
+  links.forEach(link => link.addEventListener('click', () => {
+    const target = document.getElementById(link.dataset.tocId)
+    if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    const details = link.closest('details')
+    if (details) details.open = false
+  }))
+})()
+</script>` : ''
 })
-
 for (const r of resources) {
   const buttons = [
     r.file && `<a class="button" href="${esc(encodeURI(r.file))}" download>Download file</a>`,
