@@ -1,99 +1,84 @@
 media:
-  input: docs/public
-  output: /
+  - name: files
+    label: Files
+    input: docs/public/files
+    output: /files
+  - name: images
+    label: Images
+    input: docs/public/images
+    output: /images
+    categories: [image]
+
 content:
-  - name: home
-    type: file
-    path: docs/index.md
+  - name: resources
+    label: Resources
+    type: collection
+    path: docs/resources
+    filename: "{primary}.md"
+    exclude: [index.md]
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date, title]
     fields:
-      - name: layout
-        type: string
-      - name: title
-        type: string
-      - name: hero
-        type: object
-        fields:
-          - name: name
-            type: string
-          - name: text
-            type: string
-          - name: tagline
-            type: string
-          - name: image
-            type: object
-            fields:
-              - name: src
-                type: image
-              - name: alt
-                type: string
-          - name: actions
-            type: object
-            list: true
-            fields:
-              - name: theme
-                type: string
-              - name: text
-                type: string
-              - name: link
-                type: string
-      - name: features
-        type: object
-        list: true
-        fields:
-          - name: icon
-            type: string
-          - name: title
-            type: string
-          - name: details
-            type: string
-          - name: link
-            type: string
-      - name: body
-        type: rich-text
-  - name: about
-    type: file
-    path: docs/about.md
+      - { name: title, label: Title, type: string, required: true }
+      - { name: category, label: Category, type: select, required: true, options: { values: [Tools, Excel sheets, Norms, PDFs, Software] } }
+      - { name: description, label: Short description, type: text }
+      - { name: date, label: Date, type: date }
+      - { name: file, label: File to download, type: file, options: { media: files } }
+      - { name: link, label: External link, type: string }
+      - { name: body, label: Notes, type: rich-text, options: { media: images } }
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: docs/blog
+    filename: "{primary}.md"
+    exclude: [index.md]
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
     fields:
-      - name: title
-        type: string
-      - name: body
-        type: rich-text
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date }
+      - { name: description, label: Summary, type: text }
+      - { name: image, label: Cover image, type: image, options: { media: images } }
+      - { name: body, label: Article, type: rich-text, options: { media: images } }
+
   - name: pages
+    label: Extra pages
     type: collection
     path: docs/pages
     filename: "{primary}.md"
     fields:
-      - name: title
-        type: string
-      - name: body
-        type: rich-text
-  - name: blog
-    type: collection
-    path: docs/blog
-    filename: "{primary}.md"
-    exclude:
-      - index.md
-      - "*.data.mjs"
+      - { name: title, label: Title, type: string, required: true }
+      - { name: menu, label: Show in the top menu, type: boolean }
+      - { name: description, label: Summary, type: text }
+      - { name: body, label: Content, type: rich-text, options: { media: images } }
+
+  - name: home
+    label: Home page
+    type: file
+    path: docs/index.md
     fields:
-      - name: title
-        type: string
-      - name: description
-        type: string
-      - name: body
-        type: rich-text
-  - name: resources
-    type: collection
-    path: docs/resources
-    filename: "{primary}.md"
-    exclude:
-      - index.md
-      - "*.data.mjs"
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: description, label: Search engine description, type: text }
+
+  - name: about
+    label: About page
+    type: file
+    path: docs/about.md
     fields:
-      - name: title
-        type: string
-      - name: category
-        type: string
-      - name: description
-        type: string
-      - name: body
-        type: rich-text
+      - { name: title, label: Title, type: string }
+      - { name: body, label: Content, type: rich-text, options: { media: images } }
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: docs/settings.json
+    fields:
+      - { name: name, label: Your name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: email, label: Contact email, type: string }

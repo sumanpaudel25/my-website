@@ -1,0 +1,14 @@
+<svg viewBox="0 0 480 380" role="img" aria-label="Section of a sloped isolated footing with column bars, PCC bed and dimensions" xmlns="http://www.w3.org/2000/svg">
+<style>.o{fill:none;stroke:var(--ink,#1b2330);stroke-width:1.8;stroke-linejoin:round}.t{fill:none;stroke:var(--soft,#525c6b);stroke-width:.9}.b{fill:none;stroke:var(--red,#b8432a);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.f{fill:var(--tint,#eef2f6)}text{fill:var(--ink,#1b2330);font:13px "DM Sans",system-ui,sans-serif}</style>
+<defs><pattern id="g" width="22" height="9" patternUnits="userSpaceOnUse" y="96"><path class="t" d="M7 0L0 9M12 0L5 9M17 0L10 9"/></pattern><pattern id="c" width="11" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="var(--soft,#525c6b)"/></pattern></defs>
+<path fill="url(#g)" d="M30 96H200V105H30ZM280 96H450V105H280Z"/>
+<path class="f o" d="M200 36V190L80 250V292H400V250L280 190V36"/>
+<path class="o" d="M196 36H232L237 28L244 44L249 36H284M30 96H200M280 96H450"/>
+<rect fill="url(#c)" x="64" y="292" width="352" height="20"/>
+<rect class="o" x="64" y="292" width="352" height="20"/>
+<path class="b" d="M215 40V276H160M265 40V276H320M96 270V280H384V270"/>
+<path class="b" style="stroke-width:1.4" d="M215 70H265M215 105H265M215 140H265M215 175H265"/>
+<path class="b" style="stroke-width:7;stroke-dasharray:0 24" d="M108 274H376"/>
+<path class="t" d="M80 318V352M400 318V352M80 344H400M74 350l12-12M394 350l12-12M286 190H446M406 292H446M438 190V292M432 196l12-12M432 298l12-12M74 250H40M74 292H40M48 250V292M42 256l12-12M42 298l12-12M330 186L322 210"/>
+<text x="30" y="88">Ground level</text><text x="240" y="366" text-anchor="middle">B</text><text x="448" y="245">D</text><text x="6" y="276">D min</text><text x="310" y="180">Sloped face</text><text x="418" y="328" text-anchor="middle">PCC</text>
+</svg>

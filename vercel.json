@@ -1,1 +1,7 @@
-{"buildCommand":"npm run build","outputDirectory":"docs/.vitepress/dist","cleanUrls":true}
+{
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true
+}
