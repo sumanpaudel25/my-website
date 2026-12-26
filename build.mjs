@@ -1,6 +1,7 @@
 // Builds the site from the Markdown in docs/ (edited with Pages CMS) into dist/.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, cpSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { createHash } from 'node:crypto'
 import matter from 'gray-matter'
 import { marked } from 'marked'
 
@@ -9,6 +10,7 @@ marked.setOptions({ gfm: true, breaks: false })
 const basePath = process.env.SITE_BASE_PATH || ''
 const host = (process.env.SITE_URL || 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'sumanpdl-resources.vercel.app')).replace(/\/$/, '') + basePath
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const styleVersion = createHash('sha1').update(readFileSync('assets/style.css')).digest('hex').slice(0, 8)
 const read = f => existsSync(f) ? matter(readFileSync(f, 'utf8')) : { data: {}, content: '' }
 const settings = {
   name: 'Er. Suman Paudel', tagline: 'Civil engineering resources', email: '',
@@ -114,7 +116,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${styleVersion}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -266,19 +268,27 @@ const resourceRow = r => {
 </li>`
 }
 const chip = (id, name, icon, n) => `<li><a href="#${encodeURI(id)}" data-id="${esc(id)}">${svg(icon)}<span>${esc(name)}</span><b>${n}</b></a></li>`
+const stroke = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
+const ui = {
+  search: stroke('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4'),
+  filter: stroke('M4 5h16l-6 7v6l-4 2v-8Z'),
+  sort: stroke('M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'),
+  list: stroke('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),
+  grid: stroke('M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z')
+}
 const res = read('docs/resources/index.md').data
 page('resources/index.html', {
   title: 'Resources', description: res.description,
   body: `<h1>Resources</h1>
 <p class="lead">${esc(res.intro || 'Files and notes, sorted by type.')}</p>
-<div class="resource-toolbar" aria-label="Resource controls">
-  <label class="resource-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="q" type="search" placeholder="Search resources" aria-label="Search resources"></label>
-  <label class="toolbar-field"><span>Category</span><select id="category-filter" aria-label="Filter by category"><option value="all">All resources</option>${groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select></label>
-  <label class="toolbar-field"><span>Sort by</span><select id="sort-order" aria-label="Sort resources"><option value="date-desc">Date added: newest first</option><option value="date-asc">Date added: oldest first</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select></label>
-  <div class="toolbar-field view-field"><span>Display</span><div class="view-switch" role="group" aria-label="Display style"><button type="button" id="list-view" class="is-active" aria-pressed="true" title="List view"><i class="fa-solid fa-list"></i></button><button type="button" id="grid-view" aria-pressed="false" title="Grid view"><i class="fa-solid fa-grip"></i></button></div></div>
-  <label class="toolbar-field size-field"><span>Size</span><select id="display-size" aria-label="Display size"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="large">Large</option></select></label>
+<div class="rt" role="search" aria-label="Filter and display resources">
+  <label class="rt-search">${ui.search}<input id="q" type="search" placeholder="Search…" aria-label="Search resources" autocomplete="off"></label>
+  <label class="rt-select" title="Category">${ui.filter}<select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option>${groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select></label>
+  <label class="rt-select" title="Sort by">${ui.sort}<select id="sort-order" aria-label="Sort resources"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option></select></label>
+  <div class="rt-seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="true" aria-label="List view" title="List view">${ui.list}</button><button type="button" data-view="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">${ui.grid}</button></div>
+  <div class="rt-seg rt-sizes" role="group" aria-label="Size"><button type="button" data-size="small" aria-pressed="false" aria-label="Small size" title="Small">S</button><button type="button" data-size="medium" aria-pressed="true" aria-label="Medium size" title="Medium">M</button><button type="button" data-size="large" aria-pressed="false" aria-label="Large size" title="Large">L</button></div>
 </div>
-<div class="library resource-library">
+<div class="resource-library">
   <section aria-live="polite">
     <div class="resource-results-heading"><h2 id="heading">All resources</h2><span id="result-count">${resources.length} items</span></div>
     <ul class="items">${resources.map(resourceRow).join('')}</ul>
@@ -290,14 +300,13 @@ page('resources/index.html', {
   const search=document.getElementById('q');
   const category=document.getElementById('category-filter');
   const sort=document.getElementById('sort-order');
-  const size=document.getElementById('display-size');
   const list=document.querySelector('.resource-library .items');
   const none=document.getElementById('none');
   const heading=document.getElementById('heading');
   const count=document.getElementById('result-count');
-  const listButton=document.getElementById('list-view');
-  const gridButton=document.getElementById('grid-view');
-  if(!list||!category||!sort||!size||!listButton||!gridButton)return;
+  const viewButtons=[...document.querySelectorAll('.rt button[data-view]')];
+  const sizeButtons=[...document.querySelectorAll('.rt button[data-size]')];
+  if(!list||!category||!sort)return;
   const items=[...list.querySelectorAll('.item')];
   const initialCategory=decodeURIComponent(location.hash.slice(1));
   if(initialCategory&&category.querySelector('option[value="'+CSS.escape(initialCategory)+'"]'))category.value=initialCategory;
@@ -317,26 +326,34 @@ page('resources/index.html', {
     if(count)count.textContent=visible.length+' '+(visible.length===1?'resource':'resources');
     if(none){none.hidden=visible.length>0;none.textContent=term?'No resources match your search.':'No resources in this category yet.'}
   }
-  function setView(view){
-    list.dataset.view=view;
-    const isGrid=view==='grid';
-    listButton.classList.toggle('is-active',!isGrid);
-    gridButton.classList.toggle('is-active',isGrid);
-    listButton.setAttribute('aria-pressed',String(!isGrid));
-    gridButton.setAttribute('aria-pressed',String(isGrid));
+  // Applies a view or size choice and remembers it for the next visit
+  function choose(key,buttons,value,save){
+    if(!buttons.some(button=>button.dataset[key]===value))return;
+    list.dataset[key]=value;
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset[key]===value)));
+    if(save)try{localStorage.setItem('resource-'+key,value)}catch(e){}
+  }
+  function restore(key,buttons,fallback){
+    let value=fallback;
+    try{value=localStorage.getItem('resource-'+key)||fallback}catch(e){}
+    choose(key,buttons,fallback);choose(key,buttons,value);
+  }
+  function markFilters(){
+    [category,sort].forEach(select=>select.parentElement.classList.toggle('is-set',select.selectedIndex>0));
   }
   search?.addEventListener('input',render);
   category.addEventListener('change',()=>{
     const hash=category.value==='all'?'':'#'+encodeURIComponent(category.value);
     history.replaceState(null,'',location.pathname+location.search+hash);
+    markFilters();
     render();
   });
-  sort.addEventListener('change',render);
-  size.addEventListener('change',()=>{list.dataset.size=size.value});
-  listButton.addEventListener('click',()=>setView('list'));
-  gridButton.addEventListener('click',()=>setView('grid'));
-  list.dataset.size=size.value||'comfortable';
-  setView('list');
+  sort.addEventListener('change',()=>{markFilters();render()});
+  viewButtons.forEach(button=>button.addEventListener('click',()=>choose('view',viewButtons,button.dataset.view,true)));
+  sizeButtons.forEach(button=>button.addEventListener('click',()=>choose('size',sizeButtons,button.dataset.size,true)));
+  restore('view',viewButtons,'list');
+  restore('size',sizeButtons,'medium');
+  markFilters();
   render();
 })();</script>`
 })
