@@ -432,27 +432,28 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const toc = headingItems.length ? `<nav aria-label="On this page">${tocLinks}</nav>` : ''
   const isBlog = e.out.startsWith('blog/')
   const isResource = e.out.startsWith('resources/')
+  const isEditorial = isBlog || isResource
   const summary = e.description ? `<p class="lead">${esc(e.description)}</p>` : ''
-  return `<div class="${isBlog ? 'blog-layout' : 'entry-layout'}">
-<article${isBlog ? ' class="blog-article"' : isResource ? ' class="resource-article"' : ''}>
+  return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
+<article${isEditorial ? ' class="blog-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
 <h1>${esc(e.title)}</h1>
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
 ${summary}
-${isBlog && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
+${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
 ${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
 ${extra}
 <div class="prose">${contentHtml}</div>
 ${after}
 </article>
-${isBlog && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}
+${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}
 </div>`
 }
 const article = (e, options) => page(e.out, {
   title: e.title, description: e.description,
   body: blogBody(e, options),
-  script: e.out.startsWith('blog/') ? `<script>
+  script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
 window.MathJax = {
   tex: {
     inlineMath: [['\\\\(', '\\\\)']],
