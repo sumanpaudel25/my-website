@@ -700,3 +700,36 @@ html::-webkit-scrollbar{
 .blog-article>.lead{
   margin-top:.45em;
 }
+
+
+/* Replace the plain +/- table-of-contents toggle with a polished animated chevron */
+.mobile-toc summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.mobile-toc summary:after{
+  content:"";
+  float:none;
+  flex:0 0 9px;
+  width:9px;
+  height:9px;
+  margin:0 4px 4px 0;
+  border-right:2px solid var(--blue);
+  border-bottom:2px solid var(--blue);
+  border-radius:1px;
+  transform:rotate(45deg);
+  transition:transform .2s ease,margin .2s ease;
+}
+.mobile-toc[open] summary:after{
+  content:"";
+  margin:5px 4px 0 0;
+  transform:rotate(225deg);
+}
+.mobile-toc summary:hover:after{
+  border-color:var(--ink);
+}
+@media(prefers-reduced-motion:reduce){
+  .mobile-toc summary:after{transition:none}
+}
