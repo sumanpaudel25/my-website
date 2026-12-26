@@ -389,3 +389,15 @@ article{margin-left:auto;margin-right:auto}
   .cover{width:min(100%,680px);max-height:360px;object-fit:contain;margin-left:auto;margin-right:auto}
   .prose img{width:auto;max-width:min(100%,680px);max-height:420px;object-fit:contain;margin-left:auto;margin-right:auto}
 }
+
+/* Full-height page layout: keep short-page footers at the viewport bottom */
+html,body{width:100%;min-width:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.wrap{width:100%;min-width:0}
+main.wrap{flex:1 0 auto}
+.foot{width:100%;margin-top:auto;flex:none}
+@media(max-width:760px){
+  html,body{width:100%;overflow-x:clip}
+  main.wrap{padding-bottom:32px}
+  .site-header,main.wrap,.foot{max-width:100%}
+}
