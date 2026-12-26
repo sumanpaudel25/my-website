@@ -161,3 +161,9 @@ article{max-width:48rem}article>h1{font-size:clamp(2.3rem,5vw,3.7rem);line-heigh
 .prose pre{border:1px solid var(--rule);border-radius:12px}.foot{padding-top:20px;font-size:.9rem}
 @media(max-width:760px){.site-header{position:relative;align-items:flex-start;flex-direction:column;gap:12px}.site-header nav{width:100%;gap:4px;overflow-x:auto;padding-bottom:3px}.site-header nav a{white-space:nowrap;padding:8px 12px}.hero{gap:20px}.hero h1{max-width:14ch}.library{grid-template-columns:minmax(0,1fr);gap:22px}.library aside{position:static;padding:12px}.cats{overflow-x:auto}.cats a{white-space:nowrap}.item{gap:12px}.post>div{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Resource category icon font */
+.cats i{width:20px;flex:none;text-align:center;font-size:1rem}
+.ico i{font-size:1.45rem;line-height:1}
+.types i{display:block;margin-bottom:12px;color:var(--blue);font-size:2rem}
