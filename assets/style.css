@@ -652,3 +652,15 @@ html::-webkit-scrollbar{
   width:0;
   height:0;
 }
+
+/* Keep the Resources search and category sidebar stationary while the list scrolls */
+@media(min-width:761px){
+  .library{align-items:start}
+  .library>aside{
+    position:sticky;
+    top:24px;
+    max-height:none;
+    overflow:visible;
+    align-self:start;
+  }
+}
