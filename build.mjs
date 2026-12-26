@@ -286,51 +286,59 @@ page('resources/index.html', {
   </section>
 </div>`,
   script: `<script>
-const q=document.getElementById('q')
-const category=document.getElementById('category-filter')
-const sort=document.getElementById('sort-order')
-const size=document.getElementById('display-size')
-const list=document.querySelector('.items')
-const items=[...list.querySelectorAll('.item')]
-const none=document.getElementById('none')
-const heading=document.getElementById('heading')
-const count=document.getElementById('result-count')
-const listButton=document.getElementById('list-view')
-const gridButton=document.getElementById('grid-view')
-let cat=new URLSearchParams(location.hash.slice(1)).toString()
-cat=decodeURIComponent(location.hash.slice(1))
-if(category.querySelector('option[value="'+CSS.escape(cat)+'"]')) category.value=cat
-function render(){
- const term=q.value.trim().toLowerCase()
- const selected=category.value
- const visible=items.filter(item=>(selected==='all'||item.dataset.cat===selected)&&item.dataset.text.includes(term))
- const mode=sort.value
- visible.sort((a,b)=>{
-  if(mode.startsWith('name')) return a.dataset.title.localeCompare(b.dataset.title)*(mode==='name-asc'?1:-1)
-  const diff=(Date.parse(a.dataset.date)||0)-(Date.parse(b.dataset.date)||0)
-  return diff*(mode==='date-asc'?1:-1)||a.dataset.title.localeCompare(b.dataset.title)
- })
- for(const item of items)item.hidden=!visible.includes(item)
- for(const item of visible)list.appendChild(item)
- heading.textContent=selected==='all'?'All resources':category.selectedOptions[0].textContent
- count.textContent=visible.length+' '+(visible.length===1?'item':'items')
- none.hidden=visible.length>0
- none.textContent=term?'Nothing matches your search.':'No resources in this category yet.'
-}
-function setView(mode){
- const grid=mode==='grid'
- list.classList.toggle('is-grid',grid)
- listButton.classList.toggle('is-active',!grid);gridButton.classList.toggle('is-active',grid)
- listButton.setAttribute('aria-pressed',String(!grid));gridButton.setAttribute('aria-pressed',String(grid))
-}
-q.addEventListener('input',render)
-category.addEventListener('change',()=>{history.replaceState(null,'',category.value==='all'?location.pathname:'#'+encodeURIComponent(category.value));render()})
-sort.addEventListener('change',render)
-size.addEventListener('change',()=>list.dataset.size=size.value)
-listButton.addEventListener('click',()=>setView('list'))
-gridButton.addEventListener('click',()=>setView('grid'))
-render()
-</script>`
+(() => {
+  const search=document.getElementById('q');
+  const category=document.getElementById('category-filter');
+  const sort=document.getElementById('sort-order');
+  const size=document.getElementById('display-size');
+  const list=document.querySelector('.resource-library .items');
+  const none=document.getElementById('none');
+  const heading=document.getElementById('heading');
+  const count=document.getElementById('result-count');
+  const listButton=document.getElementById('list-view');
+  const gridButton=document.getElementById('grid-view');
+  if(!list||!category||!sort||!size||!listButton||!gridButton)return;
+  const items=[...list.querySelectorAll('.item')];
+  const initialCategory=decodeURIComponent(location.hash.slice(1));
+  if(initialCategory&&category.querySelector('option[value="'+CSS.escape(initialCategory)+'"]'))category.value=initialCategory;
+  function render(){
+    const term=(search?.value||'').trim().toLocaleLowerCase();
+    const selected=category.value;
+    const visible=items.filter(item=>(selected==='all'||item.dataset.cat===selected)&&(item.dataset.text||'').includes(term));
+    const mode=sort.value;
+    visible.sort((a,b)=>{
+      if(mode.startsWith('name'))return a.dataset.title.localeCompare(b.dataset.title)*(mode==='name-asc'?1:-1);
+      const delta=(Date.parse(a.dataset.date)||0)-(Date.parse(b.dataset.date)||0);
+      return delta*(mode==='date-asc'?1:-1)||a.dataset.title.localeCompare(b.dataset.title);
+    });
+    items.forEach(item=>{item.hidden=true});
+    visible.forEach(item=>{item.hidden=false;list.appendChild(item)});
+    if(heading)heading.textContent=selected==='all'?'All resources':category.selectedOptions[0].textContent;
+    if(count)count.textContent=visible.length+' '+(visible.length===1?'resource':'resources');
+    if(none){none.hidden=visible.length>0;none.textContent=term?'No resources match your search.':'No resources in this category yet.'}
+  }
+  function setView(view){
+    list.dataset.view=view;
+    const isGrid=view==='grid';
+    listButton.classList.toggle('is-active',!isGrid);
+    gridButton.classList.toggle('is-active',isGrid);
+    listButton.setAttribute('aria-pressed',String(!isGrid));
+    gridButton.setAttribute('aria-pressed',String(isGrid));
+  }
+  search?.addEventListener('input',render);
+  category.addEventListener('change',()=>{
+    const hash=category.value==='all'?'':'#'+encodeURIComponent(category.value);
+    history.replaceState(null,'',location.pathname+location.search+hash);
+    render();
+  });
+  sort.addEventListener('change',render);
+  size.addEventListener('change',()=>{list.dataset.size=size.value});
+  listButton.addEventListener('click',()=>setView('list'));
+  gridButton.addEventListener('click',()=>setView('grid'));
+  list.dataset.size=size.value||'comfortable';
+  setView('list');
+  render();
+})();</script>`
 })
 
 // Blog index: newest article large, the rest in a grid
