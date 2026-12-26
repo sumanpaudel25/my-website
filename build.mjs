@@ -180,12 +180,12 @@ page('resources/index.html', {
   <aside>
     <input id="q" type="search" placeholder="Search resources" aria-label="Search resources">
     <nav aria-label="Categories"><ul class="cats">
-      ${chip('all', 'Everything', 'Folder', resources.length)}
       ${groups.map(g => chip(g.id, g.name, g.icon, resources.filter(r => groupOf(r) === g).length)).join('')}
     </ul></nav>
+    <a id="clear-filter" class="clear-filter" href="/resources/" hidden>Clear filter</a>
   </aside>
   <section aria-live="polite">
-    <h2 id="heading">Everything</h2>
+    <h2 id="heading">All resources</h2>
     <ul class="items">${resources.map(resourceRow).join('')}</ul>
     <p id="none" class="empty"${resources.length ? ' hidden' : ''}>Nothing here yet.</p>
   </section>
@@ -195,6 +195,7 @@ const q = document.getElementById('q')
 const links = [...document.querySelectorAll('.cats a')]
 const items = [...document.querySelectorAll('.item')]
 const none = document.getElementById('none')
+const clearFilter = document.getElementById('clear-filter')
 let cat = 'all'
 function show() {
   const term = q.value.trim().toLowerCase()
@@ -205,7 +206,8 @@ function show() {
   }
   for (const a of links) a.setAttribute('aria-current', a.dataset.id === cat)
   const current = links.find(a => a.dataset.id === cat)
-  document.getElementById('heading').textContent = current.querySelector('span').textContent
+  document.getElementById('heading').textContent = current ? current.querySelector('span').textContent : 'All resources'
+  clearFilter.hidden = cat === 'all'
   none.hidden = n > 0
   none.textContent = term ? 'Nothing matches that search.' : 'Nothing here yet.'
 }
@@ -217,7 +219,13 @@ function fromHash() {
 for (const a of links) a.addEventListener('click', e => {
   e.preventDefault()
   cat = a.dataset.id
-  history.replaceState(null, '', cat === 'all' ? location.pathname : a.getAttribute('href'))
+  history.replaceState(null, '', a.getAttribute('href'))
+  show()
+})
+clearFilter.addEventListener('click', e => {
+  e.preventDefault()
+  cat = 'all'
+  history.replaceState(null, '', location.pathname)
   show()
 })
 q.addEventListener('input', show)
