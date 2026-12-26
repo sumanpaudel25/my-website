@@ -1,0 +1,99 @@
+media:
+  input: docs/public
+  output: /
+content:
+  - name: home
+    type: file
+    path: docs/index.md
+    fields:
+      - name: layout
+        type: string
+      - name: title
+        type: string
+      - name: hero
+        type: object
+        fields:
+          - name: name
+            type: string
+          - name: text
+            type: string
+          - name: tagline
+            type: string
+          - name: image
+            type: object
+            fields:
+              - name: src
+                type: image
+              - name: alt
+                type: string
+          - name: actions
+            type: object
+            list: true
+            fields:
+              - name: theme
+                type: string
+              - name: text
+                type: string
+              - name: link
+                type: string
+      - name: features
+        type: object
+        list: true
+        fields:
+          - name: icon
+            type: string
+          - name: title
+            type: string
+          - name: details
+            type: string
+          - name: link
+            type: string
+      - name: body
+        type: rich-text
+  - name: about
+    type: file
+    path: docs/about.md
+    fields:
+      - name: title
+        type: string
+      - name: body
+        type: rich-text
+  - name: pages
+    type: collection
+    path: docs/pages
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: body
+        type: rich-text
+  - name: blog
+    type: collection
+    path: docs/blog
+    filename: "{primary}.md"
+    exclude:
+      - index.md
+      - "*.data.mjs"
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: string
+      - name: body
+        type: rich-text
+  - name: resources
+    type: collection
+    path: docs/resources
+    filename: "{primary}.md"
+    exclude:
+      - index.md
+      - "*.data.mjs"
+    fields:
+      - name: title
+        type: string
+      - name: category
+        type: string
+      - name: description
+        type: string
+      - name: body
+        type: rich-text
