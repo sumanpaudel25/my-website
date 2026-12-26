@@ -401,3 +401,8 @@ main.wrap{flex:1 0 auto}
   main.wrap{padding-bottom:32px}
   .site-header,main.wrap,.foot{max-width:100%}
 }
+
+/* Neutral white styling for the Resources browser in light mode */
+:root[data-theme="light"] body:has(.library){--paper:#fff;--tint:#f4f5f7}
+:root[data-theme="light"] body:has(.library) .library aside,
+:root[data-theme="light"] body:has(.library) .item{background:#fff}
