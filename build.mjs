@@ -437,7 +437,12 @@ const article = (e, options) => page(e.out, {
   headings.forEach(heading => observer.observe(heading))
   links.forEach(link => link.addEventListener('click', () => {
     const target = document.getElementById(link.dataset.tocId)
-    if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    if (target) {
+      const header = document.querySelector('.site-header')
+      const offset = (header?.getBoundingClientRect().height || 0) + 12
+      const top = target.getBoundingClientRect().top + window.scrollY - offset
+      window.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }
     const details = link.closest('details')
     if (details) details.open = false
   }))
