@@ -56,10 +56,11 @@ const nav = [['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About
   ...pages.filter(p => p.menu).map(p => [p.url, p.title])]
 
 const urls = []
-function page(out, { title, description, body, script = '' }) {
+function page(out, { title, description, image, body, script = '' }) {
   const path = '/' + out.replace(/(index)?\.html$/, '')
   if (out !== '404.html') urls.push(host + encodeURI(path))
   const full = out === 'index.html' ? `${settings.name}: ${settings.tagline}` : `${title} | ${settings.name}`
+  const socialImage = image ? (/^https?:\/\//i.test(image) ? image : host + (image.startsWith('/') ? image : '/' + image)) : ''
   const links = nav.map(([href, text]) => `<a href="${href}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(text)}</a>`).join('')
   const html = `<!doctype html>
 <html lang="en">
@@ -72,6 +73,12 @@ function page(out, { title, description, body, script = '' }) {
 <link rel="canonical" href="${host}${encodeURI(path)}">
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description || settings.tagline)}">
+<meta property="og:type" content="article">
+${socialImage ? '<meta property="og:image" content="' + esc(socialImage) + '">' : ''}
+<meta name="twitter:card" content="${socialImage ? 'summary_large_image' : 'summary'}">
+<meta name="twitter:title" content="${esc(full)}">
+<meta name="twitter:description" content="${esc(description || settings.tagline)}">
+${socialImage ? '<meta name="twitter:image" content="' + esc(socialImage) + '">' : ''}
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
@@ -429,6 +436,8 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const isBlog = e.out.startsWith('blog/')
   const isResource = e.out.startsWith('resources/')
   const isEditorial = isBlog || isResource
+  const isAbout = e.out === 'about.html'
+  const share = isEditorial ? "<div class=\"share-page\" aria-label=\"Share this page\"><span class=\"share-label\">Share this page</span><div class=\"share-icons\"><a class=\"share-action facebook\" data-share=\"facebook\" href=\"#\" aria-label=\"Share on Facebook\" title=\"Facebook\"><i class=\"fa-brands fa-facebook-f\" aria-hidden=\"true\"></i></a><a class=\"share-action messenger\" data-share=\"messenger\" href=\"#\" aria-label=\"Share on Messenger\" title=\"Messenger\"><i class=\"fa-brands fa-facebook-messenger\" aria-hidden=\"true\"></i></a><a class=\"share-action x-twitter\" data-share=\"x\" href=\"#\" aria-label=\"Share on X\" title=\"X\"><i class=\"fa-brands fa-x-twitter\" aria-hidden=\"true\"></i></a><a class=\"share-action linkedin\" data-share=\"linkedin\" href=\"#\" aria-label=\"Share on LinkedIn\" title=\"LinkedIn\"><i class=\"fa-brands fa-linkedin-in\" aria-hidden=\"true\"></i></a><a class=\"share-action whatsapp\" data-share=\"whatsapp\" href=\"#\" aria-label=\"Share on WhatsApp\" title=\"WhatsApp\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i></a><a class=\"share-action telegram\" data-share=\"telegram\" href=\"#\" aria-label=\"Share on Telegram\" title=\"Telegram\"><i class=\"fa-brands fa-telegram\" aria-hidden=\"true\"></i></a><button class=\"share-action copy-page-url\" data-share=\"copy\" type=\"button\" aria-label=\"Copy page URL\" title=\"Copy page URL\"><i class=\"fa-solid fa-link\" aria-hidden=\"true\"></i></button></div><span class=\"share-feedback\" aria-live=\"polite\"></span></div>" : ''
   const summary = e.description ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
@@ -436,33 +445,33 @@ ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidd
 <h1>${esc(e.title)}</h1>
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
-<div class="share-page" aria-label="Share this page"><span class="share-label">Share this page</span><div class="share-icons"><a class="share-action facebook" data-share="facebook" href="#" aria-label="Share on Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a class="share-action messenger" data-share="messenger" href="#" aria-label="Share on Messenger" title="Messenger"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a><a class="share-action x-twitter" data-share="x" href="#" aria-label="Share on X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a class="share-action linkedin" data-share="linkedin" href="#" aria-label="Share on LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a class="share-action whatsapp" data-share="whatsapp" href="#" aria-label="Share on WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><a class="share-action telegram" data-share="telegram" href="#" aria-label="Share on Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a><button class="share-action copy-page-url" data-share="copy" type="button" aria-label="Copy page URL" title="Copy page URL"><i class="fa-solid fa-link" aria-hidden="true"></i></button></div><span class="share-feedback" aria-live="polite"></span></div>
+${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
-${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
-${extra}
-<div class="prose">${contentHtml}</div>
+${isAbout ? '<div class="about-content">' + (e.image ? '<img class="about-photo" src="' + esc(encodeURI(e.image)) + '" alt="' + esc(e.title || "About") + '">' : '') + '<div class="prose">' + contentHtml + '</div></div>' : (e.image ? '<img class="cover" src="' + esc(e.image) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
 ${after}
 </article>
 ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}
 </div>`
 }
 const article = (e, options) => page(e.out, {
-  title: e.title, description: e.description,
+  title: e.title, description: e.description, image: e.image,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
 (() => {
   const shareUrl = window.location.href;
-  const shareTitle = document.title;
+  const shareTitle = ${JSON.stringify(e.title)};
+  const shareSummary = ${JSON.stringify(e.description || "")};
+  const shareText = [shareTitle, shareSummary].filter(Boolean).join(" — ");
   const encodedUrl = encodeURIComponent(shareUrl);
-  const encodedText = encodeURIComponent(shareTitle + " " + shareUrl);
+  const encodedText = encodeURIComponent(shareText + " " + shareUrl);
   const destinations = {
     facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
     messenger: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
-    x: "https://twitter.com/intent/tweet?url=" + encodedUrl + "&text=" + encodeURIComponent(shareTitle),
+    x: "https://twitter.com/intent/tweet?url=" + encodedUrl + "&text=" + encodeURIComponent(shareText),
     linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodedUrl,
     whatsapp: "https://api.whatsapp.com/send?text=" + encodedText,
-    telegram: "https://t.me/share/url?url=" + encodedUrl + "&text=" + encodeURIComponent(shareTitle)
+    telegram: "https://t.me/share/url?url=" + encodedUrl + "&text=" + encodeURIComponent(shareText)
   };
   document.querySelectorAll("[data-share]").forEach(control => {
     const service = control.dataset.share;
@@ -471,7 +480,7 @@ const article = (e, options) => page(e.out, {
       control.target = "_blank";
       control.rel = "noopener noreferrer";
       if (service === "messenger") control.addEventListener("click", event => {
-        if (navigator.share) { event.preventDefault(); navigator.share({title: shareTitle, url: shareUrl}).catch(() => {}); }
+        if (navigator.share) { event.preventDefault(); navigator.share({title: shareTitle, text: shareSummary, url: shareUrl}).catch(() => {}); }
       });
       return;
     }
