@@ -9,7 +9,6 @@ link: /tools/strap-footing-2-columns/
 draft: false
 ---
 
-# Two-Column Strap Footing Designer
 
 An interactive reinforced-concrete design tool for a **two-column strap footing system** where one column is close to a property boundary and the other column is supported on an interior footing. The edge footing is arranged flush with the outer face of the boundary-side column, and a strap beam connects the two footing units.
 
