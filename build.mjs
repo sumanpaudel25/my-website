@@ -65,6 +65,7 @@ function page(out, { title, description, body, script = '' }) {
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -107,17 +108,23 @@ const home = read('docs/index.md').data
 const visual = home.image
   ? `<img src="${esc(encodeURI(home.image))}" alt="${esc(home.imageAlt || '')}">`
   : readFileSync('assets/scene.svg', 'utf8')
-const icons = {
-  Pencil: '<path d="M6 27L27 6l5 5-21 21H6zM22 11l5 5"/>',
-  Table: '<path d="M6 7h26v24H6zM6 15h26M6 23h26M16 7v24"/>',
-  'Set square': '<path d="M5 30V8l28 22zM12 24v-6l8 6z"/>',
-  Document: '<path d="M9 5h14l7 7v21H9zM23 5v7h7M14 19h11M14 25h11"/>',
-  Computer: '<path d="M5 8h28v19H5zM14 33h10M19 27v6M14 14l-4 4 4 4M24 14l4 4-4 4"/>',
-  Folder: '<path d="M5 10h11l3 4h14v18H5z"/>'
+const legacyIcons = {
+  Pencil: 'fa-pen',
+  Table: 'fa-table',
+  'Set square': 'fa-ruler-combined',
+  Document: 'fa-file-lines',
+  Computer: 'fa-computer',
+  Folder: 'fa-folder'
 }
+const iconClass = name => {
+  const value = String(name || '').trim()
+  const candidate = legacyIcons[value] || value
+  return /^fa-[a-z0-9-]+$/.test(candidate) ? candidate : 'fa-folder'
+}
+const iconMarkup = name => `<i class="fa-solid ${iconClass(name)}" aria-hidden="true"></i>`
 const types = groups.map(g => {
   const n = resources.filter(r => groupOf(r) === g).length
-  const inner = `<svg viewBox="0 0 38 38" aria-hidden="true">${icons[g.icon] || icons.Folder}</svg><span class="name">${esc(g.name)}</span><span class="meta">${n ? `${n} item${n > 1 ? 's' : ''}` : 'Coming soon'}</span>`
+  const inner = `${iconMarkup(g.icon)}<span class="name">${esc(g.name)}</span><span class="meta">${n ? `${n} item${n > 1 ? 's' : ''}` : 'Coming soon'}</span>`
   return `<li>${n ? `<a href="/resources/#${encodeURI(g.id)}">${inner}</a>` : `<div>${inner}</div>`}</li>`
 }).join('')
 page('index.html', {
@@ -140,7 +147,7 @@ page('index.html', {
 })
 
 // Resources index: category menu, search, and one row per resource
-const svg = name => `<svg viewBox="0 0 38 38" aria-hidden="true">${icons[name] || icons.Folder}</svg>`
+const svg = name => iconMarkup(name)
 const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
 const resourceRow = r => {
   const g = groupOf(r)
