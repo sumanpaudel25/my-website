@@ -128,13 +128,7 @@ ${body}
     media.addEventListener?.('change',()=>{if(choice==='system')applyTheme('system',false)});
     applyTheme(choice,false);
   }
-  const revealTargets=document.querySelectorAll('main h1,main h2,main .hero,main .visual,main .columns>section,main .item,main .post,main article>*,main .library aside');
-  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
-    }),{threshold:.08,rootMargin:'0px 0px -24px 0px'});
-    revealTargets.forEach((el,index)=>{el.classList.add('reveal-in');el.style.setProperty('--reveal-delay',Math.min(index%5,4)*55+'ms');observer.observe(el)});
-  }else revealTargets.forEach(el=>el.classList.add('is-visible'));
+
 })();
 </script>
 ${script}
@@ -334,10 +328,11 @@ const authorOf = p => p.author || 'Er. Suman Paudel'
 const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' has-image' : ''}" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
   ${p.image ? `<img src="${esc(encodeURI(p.image))}" alt="" loading="lazy">` : ''}
   <div>
-    <h2><a href="${p.url}">${esc(p.title)}</a></h2>
+    <h2>${esc(p.title)}</h2>
     ${p.description ? `<p>${esc(p.description)}</p>` : ''}
     <p class="tags">${day(p.date) ? `<span>${day(p.date)}</span>` : ''}<span>By ${esc(authorOf(p))}</span><span>${minutes(p)} min read</span></p>
   </div>
+  <a class="post-card-link" href="${p.url}" aria-label="Read article: ${esc(p.title)}"></a>
 </li>`
 const blog = read('docs/blog/index.md').data
 page('blog/index.html', {
