@@ -219,9 +219,6 @@ const svg = name => iconMarkup(name)
 const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
 const resourceRow = r => {
   const g = groupOf(r)
-  const action = r.file
-    ? `<a class="get" href="${esc(encodeURI(r.file))}" download aria-label="Download ${esc(r.title)}">Download ${esc(fileType(r.file))}</a>`
-    : r.link ? `<a class="get" href="${esc(r.link)}" aria-label="Open link for ${esc(r.title)}">Open link</a>` : ''
   return `<li class="item" data-cat="${esc(g.id)}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
   <span class="ico">${svg(g.icon)}</span>
   <div class="info">
@@ -229,7 +226,6 @@ const resourceRow = r => {
     ${r.description ? `<p>${esc(r.description)}</p>` : ''}
     <p class="tags"><span>${esc(g.name)}</span>${day(r.date) ? `<span>${day(r.date)}</span>` : ''}</p>
   </div>
-  ${action}
 </li>`
 }
 const chip = (id, name, icon, n) => `<li><a href="#${encodeURI(id)}" data-id="${esc(id)}">${svg(icon)}<span>${esc(name)}</span><b>${n}</b></a></li>`
