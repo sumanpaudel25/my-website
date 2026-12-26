@@ -406,3 +406,24 @@ main.wrap{flex:1 0 auto}
 :root[data-theme="light"] body:has(.library){--paper:#fff;--tint:#f4f5f7}
 :root[data-theme="light"] body:has(.library) .library aside,
 :root[data-theme="light"] body:has(.library) .item{background:#fff}
+
+/* Pure-white surfaces throughout the site in Day/System-light mode */
+:root[data-theme="light"]{
+  --paper:#fff;
+  --tint:#f5f5f5;
+}
+:root[data-theme="light"] body,
+:root[data-theme="light"] .site-header,
+:root[data-theme="light"] main.wrap,
+:root[data-theme="light"] .foot{background-color:#fff}
+:root[data-theme="light"] .library aside,
+:root[data-theme="light"] .item,
+:root[data-theme="light"] .post,
+:root[data-theme="light"] .latest,
+:root[data-theme="light"] .mobile-category-trigger,
+:root[data-theme="light"] .mobile-category-menu,
+:root[data-theme="light"] .theme-menu{
+  background:#fff;
+  background-image:none;
+}
+:root[data-theme="light"] .visual{background:#fff}
