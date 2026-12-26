@@ -445,5 +445,5 @@ main.wrap{flex:1 0 auto}
 
 /* Keep the back-link underline on its label, not the < icon */
 .back a{text-decoration:none}
-.back .back-icon{text-decoration:none;display:inline-block;margin-right:.35em;font-weight:600}
+.back .back-icon{text-decoration:none;display:inline-block;font-weight:600}
 .back .back-label{text-decoration:underline;text-underline-offset:3px}
