@@ -481,3 +481,28 @@ main.wrap{flex:1 0 auto}
 .resource-article{max-width:66rem}
 @media(max-width:760px){.resource-article{max-width:100%}}
 
+
+
+/* Limit resource summaries on the home and resource listing pages to three lines */
+.register .desc,
+.items .item .info>p:not(.tags){
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+  overflow:hidden;
+  white-space:normal;
+}
+
+/* Slightly smaller introductory summaries on individual blog and resource pages */
+.blog-article>.lead{
+  font-size:.92rem;
+  line-height:1.65;
+  font-style:italic;
+}
+
+/* Consistent spacing for icons on resource detail action buttons */
+.blog-article .actions .button i{
+  margin-right:7px;
+  font-size:.9em;
+}
