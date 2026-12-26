@@ -79,7 +79,8 @@ function page(out, { title, description, body, script = '' }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top site-header">
   <a class="brand" href="/" aria-label="${esc(settings.name)} home"><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
-  <nav aria-label="Main">${links}</nav>
+  <button class="mobile-nav-trigger" id="mobile-nav-trigger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main">${links}</nav>
   <div class="theme-switcher" id="theme-switcher">
     <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose color theme">
       <i class="fa-solid fa-circle-half-stroke theme-trigger-icon" aria-hidden="true"></i><span class="theme-trigger-label">System</span><i class="fa-solid fa-chevron-down theme-chevron" aria-hidden="true"></i>
@@ -91,6 +92,7 @@ function page(out, { title, description, body, script = '' }) {
     </div>
   </div>
 </header>
+<button class="mobile-nav-backdrop" id="mobile-nav-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
 <main id="main" class="wrap">
 ${body}
 </main>
@@ -103,6 +105,22 @@ ${body}
 </footer>
 <script>
 (function(){
+  const nav=document.getElementById('main-nav'), navTrigger=document.getElementById('mobile-nav-trigger'), navBackdrop=document.getElementById('mobile-nav-backdrop');
+  if(nav&&navTrigger&&navBackdrop){
+    function setNavOpen(open){
+      nav.classList.toggle('is-open',open);
+      document.body.classList.toggle('nav-open',open);
+      navTrigger.setAttribute('aria-expanded',String(open));
+      navTrigger.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+      navTrigger.querySelector('i').className='fa-solid '+(open?'fa-xmark':'fa-bars');
+      navBackdrop.classList.toggle('is-visible',open);
+    }
+    navTrigger.addEventListener('click',()=>setNavOpen(!nav.classList.contains('is-open')));
+    navBackdrop.addEventListener('click',()=>setNavOpen(false));
+    nav.addEventListener('click',event=>{if(event.target.closest('a'))setNavOpen(false)});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('is-open')){setNavOpen(false);navTrigger.focus()}});
+    window.addEventListener('resize',()=>{if(window.innerWidth>760)setNavOpen(false)});
+  }
   const root=document.documentElement, wrap=document.getElementById('theme-switcher');
   if(wrap){
     const trigger=document.getElementById('theme-trigger'), menu=document.getElementById('theme-menu');
@@ -358,11 +376,11 @@ const tocSlug = value => String(value || '')
   .replace(/<[^>]*>/g, '')
   .replace(/&[a-z0-9#]+;/gi, '')
   .toLowerCase().trim()
-  .replace(/[^\\w\\s-]/g, '')
-  .replace(/\\s+/g, '-')
+  .replace(/[^\w\s-]/g, '')
+  .replace(/\s+/g, '-')
   .replace(/-+/g, '-')
 const blogBody = (e, { back, extra = '', after = '' }) => {
-  const markdown = e.content.replace(/<script setup>[\\s\\S]*?<\\/script>/g, '')
+  const markdown = e.content.replace(/<script setup>[\s\S]*?<\/script>/g, '')
   const headings = marked.lexer(markdown).filter(token => token.type === 'heading' && token.depth >= 1 && token.depth <= 3)
   const used = new Map()
   const headingItems = headings.map(token => {
@@ -372,7 +390,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
     return { id: count ? `${base}-${count + 1}` : base, text: token.text, depth: token.depth }
   })
   let headingIndex = 0
-  const contentHtml = marked.parse(markdown).replace(/<h([123])([^>]*)>([\\s\\S]*?)<\\/h[123]>/g, (match, level, attrs, inner) => {
+  const contentHtml = marked.parse(markdown).replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {
     const item = headingItems[headingIndex++]
     return item ? `<h${level}${attrs} id="${item.id}">${inner}</h${level}>` : match
   })
