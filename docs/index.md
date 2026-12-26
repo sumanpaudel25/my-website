@@ -1,8 +1,8 @@
 ---
 heading: Namaste, & Welcome !!!
 intro: >-
-  I’m a civil engineer. This is where I keep the sheets, codes, notes and
-  software tips that I find useful, so you can use them too.
+  Notes from the field, civil engineering resources, and the occasional
+  off-topic detour. Built for engineers, learners, and curious minds.
 description: >-
   Civil engineering tools, Excel sheets, norms, PDFs and software notes by Er.
   Suman Paudel.
