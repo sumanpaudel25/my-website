@@ -69,8 +69,8 @@ function page(out, { title, description, body, script = '' }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-  <a class="brand" href="/">${esc(settings.name)}</a>
+<header class="wrap top site-header">
+  <a class="brand" href="/" aria-label="${esc(settings.name)} home"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
   <nav aria-label="Main">${links}</nav>
 </header>
 <main id="main" class="wrap">
@@ -130,7 +130,6 @@ page('index.html', {
   </div>
 </section>
 <figure class="visual">${visual}</figure>
-<section aria-labelledby="types"><h2 id="types">What you can find here</h2><ul class="types">${types}</ul></section>
 <div class="columns">
   <section>
     <h2>Recently added</h2>
