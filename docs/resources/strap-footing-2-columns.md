@@ -5,10 +5,10 @@ description: >-
   Design a two-column strap footing for an edge column and an interior column to
   IS 456:2000. Includes eccentric footing layout, strap-beam analysis and
   design, reinforcement, column bearing/dowels, drawings and a PDF report.
+image: /images/image-1.png
 link: /tools/strap-footing-2-columns/
 draft: false
 ---
-
 An interactive reinforced-concrete design tool for a **two-column strap footing system** where one column is close to a property boundary and the other column is supported on an interior footing. The edge footing is arranged flush with the outer face of the boundary-side column, and a strap beam connects the two footing units.
 
 This arrangement can be useful where the property line prevents a symmetrically centred isolated footing beneath an edge column. The strap beam transfers the required forces between the footing units so that the combined foundation system can be designed as a connected arrangement.
