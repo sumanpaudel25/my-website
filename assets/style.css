@@ -267,3 +267,18 @@ button:focus-visible,.theme-menu button:focus-visible{outline:2px solid var(--re
 @media(prefers-reduced-motion:reduce){
   .post h2{transition:none!important}
 }
+
+
+/* Tighter page headings on the Resources and Blog indexes */
+main.wrap{padding-top:clamp(28px,3.5vw,42px)}
+main.wrap>h1{margin-bottom:8px}
+main.wrap>h1+.lead{margin-bottom:0}
+.pagehead{margin-bottom:22px;gap:12px}
+.pagehead h1{margin:0 0 6px}
+.pagehead .lead{margin:0;font-size:1.05rem;line-height:1.55}
+.library{margin-top:22px}
+@media(max-width:760px){
+  main.wrap{padding-top:24px}
+  .pagehead{margin-bottom:18px}
+  .library{margin-top:16px}
+}
