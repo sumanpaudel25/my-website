@@ -140,44 +140,111 @@ page('index.html', {
 </div>`
 })
 
-// Resources index
+// Resources index: category menu, search, and one row per resource
+const svg = name => `<svg viewBox="0 0 38 38" aria-hidden="true">${icons[name] || icons.Folder}</svg>`
+const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
+const resourceRow = r => {
+  const g = groupOf(r)
+  const action = r.file
+    ? `<a class="get" href="${esc(encodeURI(r.file))}" download aria-label="Download ${esc(r.title)}">Download ${esc(fileType(r.file))}</a>`
+    : r.link ? `<a class="get" href="${esc(r.link)}" aria-label="Open link for ${esc(r.title)}">Open link</a>` : ''
+  return `<li class="item" data-cat="${esc(g.id)}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
+  <span class="ico">${svg(g.icon)}</span>
+  <div class="info">
+    <h3><a href="${r.url}">${esc(r.title)}</a></h3>
+    ${r.description ? `<p>${esc(r.description)}</p>` : ''}
+    <p class="tags"><span>${esc(g.name)}</span>${day(r.date) ? `<span>${day(r.date)}</span>` : ''}</p>
+  </div>
+  ${action}
+</li>`
+}
+const chip = (id, name, icon, n) => `<li><a href="#${encodeURI(id)}" data-id="${esc(id)}">${svg(icon)}<span>${esc(name)}</span><b>${n}</b></a></li>`
 const res = read('docs/resources/index.md').data
 page('resources/index.html', {
   title: 'Resources', description: res.description,
   body: `<h1>Resources</h1>
 <p class="lead">${esc(res.intro || 'Files and notes, sorted by type.')}</p>
-<p class="search"><label for="q">Search resources</label><input id="q" type="search" placeholder="footing, BOQ, IS code"></p>
-<p id="none" hidden>Nothing matches that. Try a shorter word.</p>
-${groups.map(g => {
-    const items = resources.filter(r => groupOf(r) === g)
-    return items.length ? `<section class="group" id="${esc(g.id)}"><h2>${esc(g.name)}</h2>${list(items, r => day(r.date))}</section>` : ''
-  }).join('')}`,
+<div class="library">
+  <aside>
+    <input id="q" type="search" placeholder="Search resources" aria-label="Search resources">
+    <nav aria-label="Categories"><ul class="cats">
+      ${chip('all', 'Everything', 'Folder', resources.length)}
+      ${groups.map(g => chip(g.id, g.name, g.icon, resources.filter(r => groupOf(r) === g).length)).join('')}
+    </ul></nav>
+  </aside>
+  <section aria-live="polite">
+    <h2 id="heading">Everything</h2>
+    <ul class="items">${resources.map(resourceRow).join('')}</ul>
+    <p id="none" class="empty"${resources.length ? ' hidden' : ''}>Nothing here yet.</p>
+  </section>
+</div>`,
   script: `<script>
 const q = document.getElementById('q')
-q.addEventListener('input', () => {
+const links = [...document.querySelectorAll('.cats a')]
+const items = [...document.querySelectorAll('.item')]
+const none = document.getElementById('none')
+let cat = 'all'
+function show() {
   const term = q.value.trim().toLowerCase()
-  let shown = 0
-  for (const s of document.querySelectorAll('.group')) {
-    let here = 0
-    for (const li of s.querySelectorAll('li')) { li.hidden = !li.dataset.text.includes(term); if (!li.hidden) here++ }
-    s.hidden = !here; shown += here
+  let n = 0
+  for (const li of items) {
+    li.hidden = (cat !== 'all' && li.dataset.cat !== cat) || !li.dataset.text.includes(term)
+    if (!li.hidden) n++
   }
-  document.getElementById('none').hidden = shown > 0 || !term
+  for (const a of links) a.setAttribute('aria-current', a.dataset.id === cat)
+  const current = links.find(a => a.dataset.id === cat)
+  document.getElementById('heading').textContent = current.querySelector('span').textContent
+  none.hidden = n > 0
+  none.textContent = term ? 'Nothing matches that search.' : 'Nothing here yet.'
+}
+function fromHash() {
+  const id = decodeURIComponent(location.hash.slice(1))
+  cat = links.some(a => a.dataset.id === id) ? id : 'all'
+  show()
+}
+for (const a of links) a.addEventListener('click', e => {
+  e.preventDefault()
+  cat = a.dataset.id
+  history.replaceState(null, '', cat === 'all' ? location.pathname : a.getAttribute('href'))
+  show()
 })
+q.addEventListener('input', show)
+addEventListener('hashchange', fromHash)
+fromHash()
 </script>`
 })
 
-// Blog index
+// Blog index: newest article large, the rest in a grid
+const minutes = p => Math.max(1, Math.round(p.content.split(/\s+/).filter(Boolean).length / 200))
+const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' has-image' : ''}" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
+  ${p.image ? `<img src="${esc(encodeURI(p.image))}" alt="" loading="lazy">` : ''}
+  <div>
+    <h2><a href="${p.url}">${esc(p.title)}</a></h2>
+    ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+    <p class="tags">${day(p.date) ? `<span>${day(p.date)}</span>` : ''}<span>${minutes(p)} min read</span></p>
+  </div>
+</li>`
 const blog = read('docs/blog/index.md').data
 page('blog/index.html', {
   title: 'Blog', description: blog.description,
-  body: `<h1>Blog</h1>
-<p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p>
-${posts.length ? list(posts, p => day(p.date)) : '<p>No articles yet.</p>'}`
+  body: `<div class="pagehead">
+  <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
+  ${posts.length > 1 ? '<input id="q" type="search" placeholder="Search articles" aria-label="Search articles">' : ''}
+</div>
+${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
+<p id="none" class="empty" hidden>Nothing matches that search.</p>`,
+  script: posts.length > 1 ? `<script>
+document.getElementById('q').addEventListener('input', e => {
+  const term = e.target.value.trim().toLowerCase()
+  let n = 0
+  for (const li of document.querySelectorAll('.post')) { li.hidden = !li.dataset.text.includes(term); if (!li.hidden) n++ }
+  document.getElementById('none').hidden = n > 0
+})
+</script>` : ''
 })
 
 // Individual entries
-const article = (e, { back, extra = '' }) => page(e.out, {
+const article = (e, { back, extra = '', after = '' }) => page(e.out, {
   title: e.title, description: e.description,
   body: `<article>
 ${back ? `<p class="back"><a href="${back[0]}">${back[1]}</a></p>` : ''}
@@ -187,6 +254,7 @@ ${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
 ${e.image ? `<img class="cover" src="${esc(e.image)}" alt="">` : ''}
 ${extra}
 <div class="prose">${marked.parse(e.content.replace(/<script setup>[\s\S]*?<\/script>/g, ''))}</div>
+${after}
 </article>`
 })
 
@@ -198,7 +266,10 @@ for (const r of resources) {
   const g = groupOf(r)
   article(r, { back: [`/resources/#${encodeURI(g.id)}`, `All ${g === OTHER ? 'resources' : esc(g.name)}`], extra: buttons && `<p class="actions">${buttons}</p>` })
 }
-for (const p of posts) article(p, { back: ['/blog/', 'All articles'] })
+posts.forEach((p, i) => {
+  const more = [[posts[i - 1], 'Newer article'], [posts[i + 1], 'Older article']].filter(([o]) => o)
+  article(p, { back: ['/blog/', 'All articles'], after: more.length ? `<nav class="more" aria-label="More articles">${more.map(([o, label]) => `<a href="${o.url}"><span>${label}</span>${esc(o.title)}</a>`).join('')}</nav>` : '' })
+})
 for (const p of pages) article(p, {})
 
 const about = read('docs/about.md')
