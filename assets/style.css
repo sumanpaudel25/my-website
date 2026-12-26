@@ -642,15 +642,13 @@ main.wrap{flex:1 0 auto}
 }
 
 
-/* Keep horizontal alignment consistent when some pages need a vertical scrollbar */
-html{scrollbar-gutter:stable}
-@supports not (scrollbar-gutter:stable){
-  html{overflow-y:scroll}
-}
-
-
-/* Force the same vertical scrollbar gutter on every page to prevent centered-layout drift */
+/* Hide the browser scrollbar without disabling page scrolling */
 html{
-  overflow-y:scroll !important;
   scrollbar-gutter:auto !important;
+  scrollbar-width:none;
+}
+html::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
 }
