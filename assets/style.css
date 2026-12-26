@@ -427,3 +427,13 @@ main.wrap{flex:1 0 auto}
   background-image:none;
 }
 :root[data-theme="light"] .visual{background:#fff}
+
+/* Precise table-of-contents anchor positioning below the sticky site header */
+.blog-article .prose h1,
+.blog-article .prose h2,
+.blog-article .prose h3{scroll-margin-top:88px}
+@media(max-width:760px){
+  .blog-article .prose h1,
+  .blog-article .prose h2,
+  .blog-article .prose h3{scroll-margin-top:76px}
+}
