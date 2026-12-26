@@ -555,3 +555,10 @@ main.wrap{flex:1 0 auto}
 .with-media .ico{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:10px;background:var(--tint);color:var(--blue)}
 .with-media .thumb{flex:0 0 72px;width:72px;height:54px;object-fit:cover;border-radius:8px}
 .brand img{flex:0 0 44px;border-radius:50%}
+
+
+/* Compact icon-only theme control in the header */
+.theme-trigger{width:40px;height:40px;padding:0;justify-content:center;gap:0;border-radius:50%}
+.theme-trigger-icon{font-size:1.08rem}
+.theme-chevron{display:none}
+@media(max-width:760px){.theme-trigger{width:38px;height:38px;padding:0}}
