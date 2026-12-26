@@ -665,16 +665,18 @@ html::-webkit-scrollbar{
   }
 }
 
-/* Pin the Resources search and category controls in their original left column */
+/* Keep the Resources filters and search fixed and vertically centered */
 @media(min-width:761px){
   .library>aside{
     position:fixed !important;
-    top:132px !important;
+    top:50% !important;
     left:calc((100vw - min(100vw, 1160px))/2 + clamp(20px, 4vw, 48px)) !important;
+    transform:translateY(-50%);
     width:250px !important;
-    max-height:none !important;
+    max-height:calc(100vh - 40px) !important;
     height:auto !important;
-    overflow:visible !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
     align-self:auto !important;
     z-index:15;
   }
