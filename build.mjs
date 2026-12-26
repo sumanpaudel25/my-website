@@ -513,7 +513,6 @@ window.MathJax = {
   const links = [...document.querySelectorAll('.toc-link')]
   const headings = links.map(link => document.getElementById(link.dataset.tocId)).filter(Boolean)
   if (!('IntersectionObserver' in window) || !headings.length) return
-  const byId = new Map(links.map(link => [link.dataset.tocId, link]))
   const observer = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)
     if (!visible.length) return
