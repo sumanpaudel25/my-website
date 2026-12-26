@@ -340,3 +340,35 @@ article{margin-left:auto;margin-right:auto}
   .mobile-toc .toc-link{font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce){.toc-link{transition:none!important}}
+
+
+/* Mobile slide-out navigation for the main site sections */
+.mobile-nav-trigger,.mobile-nav-backdrop{display:none}
+@media(max-width:760px){
+  .site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 94%,transparent)}
+  .site-header .brand{order:1;flex:1 1 auto;min-width:0}
+  .mobile-nav-trigger{order:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);font:600 .88rem "DM Sans",system-ui,sans-serif;cursor:pointer}
+  .mobile-nav-trigger i{color:var(--blue)}
+  .site-header .theme-switcher{order:3;margin-left:0}
+  .site-header nav#main-nav{position:fixed;top:0;bottom:0;left:0;z-index:65;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;width:min(82vw,310px);height:100dvh;margin:0;padding:88px 18px 24px;overflow-y:auto;border:0;border-right:1px solid var(--rule);border-radius:0 18px 18px 0;background:var(--paper);box-shadow:18px 0 45px rgba(10,25,45,.16);transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s}
+  .site-header nav#main-nav.is-open{transform:translateX(0);visibility:visible}
+  .site-header nav#main-nav a{display:block;width:100%;padding:13px 15px;border-radius:11px;font-size:1rem}
+  .site-header nav#main-nav a[aria-current]{background:var(--tint);color:var(--blue)}
+  .mobile-nav-backdrop{display:block;position:fixed;inset:0;z-index:55;width:100%;height:100%;padding:0;border:0;border-radius:0;background:rgba(7,17,30,.42);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s}
+  .mobile-nav-backdrop.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header nav#main-nav,.mobile-nav-backdrop{transition:none!important}
+}
+
+/* Keep the blog contents navigation visible and readable at every breakpoint */
+.blog-layout>.desktop-toc{display:block;align-self:start}
+.desktop-toc{z-index:2;background:var(--paper)}
+.desktop-toc .toc-title{display:block}
+.mobile-toc nav{display:grid}
+.mobile-toc[open]{padding-bottom:2px}
+.blog-article .prose h1,.blog-article .prose h2,.blog-article .prose h3{scroll-margin-top:100px}
+@media(max-width:760px){
+  .blog-layout>.desktop-toc{display:none}
+  .blog-article>.mobile-toc{display:block;position:relative;z-index:1}
+}
