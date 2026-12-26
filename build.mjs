@@ -363,7 +363,7 @@ const tocSlug = value => String(value || '')
   .replace(/-+/g, '-')
 const blogBody = (e, { back, extra = '', after = '' }) => {
   const markdown = e.content.replace(/<script setup>[\\s\\S]*?<\\/script>/g, '')
-  const headings = marked.lexer(markdown).filter(token => token.type === 'heading' && token.depth >= 2 && token.depth <= 3)
+  const headings = marked.lexer(markdown).filter(token => token.type === 'heading' && token.depth >= 1 && token.depth <= 3)
   const used = new Map()
   const headingItems = headings.map(token => {
     const base = tocSlug(token.text) || 'section'
@@ -372,7 +372,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
     return { id: count ? `${base}-${count + 1}` : base, text: token.text, depth: token.depth }
   })
   let headingIndex = 0
-  const contentHtml = marked.parse(markdown).replace(/<h([23])([^>]*)>([\\s\\S]*?)<\\/h[23]>/g, (match, level, attrs, inner) => {
+  const contentHtml = marked.parse(markdown).replace(/<h([123])([^>]*)>([\\s\\S]*?)<\\/h[123]>/g, (match, level, attrs, inner) => {
     const item = headingItems[headingIndex++]
     return item ? `<h${level}${attrs} id="${item.id}">${inner}</h${level}>` : match
   })
