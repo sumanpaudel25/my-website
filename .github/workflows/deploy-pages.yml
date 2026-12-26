@@ -31,7 +31,7 @@ jobs:
 
       - name: Build website
         env:
-          VERCEL_PROJECT_PRODUCTION_URL: sumanpaudel25.github.io
+              SITE_URL: https://sumanpdl.com.np
         run: |
           npm run build
           touch dist/.nojekyll
