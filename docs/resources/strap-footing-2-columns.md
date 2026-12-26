@@ -5,6 +5,7 @@ description: >-
   Design a two-column strap footing for an edge column and an interior column to
   IS 456:2000. Includes eccentric footing layout, strap-beam analysis and
   design, reinforcement, column bearing/dowels, drawings and a PDF report.
+date: 2026-12-15
 image: /images/image-1.png
 link: /tools/strap-footing-2-columns/
 draft: false
