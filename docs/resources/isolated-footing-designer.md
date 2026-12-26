@@ -9,7 +9,6 @@ link: /tools/isolated-footing/
 draft: false
 ---
 
-# Isolated Footing Designer
 
 An interactive reinforced-concrete footing design tool for centrally located columns supported on individual pad footings. It can assess both **flat-bottomed and sloped isolated footings** and is intended to help with preliminary proportioning, reinforcement design and preparation of calculation reports.
 
