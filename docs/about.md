@@ -35,10 +35,8 @@ Namaste! I’m Suman Paudel, a civil engineer from Nepal.
 
 I completed my Bachelor’s degree in Civil Engineering at Purwanchal Campus, Dharan, under the Institute of Engineering (IOE).
 
-After graduating, I worked on a range of residential and commercial buildings, covering design, drafting, 3D modelling and structural analysis. That work taught me how much a good building depends on clear drawings and careful calculation.
+After graduating, I worked on a range of residential and commercial buildings, covering design, drafting, 3D modelling and structural analysis. I also spent about three years as a Lecturer at a CTEVT college. Explaining engineering to students sharpened my own understanding of the basics, and it is a big part of why I like sharing what I know.
 
-I also spent about three years as a Lecturer at a CTEVT college. Explaining engineering to students sharpened my own understanding of the basics, and it is a big part of why I like sharing what I know.
-
-For the last two years I have been working as a Billing Engineer at a hydropower company, where accuracy in quantities, rates and documentation matters every day.
+For the last two years I have been working as a Billing Engineer at a hydropower company, where I prepare estimates, running bills, IPS, IPC, material stock analysis, rate analysis and site supervision.
 
 This is where I share resources, tools and notes that I find useful, for students, fresh graduates and fellow engineers. If you have a question, a suggestion or a project to discuss, I would be glad to hear from you.
