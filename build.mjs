@@ -131,9 +131,12 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="${esc(settings.name)}" href="/feed.xml">
 <script type="application/ld+json">${json(ld)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
 <link rel="stylesheet" href="/style.css?v=${styleVersion}">
 </head>
 <body>
@@ -152,6 +155,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
       <button type="button" data-theme-choice="system"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span>System</span><i class="fa-solid fa-check theme-check" aria-hidden="true"></i></button>
     </div>
   </div>
+  <button class="mobile-nav-trigger" id="mobile-nav-trigger" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
 </header>
 <button class="mobile-nav-backdrop" id="mobile-nav-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
 <main id="main" class="wrap">
@@ -224,17 +228,13 @@ if ('serviceWorker' in navigator) {
   writeFileSync('dist/' + out, html)
 }
 
-const row = (r, meta) => `<li data-text="${esc(`${r.title} ${r.description || ''} ${groupOf(r).name}`.toLowerCase())}">
-  <a href="${r.url}"><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</a>
-  ${meta ? `<span class="meta">${esc(meta)}</span>` : ''}
-</li>`
-const list = (items, meta) => `<ul class="register">${items.map(i => row(i, meta(i))).join('')}</ul>`
-
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist', { recursive: true })
 if (existsSync('docs/public')) cpSync('docs/public', 'dist', { recursive: true })
 cpSync('assets', 'dist', { recursive: true })
 
+// Unsplash resizes on request, so lists ask for a small copy
+const thumb = src => /^https:\/\/images\.unsplash\.com/.test(src) ? src.split('?')[0] + '?auto=format&fit=crop&w=400&q=75' : src
 // Home
 const home = read('docs/index.md').data
 const visual = home.image
@@ -254,11 +254,6 @@ const iconClass = name => {
   return /^fa-[a-z0-9-]+$/.test(candidate) ? candidate : 'fa-folder'
 }
 const iconMarkup = name => `<i class="fa-solid ${iconClass(name)}" aria-hidden="true"></i>`
-const types = groups.map(g => {
-  const n = resources.filter(r => groupOf(r) === g).length
-  const inner = `${iconMarkup(g.icon)}<span class="name">${esc(g.name)}</span><span class="meta">${n ? `${n} item${n > 1 ? 's' : ''}` : 'Coming soon'}</span>`
-  return `<li>${n ? `<a href="/resources/#${encodeURI(g.id)}">${inner}</a>` : `<div>${inner}</div>`}</li>`
-}).join('')
 page('index.html', {
   title: 'Home', description: home.description,
   body: `<section class="hero">
@@ -274,17 +269,15 @@ page('index.html', {
     <h2>Recently Added Resources</h2>
     ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
   </section>
-  ${posts.length ? `<section><h2>Newest Articles</h2>${`<ul class="register">${posts.slice(0, 3).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(p.image || '/og/default.jpg'))}" alt="" width="72" height="54" loading="lazy"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
+  ${posts.length ? `<section><h2>Newest Articles</h2>${`<ul class="register">${posts.slice(0, 3).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg')))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
 </div>`
 })
 
 // Resources index: category menu, search, and one row per resource
-const svg = name => iconMarkup(name)
-const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
 const resourceRow = r => {
   const g = groupOf(r)
   return `<li class="item" data-cat="${esc(g.id)}" data-title="${esc(r.title.toLowerCase())}" data-date="${esc(r.date || '')}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
-  <span class="ico">${svg(g.icon)}</span>
+  <span class="ico">${iconMarkup(g.icon)}</span>
   <div class="info">
     <h3><a href="${r.url}">${esc(r.title)}</a></h3>
     ${r.description ? `<p>${esc(r.description)}</p>` : ''}
@@ -292,7 +285,6 @@ const resourceRow = r => {
   </div>
 </li>`
 }
-const chip = (id, name, icon, n) => `<li><a href="#${encodeURI(id)}" data-id="${esc(id)}">${svg(icon)}<span>${esc(name)}</span><b>${n}</b></a></li>`
 const stroke = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
 const ui = {
   search: stroke('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4'),
@@ -387,7 +379,7 @@ page('resources/index.html', {
 const minutes = p => Math.max(1, Math.round(p.content.split(/\s+/).filter(Boolean).length / 200))
 const authorOf = p => p.author || 'Er. Suman Paudel'
 const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' has-image' : ''}" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
-  ${p.image ? `<img src="${esc(encodeURI(p.image))}" alt="" loading="lazy">` : ''}
+  ${p.image ? `<img src="${esc(encodeURI(thumb(p.image)))}" alt="" loading="lazy" decoding="async">` : ''}
   <div>
     <h2>${esc(p.title)}</h2>
     ${p.description ? `<p>${esc(p.description)}</p>` : ''}
@@ -464,7 +456,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
     return { id: count ? `${base}-${count + 1}` : base, text: token.text, depth: token.depth }
   })
   let headingIndex = 0
-  const contentHtml = marked.parse(markdown).replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {
+  const contentHtml = marked.parse(markdown).replace(/<img /g, '<img loading="lazy" decoding="async" ').replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {
     const item = headingItems[headingIndex++]
     return item ? `<h${level}${attrs} id="${item.id}">${inner}</h${level}>` : match
   })
@@ -493,6 +485,21 @@ ${after}
 ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}
 </div>`
 }
+// MathJax is large, so it loads only on pages that contain maths
+const hasMath = text => /\\\\?[([]|\\begin\{|<math/.test(text || '')
+const mathScripts = `<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\\\(', '\\\\)']],
+    displayMath: [['\\\\[', '\\\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>`
 const article = (e, options) => page(e.out, {
   title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author,
   body: blogBody(e, options),
@@ -506,7 +513,6 @@ const article = (e, options) => page(e.out, {
   const encodedText = encodeURIComponent(shareText + " " + shareUrl);
   const destinations = {
     facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
-    messenger: "fb-messenger://share/?link=" + encodedUrl,
     x: "https://twitter.com/intent/tweet?url=" + encodedUrl + "&text=" + encodeURIComponent(shareText),
     linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodedUrl,
     whatsapp: "https://api.whatsapp.com/send?text=" + encodedText,
@@ -543,19 +549,7 @@ const article = (e, options) => page(e.out, {
   });
 })();
 </script>
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\\\(', '\\\\)']],
-    displayMath: [['\\\\[', '\\\\]']],
-    processEscapes: true
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  }
-}
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+${hasMath([marked.parse(e.content), e.title, e.description].join(' ')) ? mathScripts : ''}
 <script>
 (() => {
   const links = [...document.querySelectorAll('.toc-link')]

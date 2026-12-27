@@ -33,7 +33,7 @@ That is why **PdfCraft** is my pick for the best free alternative to Adobe's PDF
 3. Open PdfCraft and drag a PDF into the window.
 4. To make it your default, go to **Settings → Apps → Default apps**, search for **.pdf** and choose PdfCraft.
 
-![](/images/pdfcraft-viewer.png)
+![](/images/pdfcraft-viewer.webp)
 
 Prefer not to install? Download the **portable .zip**, extract it and run `pdfcraft.exe`, even from a USB stick.
 

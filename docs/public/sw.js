@@ -1,8 +1,7 @@
-const CACHE_NAME = 'suman-pdl-pwa-v1';
+const CACHE_NAME = 'suman-pdl-pwa-v2';
 const APP_SHELL = [
   '/',
   '/offline.html',
-  '/style.css',
   '/logo.svg',
   '/icon-192.png',
   '/icon-512.png',

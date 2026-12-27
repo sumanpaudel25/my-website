@@ -104,9 +104,9 @@ footer{text-align:left;font-size:12.5px;border-top:1px solid var(--line);margin-
 <div class="tw"><table class="loads"><thead><tr><th>S.N.</th><th>Node name</th><th>Fz (kN)</th><th>Mx (kN·m)</th><th>My (kN·m)</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="bar"><button type="button" class="alt" onclick="addRow();saveRows()">Add row</button><button type="button" class="alt" onclick="setRows(Array(5).fill([]));saveRows()">Clear table</button></div></section><div id="in"></div><div class="go"><p id="live">Developed by Er. Suman Paudel<br>Visit <a href="https://sumanpdl.com.np/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">sumanpdl.com.np</a> for more civil engineering resources.</p><button type="button" class="one alt" onclick="go('multi')">Multiple footings</button><button type="button" class="one" onclick="run()">Design footing</button><button type="button" class="many" onclick="designAll()">Design all footings</button><p id="err" role="alert"></p></div></form>
 <div id="rep" hidden><div class="toolbar noprint"><button onclick="back()">Back to inputs</button><button id="repsum" onclick="summary()" hidden>Generate summary</button><button id="dl" onclick="pdfDown()">Download as PDF</button></div><p id="msg" class="noprint" role="status"></p><div id="out"></div></div><div id="sum" hidden><div class="bar noprint"><button onclick="go('multi')">Back to table</button><button onclick="exportExcel()">Export to Excel</button></div><p id="smsg" class="noprint" role="status"></p><h2>Footing design summary</h2><p id="sinfo"></p><div id="stable"></div></div></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>window.MathJax={svg:{fontCache:"none"}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
 <script>
