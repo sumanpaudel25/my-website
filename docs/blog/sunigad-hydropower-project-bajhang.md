@@ -30,9 +30,9 @@ The projected marketable energy comprises **35.55 GWh of dry-season energy** and
 
 ## How the project works
 
-Water is diverted from Suni Gad through a **25 m long free-overflow diversion weir** and side intake. Before entering the main conveyance system, the water passes through a gravel trap and a double-chamber settling basin designed to remove sediment—down to a specified particle size of 0.2 mm.
+Water is diverted from Suni Gad through a **25 m long free-overflow diversion weir** and side intake. Before entering the water-conveyance system, the flow passes through a gravel trap and a surface, double-chamber settling basin. The gravel trap is designed to remove particles of 5 mm and larger, while the settling basin is designed for particles down to 0.2 mm; each settling chamber measures 40 m × 7 m.
 
-The water then travels through the headrace system to the forebay and penstock before reaching the turbines. The main hydraulic components are:
+From the settling basin, water passes through the approach pipe to the forebay, then through the headrace pipe and tunnel towards the surge arrangement and penstock before reaching the turbines. The main hydraulic components are:
 
 - **Approach pipe:** 312.88 m long, 2.0 m diameter mild-steel pipe.
 - **Headrace system:** 6.5 km of 1.4 m diameter steel pipe, together with a 1,196 m long headrace tunnel (2.8 m × 3.2 m).
