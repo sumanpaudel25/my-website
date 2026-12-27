@@ -1,6 +1,6 @@
 ---
 title: "Kathmandu–Terai Fast Track: Cost, Packages, Progress and Completion Date"
-date: 2026-12-27
+date: 2026-11-25
 author: Er. Suman Paudel
 description: >-
   Kathmandu–Terai/Madhesh Fast Track explained: start date, Rs 211.93 billion
@@ -9,7 +9,6 @@ description: >-
 imageUrl: https://www.onlinekhabar.com/wp-content/uploads/2026/11/Fast-track-Tunnel-Breakthrough.jpg
 draft: false
 ---
-
 *Cover photo: Mahadevtar tunnel breakthrough coverage, November 2026. Source: [Onlinekhabar](https://www.onlinekhabar.com/2026/11/2060044/51-percent-work-on-kathmandu-terai-madhes-expressway-completed-mahadevtar-tunnel-breakthrough).*
 
 The Kathmandu–Terai/Madhesh Fast Track is a national pride expressway from Khokana in Lalitpur to Nijgadh in Bara, built under the management of the Nepali Army. About half of it is complete, and the target is now **April 2030**.
