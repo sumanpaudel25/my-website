@@ -514,22 +514,44 @@ const article = (e, options) => page(e.out, {
   };
   document.querySelectorAll("[data-share]").forEach(control => {
     const service = control.dataset.share;
+    if (service === "messenger") {
+      control.href = "https://www.messenger.com/";
+      control.removeAttribute("target");
+      control.addEventListener("click", async event => {
+        event.preventDefault();
+        const feedback = control.closest(".share-page").querySelector(".share-feedback");
+        if (navigator.share) {
+          try {
+            // Share only the URL, as Chrome's native Share action does.
+            await navigator.share({ url: shareUrl });
+            feedback.textContent = "";
+            return;
+          } catch (error) {
+            if (error && error.name === "AbortError") return;
+          }
+        }
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(shareUrl);
+          else {
+            const field = document.createElement("textarea");
+            field.value = shareUrl; field.style.position = "fixed"; field.style.opacity = "0";
+            document.body.appendChild(field); field.select();
+            const copied = document.execCommand("copy"); field.remove();
+            if (!copied) throw new Error("Copy failed");
+          }
+          feedback.textContent = "Link copied. Open Messenger and paste it into your chat.";
+          window.open("https://www.messenger.com/", "_blank", "noopener");
+        } catch {
+          feedback.textContent = "Please copy the page URL and paste it into Messenger.";
+          window.open("https://www.messenger.com/", "_blank", "noopener");
+        }
+      });
+      return;
+    }
     if (service !== "copy") {
       control.href = destinations[service] || "#";
       control.target = "_blank";
       control.rel = "noopener noreferrer";
-      if (service === "messenger") {
-        const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (mobile) control.removeAttribute("target");
-        else {
-          // Messenger has no desktop share link without a Facebook app ID: copy the link and open Messenger
-          control.href = "https://www.messenger.com/";
-          control.addEventListener("click", () => {
-            const feedback = control.closest(".share-page").querySelector(".share-feedback");
-            navigator.clipboard?.writeText(shareUrl).then(() => { feedback.textContent = "Link copied. Paste it into your Messenger chat."; }).catch(() => { feedback.textContent = "Copy the address bar link and paste it in Messenger."; });
-          });
-        }
-      }
       return;
     }
     control.addEventListener("click", async () => {
