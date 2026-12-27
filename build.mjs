@@ -288,7 +288,7 @@ const resourceRow = r => {
   <div class="info">
     <h3><a href="${r.url}">${esc(r.title)}</a></h3>
     ${r.description ? `<p>${esc(r.description)}</p>` : ''}
-    <p class="tags"><span>${esc(g.name)}</span>${day(r.date) ? `<span>${day(r.date)}</span>` : ''}</p>
+    <p class="tags"><span>${esc(g.name)}</span>${day(r.date) ? `<span>${day(r.date)}</span>` : ''}${viewBadge(r)}</p>
   </div>
 </li>`
 }
@@ -386,12 +386,37 @@ page('resources/index.html', {
 // Blog index: newest article large, the rest in a grid
 const minutes = p => Math.max(1, Math.round(p.content.split(/\s+/).filter(Boolean).length / 200))
 const authorOf = p => p.author || 'Er. Suman Paudel'
+const viewKey = entry => `${entry.out.startsWith('blog/') ? 'blog' : 'resource'}-${entry.out.split('/').pop().replace(/\\.html$/, '')}`
+const viewBadge = entry => `<span class="view-count" data-view-key="${esc(viewKey(entry))}" aria-label="Views"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span data-view-value>…</span></span>`
+const viewCounterListScript = `<script>
+(() => {
+  const format = value => {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 0) return '0';
+    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+    return Math.floor(n).toLocaleString();
+  };
+  document.querySelectorAll('[data-view-key]').forEach(async element => {
+    try {
+      const endpoint = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(element.dataset.viewKey) + '?readOnly=true';
+      const response = await fetch(endpoint, { cache: 'no-store' });
+      if (!response.ok) throw new Error('View count unavailable');
+      const result = await response.json();
+      const value = element.querySelector('[data-view-value]');
+      if (value) value.textContent = format(result.value);
+    } catch {
+      element.hidden = true;
+    }
+  });
+})();
+</script>`
 const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' has-image' : ''}" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
   ${p.image ? `<img src="${esc(encodeURI(p.image))}" alt="" loading="lazy">` : ''}
   <div>
     <h2>${esc(p.title)}</h2>
     ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-    <p class="tags blog-meta">${day(p.date) ? `<span>${day(p.date)}</span>` : ''} </p><p class="tags blog-meta blog-read-time"><span>${minutes(p)} min read</span></p>
+    <p class="tags blog-meta">${day(p.date) ? `<span>${day(p.date)}</span>` : ''} </p><p class="tags blog-meta blog-read-time"><span>${minutes(p)} min read</span> ${viewBadge(p)}</p>
   </div>
   <a class="post-card-link" href="${p.url}" aria-label="Read article: ${esc(p.title)}"></a>
 </li>`
@@ -405,7 +430,7 @@ page('blog/index.html', {
 ${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
 ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-label="Blog pages"></nav>' : ''}
 <p id="none" class="empty" hidden>Nothing matches that search.</p>`,
-  script: posts.length > 1 ? `<script>
+  script: (posts.length > 1 ? `<script>
 (() => {
   const cards = [...document.querySelectorAll('.post')]
   const search = document.getElementById('q')
@@ -442,7 +467,7 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
   if (search) search.addEventListener('input', () => { currentPage = 1; render() })
   render()
 })()
-</script>` : ''
+</script>` : '') + viewCounterListScript
 })
 
 // Individual entries
@@ -497,6 +522,9 @@ const article = (e, options) => page(e.out, {
   title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
+fetch('https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(${JSON.stringify(viewKey(e))})).catch(() => {});
+</script>
+<script>
 (() => {
   const shareUrl = window.location.href;
   const shareTitle = ${JSON.stringify(e.title)};
