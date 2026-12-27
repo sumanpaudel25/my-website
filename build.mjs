@@ -380,13 +380,13 @@ page('resources/index.html', {
   restore('size',sizeButtons,'medium');
   markFilters();
   render();
-})();</script>`
+})();</script>` + viewCounterListScript
 })
 
 // Blog index: newest article large, the rest in a grid
 const minutes = p => Math.max(1, Math.round(p.content.split(/\s+/).filter(Boolean).length / 200))
 const authorOf = p => p.author || 'Er. Suman Paudel'
-const viewKey = entry => `${entry.out.startsWith('blog/') ? 'blog' : 'resource'}-${entry.out.split('/').pop().replace(/\\.html$/, '')}`
+const viewKey = entry => `${entry.out.startsWith('blog/') ? 'blog' : 'resource'}-${entry.out.split('/').pop().replace(/\.html$/, '')}`
 const viewBadge = entry => `<span class="view-count" data-view-key="${esc(viewKey(entry))}" aria-label="Views"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span data-view-value>…</span></span>`
 const viewCounterListScript = `<script>
 (() => {
