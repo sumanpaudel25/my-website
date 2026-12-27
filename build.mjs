@@ -476,7 +476,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
 ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
 ${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(e.image))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
-${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
+${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
 ${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
