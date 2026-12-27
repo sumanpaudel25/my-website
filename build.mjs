@@ -281,6 +281,31 @@ page('index.html', {
 // Resources index: category menu, search, and one row per resource
 const svg = name => iconMarkup(name)
 const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
+const viewKey = entry => `${entry.out.startsWith('blog/') ? 'blog' : 'resource'}-${entry.out.split('/').pop().replace(/\.html$/, '')}`
+const viewBadge = entry => `<span class="view-count" data-view-key="${esc(viewKey(entry))}" aria-label="Views"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span data-view-value>…</span></span>`
+const viewCounterListScript = `<script>
+(() => {
+  const format = value => {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 0) return '0';
+    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+    return Math.floor(n).toLocaleString();
+  };
+  document.querySelectorAll('[data-view-key]').forEach(async element => {
+    try {
+      const endpoint = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(element.dataset.viewKey) + '?readOnly=true';
+      const response = await fetch(endpoint, { cache: 'no-store' });
+      if (!response.ok) throw new Error('View count unavailable');
+      const result = await response.json();
+      const value = element.querySelector('[data-view-value]');
+      if (value) value.textContent = format(result.value);
+    } catch {
+      element.hidden = true;
+    }
+  });
+})();
+</script>`
 const resourceRow = r => {
   const g = groupOf(r)
   return `<li class="item" data-cat="${esc(g.id)}" data-title="${esc(r.title.toLowerCase())}" data-date="${esc(r.date || '')}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
@@ -386,31 +411,6 @@ page('resources/index.html', {
 // Blog index: newest article large, the rest in a grid
 const minutes = p => Math.max(1, Math.round(p.content.split(/\s+/).filter(Boolean).length / 200))
 const authorOf = p => p.author || 'Er. Suman Paudel'
-const viewKey = entry => `${entry.out.startsWith('blog/') ? 'blog' : 'resource'}-${entry.out.split('/').pop().replace(/\.html$/, '')}`
-const viewBadge = entry => `<span class="view-count" data-view-key="${esc(viewKey(entry))}" aria-label="Views"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span data-view-value>…</span></span>`
-const viewCounterListScript = `<script>
-(() => {
-  const format = value => {
-    const n = Number(value);
-    if (!Number.isFinite(n) || n < 0) return '0';
-    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-    return Math.floor(n).toLocaleString();
-  };
-  document.querySelectorAll('[data-view-key]').forEach(async element => {
-    try {
-      const endpoint = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(element.dataset.viewKey) + '?readOnly=true';
-      const response = await fetch(endpoint, { cache: 'no-store' });
-      if (!response.ok) throw new Error('View count unavailable');
-      const result = await response.json();
-      const value = element.querySelector('[data-view-value]');
-      if (value) value.textContent = format(result.value);
-    } catch {
-      element.hidden = true;
-    }
-  });
-})();
-</script>`
 const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' has-image' : ''}" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
   ${p.image ? `<img src="${esc(encodeURI(p.image))}" alt="" loading="lazy">` : ''}
   <div>
