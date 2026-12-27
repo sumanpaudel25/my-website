@@ -838,3 +838,6 @@ html::-webkit-scrollbar{
 .contact a{display:flex;align-items:center;gap:12px;height:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;color:var(--ink);font-size:.9rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;transition:border-color .16s,background .16s}
 .contact a:hover{border-color:var(--soft);background:var(--tint)}
 .contact i{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:var(--tint);color:var(--blue);font-size:1rem}
+/* Post date line: black in day mode, light in night mode so it stays readable */
+.date{color:#000}
+:root[data-theme="dark"] .date{color:var(--ink)}
