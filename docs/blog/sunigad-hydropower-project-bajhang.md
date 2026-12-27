@@ -62,8 +62,6 @@ The map below marks the coordinate provided for the Sunigad Hydropower Project.
 
 [**Open Sunigad Hydropower Project location in Google Maps ↗**](https://www.google.com/maps/search/?api=1&query=29.60975396878266%2C81.21419998030974)
 
-**Coordinates:** 29.60975396878266° N, 81.21419998030974° E
-
 ## Access to the project
 
 As listed in the project salient features, the road journey from Kathmandu to Chainpur is approximately **898 km**. From Chainpur, the route continues about 4 km to Rajkuda on a blacktop road, followed by around 5 km of earthen road to the powerhouse. The intake area is approximately 15 km from the powerhouse by earthen road.
