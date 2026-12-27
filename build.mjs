@@ -292,17 +292,20 @@ const viewCounterListScript = `<script>
     if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
     return Math.floor(n).toLocaleString();
   };
-  document.querySelectorAll('[data-view-key]').forEach(async element => {
-    try {
-      const endpoint = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(element.dataset.viewKey) + '?readOnly=true';
-      const response = await fetch(endpoint, { cache: 'no-store' });
-      if (!response.ok) throw new Error('View count unavailable');
-      const result = await response.json();
+  let sequence = 0;
+  document.querySelectorAll('[data-view-key]').forEach(element => {
+    const callbackName = '__sumanViewCount' + sequence++;
+    const script = document.createElement('script');
+    const cleanup = () => { delete window[callbackName]; script.remove(); };
+    window[callbackName] = result => {
       const value = element.querySelector('[data-view-value]');
-      if (value) value.textContent = format(result.value);
-    } catch {
-      element.hidden = true;
-    }
+      if (value && result && typeof result.value !== 'undefined') value.textContent = format(result.value);
+      else element.hidden = true;
+      cleanup();
+    };
+    script.onerror = () => { element.hidden = true; cleanup(); };
+    script.src = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(element.dataset.viewKey) + '?readOnly=true&callback=' + callbackName;
+    document.head.appendChild(script);
   });
 })();
 </script>`
@@ -522,7 +525,14 @@ const article = (e, options) => page(e.out, {
   title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
-fetch('https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(${JSON.stringify(viewKey(e))})).catch(() => {});
+(() => {
+  const callbackName = '__sumanViewIncrement';
+  const script = document.createElement('script');
+  window[callbackName] = () => { delete window[callbackName]; script.remove(); };
+  script.onerror = () => { delete window[callbackName]; script.remove(); };
+  script.src = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(${JSON.stringify(viewKey(e))}) + '?callback=' + callbackName;
+  document.head.appendChild(script);
+})();
 </script>
 <script>
 (() => {
