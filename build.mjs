@@ -526,11 +526,20 @@ const article = (e, options) => page(e.out, {
             if (!error || error.name !== "AbortError") feedback.textContent = "Unable to open the share panel. Please use your browser's Share option.";
           }
         } else {
-          feedback.textContent = "Native sharing is not supported in this browser. Please use your browser's Share option.";
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            feedback.textContent = "Link copied";
+          } catch (error) {
+            feedback.textContent = "Please copy the link from the address bar.";
+          }
         }
       });
       return;
     }
+    if (!destinations[service]) return;
+    control.href = destinations[service];
+    control.target = "_blank";
+    control.rel = "noopener noreferrer";
   });
 })();
 </script>
