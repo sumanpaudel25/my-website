@@ -6,6 +6,6 @@ intro: >-
   worth building, figuring out, and writing down. Glad you're here.
 image: /images/cover-image.jpeg
 description: >-
-  Official website of Er. Suman Paudel, civil engineer from Nepal. Free footing
-  design tools, rate analysis norms, NBC code notes, PDFs and articles.
+  Official website of Er. Suman Paudel, civil engineer from Nepal. Free civil
+  engineering resources, PDFs, software guides, Excel sheets and latest articles.
 ---
