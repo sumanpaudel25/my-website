@@ -842,3 +842,8 @@ html::-webkit-scrollbar{
 /* Post date line: black in day mode, light in night mode so it stays readable */
 .date{color:#000}
 :root[data-theme="dark"] .date{color:var(--ink)}
+
+/* Home cover: square on phones, desktop keeps its wide shape */
+@media(max-width:760px){
+  .visual img{aspect-ratio:1/1;object-fit:cover;object-position:center}
+}
