@@ -6,7 +6,7 @@ description: >-
   Kathmandu–Terai/Madhesh Fast Track explained: start date, Rs 211.93 billion
   cost, budget, 13 packages, tunnels, bridges, deadline revisions and completion
   date.
-image: https://www.onlinekhabar.com/wp-content/uploads/2026/11/Fast-track-Tunnel-Breakthrough.jpg
+imageUrl: https://www.onlinekhabar.com/wp-content/uploads/2026/11/Fast-track-Tunnel-Breakthrough.jpg
 draft: false
 ---
 
