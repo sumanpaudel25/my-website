@@ -17,7 +17,7 @@ content:
     filename: "{primary}.md"
     exclude: [index.md]
     view:
-      fields: [title, category, date, draft]
+      fields: [image, title, category, date, draft]
       primary: title
       sort: [date, title]
       search: [title, category, description]
@@ -27,11 +27,14 @@ content:
       - { name: category, label: Category, type: reference, required: true, options: { collection: categories, value: "{basename}", label: "{fields.title}", search: fields.title } }
       - { name: description, label: Short description, type: text, description: One line shown in lists. }
       - { name: date, label: Date, type: date, description: Newest items show first. }
-      - { name: image, label: Cover image (upload), type: image, options: { media: images }, description: "Upload or select a picture from this site. It is used instead of the web link below. To paste from your clipboard, paste it into Notes below, then select the uploaded image here." }
+      - { name: image, label: Cover image (upload), type: image, options: { media: images }, description: "Upload or select a picture from this site. It also shows as the thumbnail in this list, and is used instead of the web link below. To paste from your clipboard, paste it into Notes below, then select the uploaded image here." }
       - { name: imageUrl, label: Cover image (web link), type: string, description: "Or paste a full https:// picture address. Used only when no picture is uploaded above." }
       - { name: file, label: File to download, type: file, options: { media: files }, description: Adds a Download button. }
       - { name: link, label: External link, type: string, description: "Use a full https:// address for external sites or a site-relative path such as /tools/isolated-footing/ for tools hosted on this website." }
       - { name: body, label: Notes, type: rich-text, options: { media: images }, description: "You can paste images with Ctrl+V or drag and drop them here. After upload, choose the same image in Cover image above if you want it displayed as the page cover." }
+      - { name: seoTitle, label: Search title, type: string, description: "Optional. Used as the page title in search results and the browser tab; the heading on the page stays the same. About 60 characters." }
+      - { name: searchDescription, label: Search description, type: text, description: "Optional. Not shown on the page. Used as the text under the title in search results. Write one or two natural sentences (about 150 characters)." }
+      - { name: keywords, label: Search keywords, type: string, list: true, description: "Optional. Not shown on the page. Google ignores these, so put the important words in the search title and description too." }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: blog
@@ -41,7 +44,7 @@ content:
     filename: "{primary}.md"
     exclude: [index.md]
     view:
-      fields: [title, date, draft]
+      fields: [image, title, date, draft]
       primary: title
       sort: [date, title]
       default: { sort: date, order: desc }
@@ -50,9 +53,12 @@ content:
       - { name: date, label: Date, type: date }
       - { name: author, label: Author name, type: string, default: "Er. Suman Paudel", description: "Shown with the article date. Defaults to Er. Suman Paudel; change it when another author writes the article." }
       - { name: description, label: Summary, type: text, description: One line shown in lists. }
-      - { name: image, label: Cover image (upload), type: image, options: { media: images }, description: "Upload or select a picture from this site. It is used instead of the web link below." }
+      - { name: image, label: Cover image (upload), type: image, options: { media: images }, description: "Upload or select a picture from this site. It also shows as the thumbnail in this list, and is used instead of the web link below." }
       - { name: imageUrl, label: Cover image (web link), type: string, description: "Or paste a full https:// picture address. Used only when no picture is uploaded above." }
       - { name: body, label: Article, type: rich-text, options: { media: images }, description: "You can paste images with Ctrl+V or drag and drop them here. After upload, choose the same image in Cover image above if you want it displayed as the article cover." }
+      - { name: seoTitle, label: Search title, type: string, description: "Optional. Used as the page title in search results and the browser tab; the heading on the page stays the same. About 60 characters." }
+      - { name: searchDescription, label: Search description, type: text, description: "Optional. Not shown on the page. Used as the text under the title in search results. Write one or two natural sentences (about 150 characters)." }
+      - { name: keywords, label: Search keywords, type: string, list: true, description: "Optional. Not shown on the page. Google ignores these, so put the important words in the search title and description too." }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: pages
@@ -66,6 +72,9 @@ content:
       - { name: description, label: Summary, type: text }
       - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
+      - { name: seoTitle, label: Search title, type: string, description: "Optional. Used as the page title in search results and the browser tab; the heading on the page stays the same. About 60 characters." }
+      - { name: searchDescription, label: Search description, type: text, description: "Optional. Not shown on the page. Used as the text under the title in search results. Write one or two natural sentences (about 150 characters)." }
+      - { name: keywords, label: Search keywords, type: string, list: true, description: "Optional. Not shown on the page. Google ignores these, so put the important words in the search title and description too." }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
   - name: categories
@@ -94,6 +103,8 @@ content:
       - { name: image, label: Main picture, type: image, options: { media: images }, description: Upload a wide photo to replace the drawing. Leave empty to keep the drawing. }
       - { name: imageAlt, label: Picture description, type: string, description: Say what the photo shows. }
       - { name: description, label: Search engine description, type: text }
+      - { name: seoTitle, label: Search title, type: string, description: "Optional. Used as the page title in search results and the browser tab; the heading on the page stays the same. About 60 characters." }
+      - { name: keywords, label: Search keywords, type: string, list: true, description: "Optional. Not shown on the page. Google ignores these, so put the important words in the search title and description too." }
 
   - name: about
     label: About page
@@ -103,6 +114,8 @@ content:
       - { name: title, label: Title, type: string }
       - { name: role, label: Professional title, type: string, description: Shown under your name. }
       - { name: description, label: Search engine description, type: text }
+      - { name: seoTitle, label: Search title, type: string, description: "Optional. Used as the page title in search results and the browser tab; the heading on the page stays the same. About 60 characters." }
+      - { name: keywords, label: Search keywords, type: string, list: true, description: "Optional. Not shown on the page. Google ignores these, so put the important words in the search title and description too." }
       - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
       - name: social
@@ -122,6 +135,8 @@ content:
       - { name: title, label: Title, type: string, hidden: true }
       - { name: intro, label: Introduction, type: text }
       - { name: description, label: Search engine description, type: text }
+      - { name: seoTitle, label: Search title, type: string, description: "Optional. Used as the page title in search results and the browser tab; the heading on the page stays the same. About 60 characters." }
+      - { name: keywords, label: Search keywords, type: string, list: true, description: "Optional. Not shown on the page. Google ignores these, so put the important words in the search title and description too." }
 
   - name: blog_page
     label: Blog page intro
@@ -131,6 +146,8 @@ content:
       - { name: title, label: Title, type: string, hidden: true }
       - { name: intro, label: Introduction, type: text }
       - { name: description, label: Search engine description, type: text }
+      - { name: seoTitle, label: Search title, type: string, description: "Optional. Used as the page title in search results and the browser tab; the heading on the page stays the same. About 60 characters." }
+      - { name: keywords, label: Search keywords, type: string, list: true, description: "Optional. Not shown on the page. Google ignores these, so put the important words in the search title and description too." }
 
   - name: settings
     label: Site settings and footer

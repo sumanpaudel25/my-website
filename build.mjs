@@ -84,20 +84,26 @@ const person = {
   knowsAbout: ['Civil engineering', 'Structural analysis', 'Building design', 'Foundation design', 'Rate analysis'],
   sameAs: (aboutData.social || []).map(l => l?.url || '').filter(u => /^https:/.test(u) && !u.startsWith(host) && !u.includes('wa.me'))
 }
-function page(out, { title, seoTitle, description, image, body, script = '', date, author }) {
+// Search-only settings from Pages CMS: used in the page head, never shown on the page
+const keywordsOf = v => [].concat(v || []).flatMap(k => String(k).split(',')).map(k => k.trim()).filter(Boolean).join(', ')
+function page(out, { title, seoTitle, searchDescription, keywords, description, image, body, script = '', date, author }) {
+  description = searchDescription || description
+  const terms = keywordsOf(keywords)
   const path = '/' + out.replace(/(index)?\.html$/, '')
   if (out !== '404.html') urls.push(host + encodeURI(path))
   const iso = date && !isNaN(new Date(date)) ? new Date(date).toISOString().slice(0, 10) : ''
   if (iso) lastmod[host + encodeURI(path)] = iso
-  const full = out === 'index.html' ? `${settings.name} | Civil Engineer in Nepal, Official Website`
+  const fallback = out === 'index.html' ? `${settings.name} | Civil Engineer in Nepal, Official Website`
     : out === 'about.html' ? `About ${settings.name}, Civil Engineer`
-    : `${seoTitle || title} | ${settings.name}`
+    : `${title} | ${settings.name}`
+  const full = !seoTitle ? fallback : seoTitle.includes(plainName) ? seoTitle : `${seoTitle} | ${settings.name}`
   const socialImage = shareImage(image)
   const sized = socialImage.includes('/og/') || socialImage.includes('w=1200&h=630')
   const url = host + encodeURI(path)
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': host + '/#website', name: settings.name, alternateName: [plainName, `${plainName} Official Website`, 'sumanpdl.com.np'], url: host + '/', publisher: { '@id': person['@id'] } }, { '@context': 'https://schema.org', ...person }]
   if (path === '/about') ld.push({ '@context': 'https://schema.org', '@type': 'ProfilePage', url, mainEntity: { '@id': person['@id'] } })
-  if (out.startsWith('blog/') && out !== 'blog/index.html') ld.push({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, image: socialImage, datePublished: iso || undefined, author: !author || author === settings.name ? { '@id': person['@id'], '@type': 'Person', name: settings.name, url: person.url } : { '@type': 'Person', name: author }, mainEntityOfPage: url })
+  if (out.startsWith('blog/') && out !== 'blog/index.html') ld.push({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, image: socialImage, datePublished: iso || undefined, keywords: terms || undefined, author: !author || author === settings.name ? { '@id': person['@id'], '@type': 'Person', name: settings.name, url: person.url } : { '@type': 'Person', name: author }, mainEntityOfPage: url })
+  if (out.startsWith('resources/') && out !== 'resources/index.html') ld.push({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: title, description, url, keywords: terms || undefined, author: { '@id': person['@id'] } })
   if (path !== '/') ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', host + '/'], [title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) })
   const links = nav.map(([href, text]) => `<a href="${href}"${(href === '/' ? path === '/' : path === href || path.startsWith(href.endsWith('/') ? href : href + '/')) ? ' aria-current="page"' : ''}>${esc(text)}</a>`).join('')
   const html = `<!doctype html>
@@ -108,7 +114,7 @@ function page(out, { title, seoTitle, description, image, body, script = '', dat
 <script>(function(){try{var t=localStorage.getItem('site-theme')||'system';var d=t==='system'?matchMedia('(prefers-color-scheme: dark)').matches:t==='dark';document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.themeChoice=t}catch(e){}})()</script>
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description || settings.tagline)}">
-<link rel="canonical" href="${host}${encodeURI(path)}">
+${terms ? `<meta name="keywords" content="${esc(terms)}">\n` : ''}<link rel="canonical" href="${host}${encodeURI(path)}">
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description || settings.tagline)}">
 <meta property="og:type" content="${out.startsWith('blog/') && out !== 'blog/index.html' ? 'article' : 'website'}">
@@ -253,7 +259,7 @@ const types = groups.map(g => {
   return `<li>${n ? `<a href="/resources/#${encodeURI(g.id)}">${inner}</a>` : `<div>${inner}</div>`}</li>`
 }).join('')
 page('index.html', {
-  title: 'Home', description: home.description,
+  title: 'Home', description: home.description, seoTitle: home.seoTitle, keywords: home.keywords, 
   body: `<section class="hero">
   <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
   <div>
@@ -296,7 +302,7 @@ const ui = {
 }
 const res = read('docs/resources/index.md').data
 page('resources/index.html', {
-  title: 'Resources', seoTitle: 'Civil Engineering Resources: Tools, Excel Sheets, Norms and PDFs', description: res.description,
+  title: 'Resources', seoTitle: res.seoTitle || 'Civil Engineering Resources: Tools, Excel Sheets, Norms and PDFs', keywords: res.keywords, description: res.description,
   body: `<h1>Resources</h1>
 <p class="lead">${esc(res.intro || 'Files and notes, sorted by type.')}</p>
 <div class="rt" role="search" aria-label="Filter and display resources">
@@ -390,7 +396,7 @@ const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' 
 </li>`
 const blog = read('docs/blog/index.md').data
 page('blog/index.html', {
-  title: 'Blog', seoTitle: 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', description: blog.description,
+  title: 'Blog', seoTitle: blog.seoTitle || 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', keywords: blog.keywords, description: blog.description,
   body: `<div class="pagehead">
   <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
   ${posts.length > 1 ? '<input id="q" type="search" placeholder="Search articles" aria-label="Search articles">' : ''}
@@ -487,7 +493,7 @@ ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this 
 </div>`
 }
 const article = (e, options) => page(e.out, {
-  title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author,
+  title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author, seoTitle: e.seoTitle, keywords: e.keywords, searchDescription: e.searchDescription,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
 (() => {
