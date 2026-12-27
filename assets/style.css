@@ -532,3 +532,13 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 @media(max-width:760px){
   .visual img{aspect-ratio:1/1;object-fit:cover;object-position:center}
 }
+
+
+/* Blog cards without a cover image use the full card width for readable text. */
+.posts .post:not(.has-image) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.posts .post:not(.has-image) > div {
+  grid-column: 1;
+  width: 100%;
+}
