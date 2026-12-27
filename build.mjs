@@ -378,8 +378,11 @@ page('resources/index.html', {
 // Blog index: newest article large, the rest in a grid
 const minutes = p => Math.max(1, Math.round(p.content.split(/\s+/).filter(Boolean).length / 200))
 const authorOf = p => p.author || 'Er. Suman Paudel'
-const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' has-image' : ''}" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
-  ${p.image ? `<img src="${esc(encodeURI(thumb(p.image)))}" alt="" loading="lazy" decoding="async">` : ''}
+const card = (p, lead) => {
+  // Give every blog-list card a cover image; use the site's default when none is uploaded.
+  const cardImage = p.image || '/og/default.jpg'
+  return `<li class="post${lead ? ' latest' : ''} has-image" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
+  <img src="${esc(encodeURI(thumb(cardImage)))}" alt="" loading="lazy" decoding="async">
   <div>
     <h2>${esc(p.title)}</h2>
     ${p.description ? `<p>${esc(p.description)}</p>` : ''}
@@ -387,6 +390,7 @@ const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' 
   </div>
   <a class="post-card-link" href="${p.url}" aria-label="Read article: ${esc(p.title)}"></a>
 </li>`
+}
 const blog = read('docs/blog/index.md').data
 page('blog/index.html', {
   title: 'Blog', seoTitle: 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', description: blog.description,
