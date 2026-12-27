@@ -451,9 +451,6 @@ main.wrap{flex:1 0 auto}
 /* Blog card metadata: reading time sits on its own line below the date */
 .post .blog-meta{display:block;margin:0}
 .post .blog-read-time{margin-top:2px}
-.view-count{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:var(--soft);font-size:.82rem;font-weight:500;white-space:nowrap}
-.view-count i{font-size:.9em}
-.items .view-count{margin-left:2px}
 
 /* Author link on individual blog articles should not be underlined */
 .blog-article>.date a{text-decoration:none}
