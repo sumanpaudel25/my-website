@@ -2,7 +2,7 @@
 title: Nepal Road and Bridge Rate Analysis Norms 2083
 category: pdfs
 description: Rate-analysis reference for road and bridge construction works.
-date: 2026-12-26
+date: 2026-12-23
 imageUrl: https://republicaimg.nagariknewscdn.com/shared/web/uploads/media/1671935348_signaturebridge-1200x560_20221225104942.jpg
 file: /files/Norms for Rate Analysis (Road and Bridge), 2083.pdf
 draft: false
