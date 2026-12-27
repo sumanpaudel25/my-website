@@ -474,7 +474,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const isResource = e.out.startsWith('resources/')
   const isEditorial = isBlog || isResource
   const isAbout = e.out === 'about.html'
-  const share = isEditorial ? "<div class=\"share-page\" aria-label=\"Share this page\"><span class=\"share-label\">Share this page</span><div class=\"share-icons\"><a class=\"share-action facebook\" data-share=\"facebook\" href=\"#\" aria-label=\"Share on Facebook\" title=\"Facebook\"><i class=\"fa-brands fa-facebook-f\" aria-hidden=\"true\"></i></a><a class=\"share-action messenger\" data-share=\"messenger\" href=\"#\" aria-label=\"Share on Messenger\" title=\"Messenger\"><i class=\"fa-brands fa-facebook-messenger\" aria-hidden=\"true\"></i></a><a class=\"share-action x-twitter\" data-share=\"x\" href=\"#\" aria-label=\"Share on X\" title=\"X\"><i class=\"fa-brands fa-x-twitter\" aria-hidden=\"true\"></i></a><a class=\"share-action linkedin\" data-share=\"linkedin\" href=\"#\" aria-label=\"Share on LinkedIn\" title=\"LinkedIn\"><i class=\"fa-brands fa-linkedin-in\" aria-hidden=\"true\"></i></a><a class=\"share-action whatsapp\" data-share=\"whatsapp\" href=\"#\" aria-label=\"Share on WhatsApp\" title=\"WhatsApp\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i></a><a class=\"share-action telegram\" data-share=\"telegram\" href=\"#\" aria-label=\"Share on Telegram\" title=\"Telegram\"><i class=\"fa-brands fa-telegram\" aria-hidden=\"true\"></i></a><button class=\"share-action copy-page-url\" data-share=\"copy\" type=\"button\" aria-label=\"Copy page URL\" title=\"Copy page URL\"><i class=\"fa-solid fa-link\" aria-hidden=\"true\"></i></button></div><span class=\"share-feedback\" aria-live=\"polite\"></span></div>" : ''
+  const share = isEditorial ? "<div class=\"share-page\" aria-label=\"Share this page\"><span class=\"share-label\">Share this page</span><div class=\"share-icons\"><a class=\"share-action facebook\" data-share=\"facebook\" href=\"#\" aria-label=\"Share on Facebook\" title=\"Facebook\"><i class=\"fa-brands fa-facebook-f\" aria-hidden=\"true\"></i></a><a class=\"share-action x-twitter\" data-share=\"x\" href=\"#\" aria-label=\"Share on X\" title=\"X\"><i class=\"fa-brands fa-x-twitter\" aria-hidden=\"true\"></i></a><a class=\"share-action linkedin\" data-share=\"linkedin\" href=\"#\" aria-label=\"Share on LinkedIn\" title=\"LinkedIn\"><i class=\"fa-brands fa-linkedin-in\" aria-hidden=\"true\"></i></a><a class=\"share-action whatsapp\" data-share=\"whatsapp\" href=\"#\" aria-label=\"Share on WhatsApp\" title=\"WhatsApp\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i></a><a class=\"share-action telegram\" data-share=\"telegram\" href=\"#\" aria-label=\"Share on Telegram\" title=\"Telegram\"><i class=\"fa-brands fa-telegram\" aria-hidden=\"true\"></i></a><button class=\\\"share-action native-share\\\" data-share=\\\"native\\\" type=\\\"button\\\" aria-label=\\\"Share this page\\\" title=\\\"Share\\\"><i class=\\\"fa-solid fa-share-nodes\\\" aria-hidden=\\\"true\\\"></i></button></div><span class=\"share-feedback\" aria-live=\"polite\"></span></div>" : ''
   const social = isAbout ? (e.social || []).filter(l => l && l.url) : []
   const contact = social.length ? `<section class="contact" id="contact"><h2>Get in touch</h2><ul>${social.map(l => `<li><a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}><i class="${esc(l.icon || 'fa-solid fa-link')}" aria-hidden="true"></i><span>${esc(l.label || l.url)}</span></a></li>`).join('')}</ul></section>` : ''
   const summary = e.description && !isAbout ? `<p class="lead">${esc(e.description)}</p>` : ''
@@ -514,36 +514,19 @@ const article = (e, options) => page(e.out, {
   };
   document.querySelectorAll("[data-share]").forEach(control => {
     const service = control.dataset.share;
-    if (service === "messenger") {
-      control.href = "https://www.messenger.com/";
-      control.removeAttribute("target");
+    if (service === "native") {
       control.addEventListener("click", async event => {
         event.preventDefault();
         const feedback = control.closest(".share-page").querySelector(".share-feedback");
         if (navigator.share) {
           try {
-            // Share only the URL, as Chrome's native Share action does.
             await navigator.share({ url: shareUrl });
             feedback.textContent = "";
-            return;
           } catch (error) {
-            if (error && error.name === "AbortError") return;
+            if (!error || error.name !== "AbortError") feedback.textContent = "Unable to open the share panel. Please use your browser's Share option.";
           }
-        }
-        try {
-          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(shareUrl);
-          else {
-            const field = document.createElement("textarea");
-            field.value = shareUrl; field.style.position = "fixed"; field.style.opacity = "0";
-            document.body.appendChild(field); field.select();
-            const copied = document.execCommand("copy"); field.remove();
-            if (!copied) throw new Error("Copy failed");
-          }
-          feedback.textContent = "Link copied. Open Messenger and paste it into your chat.";
-          window.open("https://www.messenger.com/", "_blank", "noopener");
-        } catch {
-          feedback.textContent = "Please copy the page URL and paste it into Messenger.";
-          window.open("https://www.messenger.com/", "_blank", "noopener");
+        } else {
+          feedback.textContent = "Native sharing is not supported in this browser. Please use your browser's Share option.";
         }
       });
       return;
@@ -554,14 +537,7 @@ const article = (e, options) => page(e.out, {
       control.rel = "noopener noreferrer";
       return;
     }
-    control.addEventListener("click", async () => {
-      const feedback = control.closest(".share-page").querySelector(".share-feedback");
-      try {
-        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(shareUrl);
-        else { const field = document.createElement("textarea"); field.value = shareUrl; field.style.position = "fixed"; field.style.opacity = "0"; document.body.appendChild(field); field.select(); const copied = document.execCommand("copy"); field.remove(); if (!copied) throw new Error("Copy failed"); }
-        feedback.textContent = "Page URL copied!";
-      } catch { feedback.textContent = "Unable to copy. Please copy the address bar URL."; }
-    });
+
   });
 })();
 </script>
