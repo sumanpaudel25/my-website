@@ -282,33 +282,8 @@ page('index.html', {
 const svg = name => iconMarkup(name)
 const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
 const viewKey = entry => `${entry.out.startsWith('blog/') ? 'blog' : 'resource'}-${entry.out.split('/').pop().replace(/\.html$/, '')}`
-const viewBadge = entry => `<span class="view-count" data-view-key="${esc(viewKey(entry))}" aria-label="Views"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span data-view-value>…</span></span>`
-const viewCounterListScript = `<script>
-(() => {
-  const format = value => {
-    const n = Number(value);
-    if (!Number.isFinite(n) || n < 0) return '0';
-    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-    return Math.floor(n).toLocaleString();
-  };
-  let sequence = 0;
-  document.querySelectorAll('[data-view-key]').forEach(element => {
-    const callbackName = '__sumanViewCount' + sequence++;
-    const script = document.createElement('script');
-    const cleanup = () => { delete window[callbackName]; script.remove(); };
-    window[callbackName] = result => {
-      const value = element.querySelector('[data-view-value]');
-      if (value && result && typeof result.value !== 'undefined') value.textContent = format(result.value);
-      else element.hidden = true;
-      cleanup();
-    };
-    script.onerror = () => { element.hidden = true; cleanup(); };
-    script.src = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(element.dataset.viewKey) + '?readOnly=true&callback=' + callbackName;
-    document.head.appendChild(script);
-  });
-})();
-</script>`
+const viewBadge = entry => `<span class="view-count" aria-label="Views"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span class="counterapi" ns="sumanpdl.com.np" action="view" key="${esc(viewKey(entry))}" readOnly="true" noCss="true" noIcon="true" noLink="true" abbreviate="true">…</span></span>`
+const viewCounterListScript = `<script async src="https://counterapi.com/c.js?ns=sumanpdl.com.np"></script>`
 const resourceRow = r => {
   const g = groupOf(r)
   return `<li class="item" data-cat="${esc(g.id)}" data-title="${esc(r.title.toLowerCase())}" data-date="${esc(r.date || '')}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
@@ -525,14 +500,8 @@ const article = (e, options) => page(e.out, {
   title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
-(() => {
-  const callbackName = '__sumanViewIncrement';
-  const script = document.createElement('script');
-  window[callbackName] = () => { delete window[callbackName]; script.remove(); };
-  script.onerror = () => { delete window[callbackName]; script.remove(); };
-  script.src = 'https://counterapi.com/api/sumanpdl.com.np/view/' + encodeURIComponent(${JSON.stringify(viewKey(e))}) + '?callback=' + callbackName;
-  document.head.appendChild(script);
-})();
+<div class="counterapi" ns="sumanpdl.com.np" action="view" key="${esc(viewKey(e))}" invisible="true"></div>
+<script async src="https://counterapi.com/c.js?ns=sumanpdl.com.np"></script>
 </script>
 <script>
 (() => {
