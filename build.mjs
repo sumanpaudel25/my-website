@@ -8,7 +8,7 @@ import { marked } from 'marked'
 marked.setOptions({ gfm: true, breaks: false })
 
 const basePath = process.env.SITE_BASE_PATH || ''
-const host = (process.env.SITE_URL || 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'sumanpdl-resources.vercel.app')).replace(/\/$/, '') + basePath
+const host = (process.env.SITE_URL || 'https://sumanpdl.com.np').replace(/\/$/, '') + basePath
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const styleVersion = createHash('sha1').update(readFileSync('assets/style.css')).digest('hex').slice(0, 8)
 const read = f => existsSync(f) ? matter(readFileSync(f, 'utf8')) : { data: {}, content: '' }
@@ -621,7 +621,7 @@ if (basePath) {
 
 for (const t of existsSync('dist/tools') ? readdirSync('dist/tools') : []) {
   const f = `dist/tools/${t}/index.html`
-  let html = readFileSync(f, 'utf8').replaceAll('https://sumanpdl-resources.vercel.app', host)
+  let html = readFileSync(f, 'utf8').replaceAll('https://sumanpdl.com.np', host)
   const url = `${host}/tools/${t}/`
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] || t
   const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url, applicationCategory: 'EngineeringApplication', operatingSystem: 'Any', isAccessibleForFree: true, author: { '@id': person['@id'], '@type': 'Person', name: settings.name, url: person.url } }
