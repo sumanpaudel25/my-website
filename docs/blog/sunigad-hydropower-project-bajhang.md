@@ -3,50 +3,66 @@ title: "Sunigad Hydropower Project: 11.05 MW in Bajhang"
 date: 2026-12-27
 author: Er. Suman Paudel
 description: >-
-  A concise look at the Sunigad Hydropower Project in Bajhang, including its
-  11.05 MW capacity, key water-conveyance structures, generating units and location.
+  Explore the Sunigad Hydropower Project in Bajhang: its 11.05 MW capacity,
+  hydropower layout, major civil structures, Pelton generating units and location.
 draft: false
 ---
 
-The **Sunigad Hydropower Project** is a run-of-river scheme harnessing the flow of **Suni Gad** in Bajhang District, Sudurpashchim Province. Its project area extends across Chainpur Municipality, Surma Rural Municipality and Talkot Rural Municipality.
+The **Sunigad Hydropower Project** is a run-of-river hydropower scheme developed to harness the flow of **Suni Gad** in Bajhang District, Sudurpashchim Province. The project area covers parts of **Chainpur Municipality, Surma Rural Municipality and Talkot Rural Municipality**.
 
-With an installed capacity of **11.05 MW**, the project uses the river's flow and a high natural head to generate renewable electricity.
+With an installed capacity of **11.05 MW**, the project uses a substantial natural head to generate renewable electricity. Its layout combines diversion and sediment-control structures, a long water-conveyance system, a surface powerhouse and a dedicated connection to the local grid.
 
 ## Project at a glance
 
 | Parameter | Project details |
 |---|---|
 | River | Suni Gad |
-| Location | Bajhang District, Sudurpashchim Province |
+| Location | Bajhang, Sudurpashchim Province |
 | Project type | Run-of-river |
 | Installed capacity | **11.05 MW** |
 | Design discharge | 3.95 m³/s |
 | Gross head | 359.50 m |
 | Net head | 329.73–346.22 m |
 | Net annual marketable energy | **81.65 GWh** |
+| Generating units | 2 |
 
-## Major project components
+The projected marketable energy comprises **35.55 GWh of dry-season energy** and **46.10 GWh of wet-season energy**.
 
-Water is diverted through a **25 m free-overflow diversion weir** and intake before passing through the desilting and settling arrangements. The main water-conveyance system includes:
+## How the project works
 
-- **Headrace system:** Approximately 6.5 km of headrace pipe and a 1,196 m headrace tunnel.
-- **Penstock and surge system:** A 653.59 m penstock and a 2.5 m diameter surge pipe.
-- **Powerhouse:** A surface powerhouse equipped with **two horizontal-shaft Pelton turbine units**.
+Water is diverted from Suni Gad through a **25 m long free-overflow diversion weir** and side intake. Before entering the main conveyance system, the water passes through a gravel trap and a double-chamber settling basin designed to remove sediment—down to a specified particle size of 0.2 mm.
 
-The generated electricity is evacuated through a **10 km, 33 kV transmission line** connecting the powerhouse to the Chainpur substation.
+The water then travels through the headrace system to the forebay and penstock before reaching the turbines. The main hydraulic components are:
+
+- **Approach pipe:** 312.88 m long, 2.0 m diameter mild-steel pipe.
+- **Headrace system:** 6.5 km of 1.4 m diameter steel pipe, together with a 1,196 m long headrace tunnel (2.8 m × 3.2 m).
+- **Penstock:** 653.59 m long, 1.1 m diameter steel pipe before bifurcation.
+- **Surge pipe:** 2.5 m diameter, 14 mm thick mild-steel pipe.
+
+This arrangement conveys the design discharge while making use of the project's available head.
+
+## Powerhouse and grid connection
+
+The project has a **surface powerhouse** measuring approximately 37 m × 21.56 m × 12.37 m. It houses **two horizontal-shaft Pelton turbine units**, each with a rated shaft output of 5.81 MW.
+
+The generators are three-phase, 11 kV units. Power is stepped up through a 13,000 kVA transformer and evacuated via a **10 km, 33 kV single-circuit transmission line** to the Chainpur substation. The tailwater is discharged through a 33 m long RCC box-culvert tailrace canal.
 
 ## Project location
 
-The map below shows the **approximate centre of the project area**, calculated from the licence-boundary coordinates in the project salient features. It represents the overall project area, not the exact intake or powerhouse location.
+The map below marks the coordinate provided for the Sunigad Hydropower Project.
 
 <div style="width:100%;margin:1.25rem 0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;">
-  <iframe title="Approximate location of Sunigad Hydropower Project in Bajhang" src="https://www.google.com/maps?q=29.6347%2C81.2169&z=12&output=embed" width="100%" height="360" style="display:block;border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <iframe title="Sunigad Hydropower Project location in Bajhang" src="https://www.google.com/maps?q=29.60975396878266%2C81.21419998030974&z=14&output=embed" width="100%" height="360" style="display:block;border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </div>
 
-[**Open project area in Google Maps ↗**](https://www.google.com/maps/search/?api=1&query=29.6347%2C81.2169)
+[**Open Sunigad Hydropower Project location in Google Maps ↗**](https://www.google.com/maps/search/?api=1&query=29.60975396878266%2C81.21419998030974)
 
-**Approximate coordinates:** 29.6347° N, 81.2169° E
+**Coordinates:** 29.60975396878266° N, 81.21419998030974° E
+
+## Access to the project
+
+As listed in the project salient features, the road journey from Kathmandu to Chainpur is approximately **898 km**. From Chainpur, the route continues about 4 km to Rajkuda on a gravel road, followed by around 5 km of earthen road to the powerhouse. The intake area is approximately 15 km from the powerhouse by earthen road.
 
 ---
 
-*Technical information summarised from the Sunigad Hydropower Project's salient features.*
+*Project specifications and technical details are summarised from the Sunigad Hydropower Project's salient features.*
