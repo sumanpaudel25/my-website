@@ -140,7 +140,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top site-header">
   <a class="brand" href="/" aria-label="${esc(settings.name)} home"><img src="/logo.svg" alt="" width="44" height="44"><span class="brand-copy"><strong>${esc(settings.name)}</strong><small>${esc(settings.tagline)}</small></span></a>
-  <button class="mobile-nav-trigger" id="mobile-nav-trigger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  <button class=\"share-action native-share\" data-share=\"native\" type=\"button\" aria-label=\"Share this page\" title=\"Share\"><i class=\"fa-solid fa-share-nodes\" aria-hidden=\"true\"></i></button>
   <nav id="main-nav" aria-label="Main">${links}</nav>
   <div class="theme-switcher" id="theme-switcher">
     <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose color theme">
@@ -531,13 +531,6 @@ const article = (e, options) => page(e.out, {
       });
       return;
     }
-    if (service !== "copy") {
-      control.href = destinations[service] || "#";
-      control.target = "_blank";
-      control.rel = "noopener noreferrer";
-      return;
-    }
-
   });
 })();
 </script>
