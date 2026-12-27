@@ -56,3 +56,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tells Bing and other IndexNow search engines that pages changed
+      - name: Notify search engines
+        continue-on-error: true
+        run: |
+          KEY=ef962d3f7aa89d0727b54e1b59bdff71
+          curl -fsS https://sumanpdl.com.np/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' \
+            | jq -R . | jq -s --arg key "$KEY" '{host:"sumanpdl.com.np",key:$key,keyLocation:("https://sumanpdl.com.np/"+$key+".txt"),urlList:.}' \
+            | curl -sS -w 'IndexNow status %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow

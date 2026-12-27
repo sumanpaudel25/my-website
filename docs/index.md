@@ -1,12 +1,10 @@
 ---
 heading: Namaste, & Welcome !!!
 intro: >-
-  Civil engineering resources, practical guides, and a few off-topic notes along
+  I'm Er. Suman Paudel, a civil engineer from Nepal. Here are civil engineering resources, practical guides, and a few off-topic notes along
   the way. It's simply a growing collection of things I find worth building,
   figuring out, and writing down. Glad you're here.
 description: >-
-  Official Website of Er. Suman Paudel.
-
-  Collection of civil engineering tools, excel sheets, norms, PDFs, softwares,
-  blogs and articles.
+  Official website of Er. Suman Paudel, civil engineer from Nepal. Free footing
+  design tools, rate analysis norms, NBC code notes, PDFs and articles.
 ---

@@ -70,18 +70,34 @@ const shareImage = image => {
   return host + encodeURI(og.startsWith('/') ? og : '/' + og)
 }
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c')
-function page(out, { title, description, image, body, script = '', date, author }) {
+// Tells search engines that every page belongs to the same person
+const aboutData = read('docs/about.md').data
+const plainName = settings.name.replace(/^Er\.?\s+/i, '')
+const person = {
+  '@type': 'Person', '@id': host + '/about#person', name: settings.name,
+  alternateName: [plainName, `Civil Engineer ${plainName}`, `Engineer ${plainName}`],
+  url: host + '/about', jobTitle: aboutData.role || 'Civil Engineer',
+  description: aboutData.description,
+  image: aboutData.image ? host + encodeURI(aboutData.image) : undefined,
+  nationality: { '@type': 'Country', name: 'Nepal' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Purwanchal Campus, Institute of Engineering, Dharan' },
+  knowsAbout: ['Civil engineering', 'Structural analysis', 'Building design', 'Foundation design', 'Rate analysis'],
+  sameAs: (aboutData.social || []).map(l => l?.url || '').filter(u => /^https:/.test(u) && !u.startsWith(host) && !u.includes('wa.me'))
+}
+function page(out, { title, seoTitle, description, image, body, script = '', date, author }) {
   const path = '/' + out.replace(/(index)?\.html$/, '')
   if (out !== '404.html') urls.push(host + encodeURI(path))
   const iso = date && !isNaN(new Date(date)) ? new Date(date).toISOString().slice(0, 10) : ''
   if (iso) lastmod[host + encodeURI(path)] = iso
-  const full = out === 'index.html' ? `${settings.name}: ${settings.tagline}` : `${title} | ${settings.name}`
+  const full = out === 'index.html' ? `${settings.name} | Civil Engineer in Nepal, Official Website`
+    : out === 'about.html' ? `About ${settings.name}, Civil Engineer`
+    : `${seoTitle || title} | ${settings.name}`
   const socialImage = shareImage(image)
   const sized = socialImage.includes('/og/') || socialImage.includes('w=1200&h=630')
   const url = host + encodeURI(path)
-  const person = { '@type': 'Person', name: settings.name, url: host + '/about', jobTitle: 'Civil Engineer' }
-  const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: settings.name, alternateName: settings.tagline, url: host + '/', publisher: person }]
-  if (out.startsWith('blog/') && out !== 'blog/index.html') ld.push({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, image: socialImage, datePublished: iso || undefined, author: { ...person, name: author || settings.name }, mainEntityOfPage: url })
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': host + '/#website', name: settings.name, alternateName: [plainName, `${plainName} Official Website`, 'sumanpdl.com.np'], url: host + '/', publisher: { '@id': person['@id'] } }, { '@context': 'https://schema.org', ...person }]
+  if (path === '/about') ld.push({ '@context': 'https://schema.org', '@type': 'ProfilePage', url, mainEntity: { '@id': person['@id'] } })
+  if (out.startsWith('blog/') && out !== 'blog/index.html') ld.push({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, image: socialImage, datePublished: iso || undefined, author: !author || author === settings.name ? { '@id': person['@id'], '@type': 'Person', name: settings.name, url: person.url } : { '@type': 'Person', name: author }, mainEntityOfPage: url })
   if (path !== '/') ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', host + '/'], [title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) })
   const links = nav.map(([href, text]) => `<a href="${href}"${(href === '/' ? path === '/' : path === href || path.startsWith(href.endsWith('/') ? href : href + '/')) ? ' aria-current="page"' : ''}>${esc(text)}</a>`).join('')
   const html = `<!doctype html>
@@ -280,7 +296,7 @@ const ui = {
 }
 const res = read('docs/resources/index.md').data
 page('resources/index.html', {
-  title: 'Resources', description: res.description,
+  title: 'Resources', seoTitle: 'Civil Engineering Resources: Tools, Excel Sheets, Norms and PDFs', description: res.description,
   body: `<h1>Resources</h1>
 <p class="lead">${esc(res.intro || 'Files and notes, sorted by type.')}</p>
 <div class="rt" role="search" aria-label="Filter and display resources">
@@ -374,7 +390,7 @@ const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' 
 </li>`
 const blog = read('docs/blog/index.md').data
 page('blog/index.html', {
-  title: 'Blog', description: blog.description,
+  title: 'Blog', seoTitle: 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', description: blog.description,
   body: `<div class="pagehead">
   <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
   ${posts.length > 1 ? '<input id="q" type="search" placeholder="Search articles" aria-label="Search articles">' : ''}
@@ -458,7 +474,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
-${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(e.image))}" alt="${esc(e.title || 'About')}">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
+${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(e.image))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a></p>` : ''}
 ${share}
@@ -604,10 +620,19 @@ if (basePath) {
 
 for (const t of existsSync('dist/tools') ? readdirSync('dist/tools') : []) {
   const f = `dist/tools/${t}/index.html`
-  writeFileSync(f, readFileSync(f, 'utf8').replaceAll('https://sumanpdl-resources.vercel.app', host))
-  urls.push(`${host}/tools/${t}/`)
+  let html = readFileSync(f, 'utf8').replaceAll('https://sumanpdl-resources.vercel.app', host)
+  const url = `${host}/tools/${t}/`
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] || t
+  const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url, applicationCategory: 'EngineeringApplication', operatingSystem: 'Any', isAccessibleForFree: true, author: { '@id': person['@id'], '@type': 'Person', name: settings.name, url: person.url } }
+  html = html
+    .replace(`<title>${title}</title>`, () => `<title>${title} | ${settings.name}</title>`)
+    .replace('</head>', () => `<link rel="canonical" href="${url}">\n<meta name="author" content="${esc(settings.name)}">\n<script type="application/ld+json">${json(app)}</script>\n</head>`)
+  const end = html.lastIndexOf('</body>')
+  if (end > -1) html = html.slice(0, end) + `<footer class="noprint" style="max-width:920px;margin:auto;padding:16px">By <a style="color:var(--blue)" href="/about">${esc(settings.name)}</a> · <a style="color:var(--blue)" href="/resources/">More civil engineering resources</a></footer>\n` + html.slice(end)
+  writeFileSync(f, html)
+  urls.push(url)
 }
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc>${lastmod[u] ? `<lastmod>${lastmod[u]}</lastmod>` : ''}</url>`).join('')}</urlset>`)
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${host}/sitemap.xml\n`)
-writeFileSync('dist/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(settings.name)}</title><link>${host}/</link><description>${esc(settings.tagline)}</description>${posts.map(p => `<item><title>${esc(p.title)}</title><link>${host}${p.url}</link><guid>${host}${p.url}</guid><description>${esc(p.description || '')}</description></item>`).join('')}</channel></rss>`)
+writeFileSync('dist/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(settings.name)}</title><link>${host}/</link><description>${esc(settings.tagline)}</description>${[...posts, ...resources].map(p => `<item><title>${esc(p.title)}</title><link>${host}${p.url}</link><guid>${host}${p.url}</guid><description>${esc(p.description || '')}</description></item>`).join('')}</channel></rss>`)
 console.log(`Built ${urls.length} pages`)
