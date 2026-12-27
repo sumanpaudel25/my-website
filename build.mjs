@@ -281,9 +281,6 @@ page('index.html', {
 // Resources index: category menu, search, and one row per resource
 const svg = name => iconMarkup(name)
 const fileType = f => (String(f).match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase()
-const viewKey = entry => `${entry.out.startsWith('blog/') ? 'blog' : 'resource'}-${entry.out.split('/').pop().replace(/\.html$/, '')}`
-const viewBadge = entry => `<span class="view-count" aria-label="Views"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span class="counterapi" ns="sumanpdl.com.np" action="view" key="${esc(viewKey(entry))}" readOnly="true" noCss="true" noIcon="true" noLink="true" abbreviate="true">…</span></span>`
-const viewCounterListScript = `<script async src="https://counterapi.com/c.js?ns=sumanpdl.com.np"></script>`
 const resourceRow = r => {
   const g = groupOf(r)
   return `<li class="item" data-cat="${esc(g.id)}" data-title="${esc(r.title.toLowerCase())}" data-date="${esc(r.date || '')}" data-text="${esc(`${r.title} ${r.description || ''} ${g.name}`.toLowerCase())}">
@@ -291,7 +288,7 @@ const resourceRow = r => {
   <div class="info">
     <h3><a href="${r.url}">${esc(r.title)}</a></h3>
     ${r.description ? `<p>${esc(r.description)}</p>` : ''}
-    <p class="tags"><span>${esc(g.name)}</span>${day(r.date) ? `<span>${day(r.date)}</span>` : ''}${viewBadge(r)}</p>
+    <p class="tags"><span>${esc(g.name)}</span>${day(r.date) ? `<span>${day(r.date)}</span>` : ''}</p>
   </div>
 </li>`
 }
@@ -383,7 +380,7 @@ page('resources/index.html', {
   restore('size',sizeButtons,'medium');
   markFilters();
   render();
-})();</script>` + viewCounterListScript
+})();</script>`
 })
 
 // Blog index: newest article large, the rest in a grid
@@ -394,7 +391,7 @@ const card = (p, lead) => `<li class="post${lead ? ' latest' : ''}${p.image ? ' 
   <div>
     <h2>${esc(p.title)}</h2>
     ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-    <p class="tags blog-meta">${day(p.date) ? `<span>${day(p.date)}</span>` : ''} </p><p class="tags blog-meta blog-read-time"><span>${minutes(p)} min read</span> ${viewBadge(p)}</p>
+    <p class="tags blog-meta">${day(p.date) ? `<span>${day(p.date)}</span>` : ''} </p><p class="tags blog-meta blog-read-time"><span>${minutes(p)} min read</span> </p>
   </div>
   <a class="post-card-link" href="${p.url}" aria-label="Read article: ${esc(p.title)}"></a>
 </li>`
@@ -445,7 +442,7 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
   if (search) search.addEventListener('input', () => { currentPage = 1; render() })
   render()
 })()
-</script>` : '') + viewCounterListScript
+</script>` : '')
 })
 
 // Individual entries
@@ -500,10 +497,6 @@ const article = (e, options) => page(e.out, {
   title: e.out === 'about.html' ? 'About' : e.title, description: e.description, image: e.image, date: e.date, author: e.author,
   body: blogBody(e, options),
   script: (e.out.startsWith('blog/') || e.out.startsWith('resources/')) ? `<script>
-<div class="counterapi" ns="sumanpdl.com.np" action="view" key="${esc(viewKey(e))}" invisible="true"></div>
-<script async src="https://counterapi.com/c.js?ns=sumanpdl.com.np"></script>
-</script>
-<script>
 (() => {
   const shareUrl = window.location.href;
   const shareTitle = ${JSON.stringify(e.title)};
