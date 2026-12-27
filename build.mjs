@@ -627,8 +627,6 @@ for (const t of existsSync('dist/tools') ? readdirSync('dist/tools') : []) {
   html = html
     .replace(`<title>${title}</title>`, () => `<title>${title} | ${settings.name}</title>`)
     .replace('</head>', () => `<link rel="canonical" href="${url}">\n<meta name="author" content="${esc(settings.name)}">\n<script type="application/ld+json">${json(app)}</script>\n</head>`)
-  const end = html.lastIndexOf('</body>')
-  if (end > -1) html = html.slice(0, end) + `<footer class="noprint" style="max-width:920px;margin:auto;padding:16px">By <a style="color:var(--blue)" href="/about">${esc(settings.name)}</a> · <a style="color:var(--blue)" href="/resources/">More civil engineering resources</a></footer>\n` + html.slice(end)
   writeFileSync(f, html)
   urls.push(url)
 }
