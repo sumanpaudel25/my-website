@@ -6,7 +6,7 @@ description: >-
   A practical guide to Nepal hydropower: potential, project types, civil and
   electromechanical components, design, construction, licensing, PPAs, exports,
   environmental safeguards and key engineering risks.
-imageUrl: https://sanimaengineering.com/wp-content/uploads/2021/08/Middle-Tamor.jpg
+imageUrl: https://republicaimg.nagariknewscdn.com/shared/web/uploads/media/Seti%20Hydropower-1783583936.webp
 draft: false
 ---
 
@@ -52,9 +52,9 @@ A typical scheme diverts part of the river flow, removes abrasive sediment, conv
 
 The exact layout varies with head, discharge, topography and geology. The [DoED Water Conveyance System Design Guidelines](https://giwmscdnone.gov.np/media/pdf_upload/design-guidelines-for-water-conveyance-system_tytixxx.pdf) describe typical conveyance arrangements.
 
-![Tunnel excavation and reinforcement works at Khimti-2 hydropower project](https://jalasarokar.sgp1.cdn.digitaloceanspaces.com/posts/khimti%202%20jpg-lg-1769848393.jpg)
+![Tunnel lining works at Khimti-2 Hydropower Project, June 2025](https://www.peoplesenergy.com.np/images/Photo_Galery/khimti-2-project-status-june-2025/HRT%20Face%202%20Finanl%20lining%20works%202%20.jpg)
 
-*Underground excavation and reinforcement. Photo: [Jalasarokar](https://jalasarokar.com/news/construction-of-khimti-2-488-mw-hydropower-project-in-full-swing-4684).*
+*Tunnel lining works at Khimti-2 (June 2025). Photo: [Peoples Energy Limited – official project gallery](https://www.peoplesenergy.com.np/photo-gallery/khimti-2-project-status-june-2025).*
 
 ## The basic engineering behind power generation
 
