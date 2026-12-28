@@ -269,7 +269,7 @@ page('index.html', {
     <h2>Recently Added Resources</h2>
     ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
   </section>
-  ${posts.length ? `<section><h2>Newest Articles</h2>${`<ul class="register">${posts.slice(0, 3).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg')))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
+  ${posts.length ? `<section><h2>Newest Articles for You</h2>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg')))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
 </div>`
 })
 
