@@ -6,10 +6,9 @@ description: >-
   A practical guide to Nepal hydropower: potential, project types, civil and
   electromechanical components, design, construction, licensing, PPAs, exports,
   environmental safeguards and key engineering risks.
-imageUrl: https://republicaimg.nagariknewscdn.com/shared/web/uploads/media/Seti%20Hydropower-1783583936.webp
+image: /images/2023_Madhya-Bhotekoshi-hydropower-project-being-built-on-Bhotekoshi-River-Sindhupalchowk-district_Shristi-Kafle.jpg
 draft: false
 ---
-
 Nepal's steep Himalayan terrain and river systems make hydropower one of the country's most important infrastructure sectors. But a successful hydropower project is much more than a dam and a powerhouse: it depends on dependable water, sound geology, carefully designed waterways, reliable electromechanical equipment, environmental protection, financing and a transmission route to the consumer.
 
 This guide explains how hydropower projects are planned, designed, built and operated in Nepal, with practical points for civil engineers and project professionals.
@@ -25,7 +24,7 @@ The central challenge is seasonal: river flow is generally much higher during th
 ## Main types of hydropower projects
 
 | Type | How it works | Main purpose |
-|---|---|---|
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | **Run-of-river (RoR)** | Diverts river water through a waterway with little or no useful storage. Output follows river flow. | Regular generation where river flow is available. |
 | **Peaking run-of-river (PRoR)** | Uses limited pondage to store water for a few hours and generate during peak-demand periods. | Daily load management, especially in lower-flow periods. |
 | **Storage / reservoir** | Stores water behind a dam and releases it when required. | Seasonal regulation, dry-season supply and system flexibility. |
@@ -95,7 +94,7 @@ Key site controls include:
 - **Slope and foundation stability:** Check surface drainage, catch drains, retaining structures, anchor systems, foundation preparation and erosion protection.
 - **Concrete and hydraulic structures:** Control mix approval, batching, placement, vibration, curing, construction joints, waterstops, embedded parts and leakage.
 - **Penstock works:** Verify plate grade and thickness, fit-up, weld inspection and NDT, anchor/thrust blocks, supports, expansion arrangements and hydrostatic testing.
-- **Powerhouse and E&M interfaces:** Coordinate turbine-generator foundations, embedded parts, alignment, crane capacity, cable trenches, ventilation, drainage and commissioning access.
+- **Powerhouse and E&amp;M interfaces:** Coordinate turbine-generator foundations, embedded parts, alignment, crane capacity, cable trenches, ventilation, drainage and commissioning access.
 
 Construction safety is critical around river diversion, monsoon floods, blasting, tunnels, lifting operations, high-pressure testing and electrical commissioning.
 
