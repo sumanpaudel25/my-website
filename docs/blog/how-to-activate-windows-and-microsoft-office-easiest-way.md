@@ -9,8 +9,6 @@ description: >-
 image: /images/image-8.png
 draft: false
 ---
-![image.png](/images/image-9.png)
-
 If you're looking for a straightforward, open-source way to activate Windows or Microsoft Office, the Microsoft Activation Scripts (MAS) project is one of the most widely used tools available. In this guide, we'll walk through the official PowerShell method to get your system activated in just a few minutes.
 
 > **Important Note:** This guide is for educational purposes and is based on the open-source Microsoft-Activation-Scripts project. Always ensure you understand the risks involved and verify the source of any scripts you run. The official homepage for this project is [https://massgrave.dev/](https://massgrave.dev/).
@@ -20,6 +18,7 @@ If you're looking for a straightforward, open-source way to activate Windows or 
 - A PC running **Windows 8.1, 10, or 11** (the PowerShell method is most convenient for these versions).
 - An active internet connection.
 - Administrator privileges on your PC.
+  ![image.png](/images/image-9.png)
 
 ## Method 1: The PowerShell Way (Recommended)
 
@@ -30,8 +29,7 @@ This is the fastest and most convenient method. It uses PowerShell to download a
 1. Click the **Start Menu**.
 2. Type `PowerShell`.
 3. Right-click on **Windows PowerShell** and select **Run as administrator**. This is crucial, as the script requires elevated permissions to make system changes.
-   ![image.png](/images/image-11.png)
-
+ 
 ### Step 2: Run the Activation Command
 
 Once the PowerShell window is open, copy and paste the following command and press **Enter**:
@@ -41,6 +39,8 @@ irm https://get.activated.win | iex
 ```
 
 This command uses `Invoke-RestMethod` (`irm`) to download the script from the official URL and `Invoke-Expression` (`iex`) to execute it.
+
+![image.png](/images/image-11.png)
 
 ### Step 3: Choose Your Activation Option
 
