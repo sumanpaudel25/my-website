@@ -71,6 +71,11 @@ const ui = {
 }
 const urls = []
 const variants = new Map()
+// Original file name of a picture, shown in the full-screen viewer
+const fileName = src => {
+  const last = String(src || '').split('?')[0].split('/').pop()
+  try { return decodeURIComponent(last) } catch { return last }
+}
 // Returns the address of a resized WebP copy. Web links and missing files are returned unchanged.
 function optimized(src, width, height) {
   if (!String(src || '').startsWith('/images/')) return src
@@ -197,7 +202,7 @@ ${body}
   <input id="find-q" type="search" placeholder="Search resources and articles…" aria-label="Search" autocomplete="off">
   <ul id="find-list"></ul>
 </dialog>
-<button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5l6-6 6 6"/></svg></button>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <script src="/site.js?v=${scriptVersion}" defer></script>
 <script>
@@ -483,7 +488,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
     return { id: count ? `${base}-${count + 1}` : base, text: token.text, depth: token.depth }
   })
   let headingIndex = 0
-  const contentHtml = marked.parse(markdown).replace(/<img src="(\/images\/[^"]+)"/g, (_, src) => `<img src="${optimized(src, 1360)}"`).replace(/<img /g, '<img loading="lazy" decoding="async" ').replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {
+  const contentHtml = marked.parse(markdown).replace(/<img src="(\/images\/[^"]+)"/g, (_, src) => `<img src="${optimized(src, 1360)}" data-file="${esc(fileName(src))}"`).replace(/<img /g, '<img loading="lazy" decoding="async" ').replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {
     const item = headingItems[headingIndex++]
     return item ? `<h${level}${attrs} id="${item.id}">${inner}</h${level}>` : match
   })
@@ -506,7 +511,7 @@ ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.d
 ${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
-${isAbout ? '<div class="prose about-prose">' + contentHtml + '</div>' + contact : (e.image ? '<img class="cover" src="' + esc(optimized(e.image, 1360)) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
+${isAbout ? '<div class="prose about-prose">' + contentHtml + '</div>' + contact : (e.image ? '<img class="cover" src="' + esc(optimized(e.image, 1360)) + '" data-file="' + esc(fileName(e.image)) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
 ${after}
 </article>
 ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}

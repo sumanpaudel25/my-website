@@ -28,6 +28,8 @@
   const top = $('to-top'), bar = $('progress'), article = document.querySelector('.blog-article')
   const scroll = () => {
     top.hidden = scrollY < 600
+    const page = document.documentElement.scrollHeight - innerHeight
+    top.style.setProperty('--read', `${page > 0 ? Math.min(100, scrollY / page * 100) : 0}%`)
     const max = document.documentElement.scrollHeight - innerHeight
     bar.style.transform = `scaleX(${article && max > 0 ? Math.min(1, scrollY / max) : 0})`
   }
@@ -40,7 +42,7 @@
     const viewer = document.createElement('dialog')
     viewer.className = 'viewer'
     viewer.setAttribute('aria-label', 'Picture viewer')
-    viewer.innerHTML = '<button type="button" aria-label="Close picture">×</button><img alt="">'
+    viewer.innerHTML = '<button type="button" aria-label="Close picture">×</button><img alt=""><p></p>'
     document.body.append(viewer)
     const large = viewer.querySelector('img')
     viewer.addEventListener('click', () => viewer.close())
@@ -49,7 +51,7 @@
       img.tabIndex = 0
       img.setAttribute('role', 'button')
       img.setAttribute('aria-label', img.alt ? `Open picture: ${img.alt}` : 'Open picture')
-      const show = () => { large.src = img.currentSrc || img.src; large.alt = img.alt; viewer.showModal() }
+      const show = () => { large.src = img.currentSrc || img.src; large.alt = img.alt; viewer.querySelector('p').textContent = img.dataset.file || img.src.split('?')[0].split('/').pop(); viewer.showModal() }
       img.addEventListener('click', show)
       img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show() } })
     })
