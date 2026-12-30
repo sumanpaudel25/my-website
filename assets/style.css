@@ -647,3 +647,16 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .post .blog-card-footer .blog-published-date{min-width:0}
 .post .blog-card-footer .blog-read-time{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;width:auto;margin:0 0 0 auto;white-space:nowrap;color:var(--soft);font-size:.82rem}
 .post .blog-card-footer .blog-read-time svg{display:block;width:16px;height:16px;flex:0 0 16px}
+
+/* Compact desktop table of contents */
+@media(min-width:761px){
+ .desktop-toc nav{gap:1px}
+ .desktop-toc .toc-link{padding:3px 7px;font-size:.76rem;line-height:1.3}
+ .desktop-toc .toc-level-3{padding-left:17px;font-size:.73rem}
+}
+/* Minimal footer: copyright left, RSS right on the same line */
+.foot .foot-nav{display:none}
+.foot-copyright{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.foot-copyright p{margin:0}
+.foot-rss{margin-left:auto;color:var(--soft);font-size:.85rem;text-decoration:none}
+.foot-rss:hover{color:var(--blue);text-decoration:underline}
