@@ -172,7 +172,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 ${body}
 </main>
 <footer class="wrap foot">
-  <nav class="foot-nav" aria-label="Footer">${nav.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join('')}<a href="/about#contact">Contact</a><a href="/feed.xml">RSS</a></nav>
+  <nav class="foot-nav" aria-label="Footer">${nav.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join('')}<a href="/feed.xml">RSS</a></nav>
   <p>© ${new Date().getFullYear()} ${esc(settings.name)}${settings.note ? `. ${esc(settings.note)}` : ''}</p>
   <p>${[
     settings.email && `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`,
@@ -283,7 +283,6 @@ page('index.html', {
   </div>
 </section>
 <figure class="visual">${visual}</figure>
-<nav class="cats" aria-label="Browse by category">${groups.map(g => { const n = resources.filter(r => groupOf(r).id === g.id).length; return n ? `<a href="/resources/#${encodeURI(g.id)}">${iconMarkup(g.icon)}<strong>${esc(g.name)}</strong><small>${n} ${n === 1 ? 'item' : 'items'}</small></a>` : '' }).join('')}</nav>
 <div class="columns">
   <section>
     <div class="sec-head"><h2>Recently Added Resources</h2><a href="/resources/">View all</a></div>
