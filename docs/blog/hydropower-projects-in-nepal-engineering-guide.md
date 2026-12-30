@@ -1,5 +1,6 @@
 ---
 title: Hydropower Projects in Nepal
+category: engineering
 date: 2026-11-20
 author: Er. Suman Paudel
 description: >-
