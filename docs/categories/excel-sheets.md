@@ -1,5 +1,5 @@
 ---
-title: Excel Sheets
+title: Excel
 icon: fa-file-excel
 order: 2
 ---
