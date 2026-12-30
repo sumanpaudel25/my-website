@@ -1,5 +1,6 @@
 ---
 title: "Kathmandu–Terai Fast Track: Cost, Packages, Progress and Completion Date"
+category: developments
 date: 2026-11-25
 author: Er. Suman Paudel
 description: >-
