@@ -172,6 +172,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 ${body}
 </main>
 <footer class="wrap foot">
+  <nav class="foot-nav" aria-label="Footer">${nav.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join('')}<a href="/about#contact">Contact</a><a href="/feed.xml">RSS</a></nav>
   <p>© ${new Date().getFullYear()} ${esc(settings.name)}${settings.note ? `. ${esc(settings.note)}` : ''}</p>
   <p>${[
     settings.email && `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`,
@@ -278,16 +279,17 @@ page('index.html', {
   <div>
     <p class="lead">${esc(home.intro || '')}</p>
     <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button ghost" href="/blog/">Read the blog</a></p>
+    <button class="hero-search" type="button" data-find>${ui.search}<span>Search tools, sheets and articles</span></button>
   </div>
 </section>
 <figure class="visual">${visual}</figure>
 <nav class="cats" aria-label="Browse by category">${groups.map(g => { const n = resources.filter(r => groupOf(r).id === g.id).length; return n ? `<a href="/resources/#${encodeURI(g.id)}">${iconMarkup(g.icon)}<strong>${esc(g.name)}</strong><small>${n} ${n === 1 ? 'item' : 'items'}</small></a>` : '' }).join('')}</nav>
 <div class="columns">
   <section>
-    <h2>Recently Added Resources</h2>
+    <div class="sec-head"><h2>Recently Added Resources</h2><a href="/resources/">View all</a></div>
     ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
   </section>
-  ${posts.length ? `<section><h2>Newest Articles for You</h2>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg')))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
+  ${posts.length ? `<section><div class="sec-head"><h2>Newest Articles for You</h2><a href="/blog/">View all</a></div>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg')))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
 </div>`
 })
 
@@ -595,13 +597,18 @@ ${hasMath([marked.parse(e.content), e.title, e.description].join(' ')) ? mathScr
 })()
 </script>` : ''
 })
+// Up to three other resources, same category first
+const relatedTo = r => {
+  const others = resources.filter(o => o !== r).sort((a, b) => (groupOf(b) === groupOf(r)) - (groupOf(a) === groupOf(r))).slice(0, 3)
+  return others.length ? `<nav class="more" aria-label="More resources">${others.map(o => `<a href="${o.url}"><span>${esc(groupOf(o).name)}</span>${esc(o.title)}</a>`).join('')}</nav>` : ''
+}
 for (const r of resources) {
   const buttons = [
     r.file && `<a class="button" href="${esc(encodeURI(r.file))}" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download file</a>`,
-    r.link && `<a class="button" href="${esc(r.link)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open link</a>`
+    r.link && `<a class="button" href="${esc(r.link)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ${r.link.startsWith('/tools/') ? 'Open tool' : 'Open link'}</a>`
   ].filter(Boolean).join('')
   const g = groupOf(r)
-  article(r, { back: [`/resources/#${encodeURI(g.id)}`, `All ${g === OTHER ? 'resources' : esc(g.name)}`], extra: buttons && `<p class="actions">${buttons}</p>` })
+  article(r, { back: [`/resources/#${encodeURI(g.id)}`, `All ${g === OTHER ? 'resources' : esc(g.name)}`], extra: buttons && `<p class="actions">${buttons}</p>`, after: relatedTo(r) })
 }
 posts.forEach((p, i) => {
   const more = [[posts[i - 1], 'Newer article'], [posts[i + 1], 'Older article']].filter(([o]) => o)

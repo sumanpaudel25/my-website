@@ -17,6 +17,7 @@
     if (!data) try { data = await (await fetch('/search.json')).json(); show() } catch { list.textContent = 'Search is unavailable right now.' }
   }
   $('find-btn').addEventListener('click', open)
+  document.querySelectorAll('[data-find]').forEach(el => el.addEventListener('click', open))
   q.addEventListener('input', show)
   q.addEventListener('keydown', e => { if (e.key === 'Enter') list.querySelector('a')?.click() })
   box.addEventListener('click', e => { if (e.target === box) box.close() })

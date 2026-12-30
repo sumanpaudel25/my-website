@@ -353,8 +353,8 @@ main.wrap{flex:1 0 auto}
 .blog-article>.date a{text-decoration:none}
 .blog-article>.date a:hover{text-decoration:none}
 
-/* Keep blog-list titles and summaries to a single line with an ellipsis */
-.posts .post h2,.posts .post>div>p:not(.tags){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* Keep blog-list titles and summaries to two lines */
+.posts .post h2,.posts .post>div>p:not(.tags){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-width:0}
 
 /* Blog pagination */
 .blog-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:30px 0 0}
@@ -567,3 +567,24 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .copy{position:absolute;top:8px;right:8px;font:600 .75rem system-ui;padding:4px 9px;border-radius:6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
 @media(max-width:760px){.find-btn{margin-left:auto}.cats{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.site-header{flex-wrap:nowrap}.site-header .find-btn{order:2;flex:none;margin-left:auto}.site-header .theme-switcher{margin-left:0}}
+
+/* Home: breathing room, hero search, section headings */
+.cats{margin-top:24px}
+.hero-search{display:flex;align-items:center;gap:10px;width:100%;max-width:430px;margin-top:18px;padding:12px 16px;border:1px solid var(--rule);border-radius:999px;background:var(--tint);color:var(--soft);font:500 .92rem "DM Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+.hero-search:hover{border-color:var(--blue)}
+.hero-search svg{width:17px;height:17px;flex:none}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 14px}
+.sec-head h2{margin:0}
+.sec-head a{font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.sec-head a:hover{text-decoration:underline}
+.columns{gap:40px 48px}
+
+/* Easier-to-read article summary */
+.blog-article>.lead{font-size:1.08rem;line-height:1.7;font-style:normal}
+
+/* Footer navigation */
+.foot{flex-direction:column;gap:6px;padding-top:24px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.foot .foot-nav a{margin:0;color:var(--ink);font-weight:600;text-decoration:none}
+.foot .foot-nav a:hover{text-decoration:underline}
+.foot p{margin:4px 0}
