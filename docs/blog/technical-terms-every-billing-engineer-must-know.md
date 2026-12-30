@@ -1,5 +1,6 @@
 ---
 title: 20 Technical Terms Every Billing Engineer in Civil Construction Must Know
+category: guides
 date: 2026-12-30
 author: Er. Suman Paudel
 description: >-
