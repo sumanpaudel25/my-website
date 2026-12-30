@@ -590,3 +590,19 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .to-top::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper)}
 .to-top svg{position:relative;width:22px;height:22px}
 .to-top:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,25,45,.26)}
+
+/* Blog categories: standardized labels on cards and individual articles */
+.category-chip{display:inline-flex;align-items:center;width:fit-content;padding:3px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--tint);color:var(--ink);font-size:.76rem;font-weight:700;line-height:1.4;text-decoration:none;white-space:nowrap}
+.category-chip:hover{border-color:var(--blue);color:var(--blue)}
+.post .blog-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0}
+.post .blog-read-time{display:block;margin-top:2px}
+.article-category{margin:-1.05em 0 1.25em}
+.blog-article .article-category .category-chip{font-size:.8rem}
+.blog-toolbar{width:100%;max-width:100%;margin:18px 0 20px}
+.blog-toolbar #blog-result-count{margin-left:auto;padding:0 8px;font-size:.82rem;font-weight:650;color:var(--soft);white-space:nowrap}
+@media(max-width:760px){
+  .blog-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .blog-toolbar .rt-select{min-width:0}
+  .blog-toolbar .rt-select select{min-width:0;width:100%;font-size:16px}
+  .blog-toolbar #blog-result-count{grid-column:1/-1;margin:0;padding:2px 4px}
+}
