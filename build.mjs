@@ -432,51 +432,45 @@ const card = (p, lead) => {
   '<a class="post-card-link" href="' + p.url + '" aria-label="Read article: ' + esc(p.title) + '"></a></li>'
 }
 const blog = read('docs/blog/index.md').data
+const blogCategoryCounts = blogCategories.map(category => ({
+  ...category,
+  count: posts.filter(post => blogCategoryOf(post).id === category.id).length
+})).filter(category => category.count > 0)
+ .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+const blogCategoryTabs = [
+  { id: 'all', name: 'All', count: posts.length },
+  ...blogCategoryCounts
+].map(category => '<button type="button" class="blog-category-tab' + (category.id === 'all' ? ' is-active' : '') + '" data-category="' + esc(category.id) + '" aria-pressed="' + (category.id === 'all' ? 'true' : 'false') + '">' + esc(category.name) + '<span class="blog-category-count">' + category.count + '</span></button>').join('')
 page('blog/index.html', {
   title: 'Blog', seoTitle: 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', description: blog.description,
   body: `<div class="pagehead">
   <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
 </div>
-<div class="blog-toolbar">
-  <div class="blog-sort-row">
-    <label class="rt-select" title="Sort posts">${ui.sort}<select id="blog-sort-filter" aria-label="Sort blog posts">
-      <option value="date-desc">Newest first</option>
-      <option value="date-asc">Oldest first</option>
-      <option value="title-asc">Title A–Z</option>
-      <option value="title-desc">Title Z–A</option>
-    </select></label>
-    <span id="blog-result-count">${posts.length} ${posts.length === 1 ? 'article' : 'articles'}</span>
-  </div>
-</div>${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
+<div class="blog-category-tabs" id="blog-category-tabs" role="group" aria-label="Filter blog posts by category">${blogCategoryTabs}</div>${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
 ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-label="Blog pages"></nav>' : ''}
 <p id="none" class="empty" hidden>Nothing matches that search.</p>`,
   script: (posts.length ? `<script>
 (() => {
   const cards = [...document.querySelectorAll('.post')]
   const search = document.getElementById('q')
-  const sort = document.getElementById('blog-sort-filter')
+  const categoryTabs = [...document.querySelectorAll('.blog-category-tab')]
   const list = document.querySelector('.posts')
-  const count = document.getElementById('blog-result-count')
+  let selectedCategory = 'all'
   const none = document.getElementById('none')
   const pagination = document.getElementById('blog-pagination')
   const pageSize = 6
   let currentPage = 1
   function render() {
     const term = search ? search.value.trim().toLowerCase() : ''
-    const mode = sort ? sort.value : 'date-desc'
-    const filtered = cards.filter(card => card.dataset.text.includes(term))
-    filtered.sort((a, b) => {
-      if (mode.startsWith('title')) return a.dataset.title.localeCompare(b.dataset.title) * (mode === 'title-asc' ? 1 : -1)
-      const delta = (Date.parse(a.dataset.date) || 0) - (Date.parse(b.dataset.date) || 0)
-      return delta * (mode === 'date-asc' ? 1 : -1) || a.dataset.title.localeCompare(b.dataset.title)
-    })
+    const filtered = cards.filter(card =>
+      (selectedCategory === 'all' || card.dataset.cat === selectedCategory) && card.dataset.text.includes(term)
+    ).sort((a, b) => (Date.parse(b.dataset.date) || 0) - (Date.parse(a.dataset.date) || 0))
     const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
     currentPage = Math.min(currentPage, pageCount)
     const start = (currentPage - 1) * pageSize
     cards.forEach(card => { card.hidden = true })
     filtered.slice(start, start + pageSize).forEach(card => { card.hidden = false; list.appendChild(card) })
     none.hidden = filtered.length > 0
-    if (count) count.textContent = filtered.length + ' ' + (filtered.length === 1 ? 'article' : 'articles')
     if (!pagination) return
     pagination.innerHTML = ''
     if (pageCount <= 1) { pagination.hidden = true; return }
@@ -494,8 +488,26 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
     for (let page = 1; page <= pageCount; page++) addButton(String(page), page, false, page === currentPage)
     addButton('Next', currentPage + 1, currentPage === pageCount)
   }
+  const initialCategory = decodeURIComponent(location.hash.slice(1))
+  if (categoryTabs.some(tab => tab.dataset.category === initialCategory)) selectedCategory = initialCategory
+  categoryTabs.forEach(tab => {
+    const active = tab.dataset.category === selectedCategory
+    tab.classList.toggle('is-active', active)
+    tab.setAttribute('aria-pressed', String(active))
+    tab.addEventListener('click', () => {
+      selectedCategory = tab.dataset.category
+      categoryTabs.forEach(item => {
+        const selected = item === tab
+        item.classList.toggle('is-active', selected)
+        item.setAttribute('aria-pressed', String(selected))
+      })
+      const hash = selectedCategory === 'all' ? '' : '#' + encodeURIComponent(selectedCategory)
+      history.replaceState(null, '', location.pathname + location.search + hash)
+      currentPage = 1
+      render()
+    })
+  })
   if (search) search.addEventListener('input', () => { currentPage = 1; render() })
-  if (sort) sort.addEventListener('change', () => { currentPage = 1; render() })
   render()
 })()
 </script>` : '')
