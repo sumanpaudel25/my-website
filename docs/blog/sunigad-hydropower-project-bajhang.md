@@ -1,5 +1,6 @@
 ---
 title: "Sunigad Hydropower Project: 11.05 MW in Bajhang"
+category: engineering
 date: 2026-12-27
 author: Er. Suman Paudel
 description: >-
