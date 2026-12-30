@@ -1,5 +1,6 @@
 ---
 title: How to Activate Windows and Microsoft Office (Easiest Way)
+category: guides
 date: 2026-12-25
 author: Er. Suman Paudel
 description: >-
