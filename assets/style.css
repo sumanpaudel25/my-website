@@ -48,6 +48,7 @@ main.wrap{min-height:60vh}
 .hero .lead,.hero .actions{margin:0}
 .hero .lead{margin-bottom:20px}
 .visual{margin:0;overflow:hidden}
+.visual picture{display:block}
 .visual svg,.visual img{display:block;width:100%;height:auto}
 .visual img{aspect-ratio:13/5;object-fit:cover}
 .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 56px}

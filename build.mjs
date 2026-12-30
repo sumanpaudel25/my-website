@@ -4,6 +4,7 @@ import { dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import matter from 'gray-matter'
 import { marked } from 'marked'
+import sharp from 'sharp'
 
 marked.setOptions({ gfm: true, breaks: false })
 
@@ -69,6 +70,18 @@ const ui = {
   grid: stroke('M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z')
 }
 const urls = []
+const variants = new Map()
+// Returns the address of a resized WebP copy. Web links and missing files are returned unchanged.
+function optimized(src, width, height) {
+  if (!String(src || '').startsWith('/images/')) return src
+  let file
+  try { file = 'docs/public' + decodeURI(src) } catch { file = 'docs/public' + src }
+  if (!existsSync(file)) return src
+  const name = file.split('/').pop().replace(/[^a-z0-9]+/gi, '-').toLowerCase()
+  const out = `/img/${name}-${width}${height ? 'x' + height : ''}.webp`
+  variants.set(out, { file, width, height })
+  return out
+}
 const lastmod = {}
 // Share image: a prepared 1200x630 copy if there is one, otherwise the page's own image
 const shareImage = image => {
@@ -142,7 +155,8 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 <script type="application/ld+json">${json(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap"></noscript>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
@@ -252,11 +266,11 @@ if (existsSync('docs/public')) cpSync('docs/public', 'dist', { recursive: true }
 cpSync('assets', 'dist', { recursive: true })
 
 // Unsplash resizes on request, so lists ask for a small copy
-const thumb = src => /^https:\/\/images\.unsplash\.com/.test(src) ? src.split('?')[0] + '?auto=format&fit=crop&w=400&q=75' : src
+const thumb = (src, width = 480) => /^https:\/\/images\.unsplash\.com/.test(src) ? src.split('?')[0] + `?auto=format&fit=crop&w=${width}&q=75` : optimized(src, width)
 // Home
 const home = read('docs/index.md').data
 const visual = home.image
-  ? `<img src="${esc(encodeURI(home.image))}" alt="${esc(home.imageAlt || '')}">`
+  ? `<picture>${home.image.startsWith('/images/') ? `<source media="(max-width:760px)" srcset="${optimized(home.image, 720, 720)}">` : ''}<img src="${esc(encodeURI(optimized(home.image, 1200)))}" alt="${esc(home.imageAlt || '')}" fetchpriority="high"></picture>`
   : readFileSync('assets/scene.svg', 'utf8')
 const legacyIcons = {
   Pencil: 'fa-pen',
@@ -285,10 +299,10 @@ page('index.html', {
 <figure class="visual">${visual}</figure>
 <div class="columns">
   <section>
-    <div class="sec-head"><h2>Recently Added Resources</h2><a href="/resources/">View all</a></div>
+    <div class="sec-head"><h2>Recently Added Resources</h2><a href="/resources/" aria-label="View all resources">View all</a></div>
     ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
   </section>
-  ${posts.length ? `<section><div class="sec-head"><h2>Newest Articles for You</h2><a href="/blog/">View all</a></div>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg')))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
+  ${posts.length ? `<section><div class="sec-head"><h2>Newest Articles for You</h2><a href="/blog/" aria-label="View all articles">View all</a></div>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg', 240)))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
 </div>`
 })
 
@@ -469,7 +483,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
     return { id: count ? `${base}-${count + 1}` : base, text: token.text, depth: token.depth }
   })
   let headingIndex = 0
-  const contentHtml = marked.parse(markdown).replace(/<img /g, '<img loading="lazy" decoding="async" ').replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {
+  const contentHtml = marked.parse(markdown).replace(/<img src="(\/images\/[^"]+)"/g, (_, src) => `<img src="${optimized(src, 1360)}"`).replace(/<img /g, '<img loading="lazy" decoding="async" ').replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {
     const item = headingItems[headingIndex++]
     return item ? `<h${level}${attrs} id="${item.id}">${inner}</h${level}>` : match
   })
@@ -486,13 +500,13 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
 ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
-${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(e.image))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
+${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
 ${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
-${isAbout ? '<div class="prose about-prose">' + contentHtml + '</div>' + contact : (e.image ? '<img class="cover" src="' + esc(e.image) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
+${isAbout ? '<div class="prose about-prose">' + contentHtml + '</div>' + contact : (e.image ? '<img class="cover" src="' + esc(optimized(e.image, 1360)) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
 ${after}
 </article>
 ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}
@@ -653,4 +667,8 @@ writeFileSync('dist/search.json', JSON.stringify([...resources.map(r => ({ t: r.
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc>${lastmod[u] ? `<lastmod>${lastmod[u]}</lastmod>` : ''}</url>`).join('')}</urlset>`)
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${host}/sitemap.xml\n`)
 writeFileSync('dist/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(settings.name)}</title><link>${host}/</link><description>${esc(settings.tagline)}</description>${[...posts, ...resources].map(p => `<item><title>${esc(p.title)}</title><link>${host}${p.url}</link><guid>${host}${p.url}</guid><description>${esc(p.description || '')}</description></item>`).join('')}</channel></rss>`)
-console.log(`Built ${urls.length} pages`)
+mkdirSync('dist/img', { recursive: true })
+for (const [out, { file, width, height }] of variants) {
+  await sharp(file).rotate().resize({ width, height, fit: 'cover', withoutEnlargement: true }).webp({ quality: 76 }).toFile('dist' + out)
+}
+console.log(`Built ${urls.length} pages and ${variants.size} resized pictures`)
