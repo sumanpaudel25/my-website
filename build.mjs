@@ -432,21 +432,12 @@ const card = (p, lead) => {
   '<a class="post-card-link" href="' + p.url + '" aria-label="Read article: ' + esc(p.title) + '"></a></li>'
 }
 const blog = read('docs/blog/index.md').data
-const blogCategoryCounts = blogCategories.map(category => ({
-  ...category,
-  count: posts.filter(post => blogCategoryOf(post).id === category.id).length
-})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-const blogCategoryTabs = [
-  { id: 'all', name: 'All', count: posts.length },
-  ...blogCategoryCounts
-].map(category => '<button type="button" class="blog-category-tab' + (category.id === 'all' ? ' is-active' : '') + '" data-category="' + esc(category.id) + '" aria-pressed="' + (category.id === 'all' ? 'true' : 'false') + '">' + esc(category.name) + '<span class="blog-category-count">' + category.count + '</span></button>').join('')
 page('blog/index.html', {
   title: 'Blog', seoTitle: 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', description: blog.description,
   body: `<div class="pagehead">
   <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
 </div>
 <div class="blog-toolbar">
-  <div class="blog-category-tabs" id="blog-category-tabs" role="group" aria-label="Filter blog posts by category">${blogCategoryTabs}</div>
   <div class="blog-sort-row">
     <label class="rt-select" title="Sort posts">${ui.sort}<select id="blog-sort-filter" aria-label="Sort blog posts">
       <option value="date-desc">Newest first</option>
@@ -463,9 +454,7 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
 (() => {
   const cards = [...document.querySelectorAll('.post')]
   const search = document.getElementById('q')
-  const categoryTabs = [...document.querySelectorAll('.blog-category-tab')]
   const sort = document.getElementById('blog-sort-filter')
-  let selectedCategory = 'all'
   const list = document.querySelector('.posts')
   const count = document.getElementById('blog-result-count')
   const none = document.getElementById('none')
@@ -475,9 +464,7 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
   function render() {
     const term = search ? search.value.trim().toLowerCase() : ''
     const mode = sort ? sort.value : 'date-desc'
-    const filtered = cards.filter(card =>
-      (selectedCategory === 'all' || card.dataset.cat === selectedCategory) && card.dataset.text.includes(term)
-    )
+    const filtered = cards.filter(card => card.dataset.text.includes(term))
     filtered.sort((a, b) => {
       if (mode.startsWith('title')) return a.dataset.title.localeCompare(b.dataset.title) * (mode === 'title-asc' ? 1 : -1)
       const delta = (Date.parse(a.dataset.date) || 0) - (Date.parse(b.dataset.date) || 0)
@@ -508,25 +495,6 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
     addButton('Next', currentPage + 1, currentPage === pageCount)
   }
   if (search) search.addEventListener('input', () => { currentPage = 1; render() })
-  const initialCategory = decodeURIComponent(location.hash.slice(1))
-  if (categoryTabs.some(tab => tab.dataset.category === initialCategory)) selectedCategory = initialCategory
-  categoryTabs.forEach(tab => {
-    const active = tab.dataset.category === selectedCategory
-    tab.classList.toggle('is-active', active)
-    tab.setAttribute('aria-pressed', String(active))
-    tab.addEventListener('click', () => {
-      selectedCategory = tab.dataset.category
-      categoryTabs.forEach(item => {
-        const selected = item === tab
-        item.classList.toggle('is-active', selected)
-        item.setAttribute('aria-pressed', String(selected))
-      })
-      const hash = selectedCategory === 'all' ? '' : '#' + encodeURIComponent(selectedCategory)
-      history.replaceState(null, '', location.pathname + location.search + hash)
-      currentPage = 1
-      render()
-    })
-  })
   if (sort) sort.addEventListener('change', () => { currentPage = 1; render() })
   render()
 })()
