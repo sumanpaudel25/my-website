@@ -1,5 +1,5 @@
 ---
-title: "Hydropower Projects in Nepal: A Practical Engineering Guide"
+title: Hydropower Projects in Nepal
 date: 2026-11-20
 author: Er. Suman Paudel
 description: >-
