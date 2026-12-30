@@ -660,3 +660,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .foot-copyright p{margin:0}
 .foot-rss{margin-left:auto;color:var(--soft);font-size:.85rem;text-decoration:none}
 .foot-rss:hover{color:var(--blue);text-decoration:underline}
+
+
+/* Fade the back-to-top control away one second after scrolling stops */
+.to-top{transition:opacity .5s ease,transform .2s,box-shadow .2s}
+.to-top.is-fading{opacity:0;pointer-events:none}
