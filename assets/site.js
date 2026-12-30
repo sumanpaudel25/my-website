@@ -34,6 +34,27 @@
   addEventListener('scroll', scroll, { passive: true }); scroll()
   top.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
 
+  // Pictures in articles and resources open in a full-screen viewer
+  const pictures = [...document.querySelectorAll('.blog-article img.cover, .blog-article .prose img')].filter(img => !img.closest('a'))
+  if (pictures.length && window.HTMLDialogElement) {
+    const viewer = document.createElement('dialog')
+    viewer.className = 'viewer'
+    viewer.setAttribute('aria-label', 'Picture viewer')
+    viewer.innerHTML = '<button type="button" aria-label="Close picture">×</button><img alt="">'
+    document.body.append(viewer)
+    const large = viewer.querySelector('img')
+    viewer.addEventListener('click', () => viewer.close())
+    pictures.forEach(img => {
+      img.classList.add('zoomable')
+      img.tabIndex = 0
+      img.setAttribute('role', 'button')
+      img.setAttribute('aria-label', img.alt ? `Open picture: ${img.alt}` : 'Open picture')
+      const show = () => { large.src = img.currentSrc || img.src; large.alt = img.alt; viewer.showModal() }
+      img.addEventListener('click', show)
+      img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show() } })
+    })
+  }
+
   document.querySelectorAll('.prose pre').forEach(pre => {
     const b = document.createElement('button')
     b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy'
