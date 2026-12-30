@@ -6,7 +6,7 @@ description: >-
   Explore the Sunigad Hydropower Project in Bajhang: its 11.05 MW capacity,
   hydropower layout, major civil structures, Pelton generating units and
   location.
-image: /images/image.png
+image: /images/sunigad-hydropower-intake-weir.png
 draft: false
 ---
 The **Sunigad Hydropower Project** is a run-of-river hydropower scheme developed to harness the flow of **Suni Gad** in Bajhang District, Sudurpashchim Province. The project area covers parts of **Chainpur Municipality, Surma Rural Municipality and Talkot Rural Municipality**.
@@ -42,9 +42,9 @@ From the settling basin, water passes through the headpond then forebay to the a
 
 This arrangement conveys the design discharge while making use of the project's available head.
 
-![image.png](/images/image-6.png)
+![Tunnel work at the Sunigad Hydropower Project](/images/sunigad-hydropower-tunnel-work.png)
 
-![image.png](/images/image-7.png)
+![Excavated pipe alignment on a rock slope at the Sunigad project](/images/sunigad-hydropower-pipe-alignment.png)
 
 ## Powerhouse and grid connection
 
@@ -52,7 +52,7 @@ The project has a **surface powerhouse** measuring approximately 37 m × 21.56 m
 
 The generators are three-phase, 11 kV units. Power is stepped up through a 13,000 kVA transformer and evacuated via a **10 km, 33 kV single-circuit transmission line** to the Chainpur substation. The tailwater is discharged through a 33 m long RCC box-culvert tailrace canal.
 
-![image.png](/images/image-4.png)
+![Sunigad powerhouse](/images/sunigad-hydropower-powerhouse.png)
 
 ## Project location
 

@@ -5,7 +5,7 @@ description: >-
   Design flat or sloped isolated footings to IS 456:2000. Check soil pressure,
   reinforcement and anchorage, with PDF and Excel reports.
 date: 2026-12-08
-image: /images/image-5.png
+image: /images/isolated-footing-designer.png
 link: /tools/isolated-footing/
 draft: false
 ---

@@ -6,14 +6,14 @@ description: >-
   This guide explains how to activate Windows and Microsoft Office using the
   official Microsoft Activation Scripts (MAS) PowerShell method, including
   activation options and troubleshooting tips.
-image: /images/image-9.png
+image: /images/windows-office-activation-cover.png
 draft: false
 ---
 If you're looking for a straightforward, open-source way to activate Windows or Microsoft Office, the Microsoft Activation Scripts (MAS) project is one of the most widely used tools available. In this guide, we'll walk through the official PowerShell method to get your system activated in just a few minutes.
 
 > **Important Note:** This guide is for educational purposes and is based on the open-source Microsoft-Activation-Scripts project. Always ensure you understand the risks involved and verify the source of any scripts you run. The official homepage for this project is [https://massgrave.dev/](https://massgrave.dev/).
 
-![](/images/image-8.png)
+![](/images/windows-office-activation-tool.png)
 
 ## What You'll Need
 

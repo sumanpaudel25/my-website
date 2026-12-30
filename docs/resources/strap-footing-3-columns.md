@@ -3,7 +3,7 @@ title: Strap Footing Designer (3 Columns)
 category: website
 description: Design a three-column strap footing to IS 456:2000, with footing and strap-beam checks, reinforcement details, drawings and a PDF report.
 date: 2026-12-20
-image: /images/image-2.png
+image: /images/strap-footing-3-columns.png
 link: /tools/strap-footing-3-columns/
 draft: false
 ---

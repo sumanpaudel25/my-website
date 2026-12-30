@@ -4,7 +4,7 @@ role: Registered Civil Engineer
 description: >-
   Er. Suman Paudel is a registered civil engineer from Nepal with experience in
   building design, structural analysis, teaching and billing engineering.
-image: /images/suman photo.jpeg
+image: /images/er-suman-paudel.jpeg
 social:
   - icon: fa-solid fa-phone
     label: +977 986-2208996

@@ -6,7 +6,7 @@ description: >-
   A practical guide to Nepal hydropower: potential, project types, civil and
   electromechanical components, design, construction, licensing, PPAs, exports,
   environmental safeguards and key engineering risks.
-image: /images/2023_Madhya-Bhotekoshi-hydropower-project-being-built-on-Bhotekoshi-River-Sindhupalchowk-district_Shristi-Kafle.jpg
+image: /images/hydropower-guide-madhya-bhotekoshi-photo-shristi-kafle.jpg
 draft: false
 ---
 Nepal's steep Himalayan terrain and river systems make hydropower one of the country's most important infrastructure sectors. But a successful hydropower project is much more than a dam and a powerhouse: it depends on dependable water, sound geology, carefully designed waterways, reliable electromechanical equipment, environmental protection, financing and a transmission route to the consumer.

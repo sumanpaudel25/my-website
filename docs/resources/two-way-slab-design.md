@@ -3,7 +3,7 @@ title: Two Way Slab Design Excel Sheet (IS 456:2000)
 category: excel-sheets
 description: Design a two way RCC slab with moment, deflection, shear and reinforcement checks as per IS 456:2000.
 date: 2026-12-27
-image: /images/two-way-slab.png
+image: /images/two-way-slab-design.png
 file: /files/Two_Way_Slab.xlsx
 draft: false
 ---
