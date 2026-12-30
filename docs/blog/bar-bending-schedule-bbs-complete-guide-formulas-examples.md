@@ -1,5 +1,5 @@
 ---
-title: Bar Bending Schedule (BBS): Complete Practical Guide with Formulas and Examples
+title: "Bar Bending Schedule (BBS): Complete Practical Guide with Formulas and Examples"
 date: 2026-12-30
 author: Er. Suman Paudel
 description: >-
