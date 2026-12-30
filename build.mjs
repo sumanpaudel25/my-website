@@ -427,8 +427,8 @@ const card = (p, lead) => {
   '<img src="' + esc(encodeURI(thumb(cardImage))) + '" alt="" loading="lazy" decoding="async">' +
   '<div><h2>' + esc(p.title) + '</h2>' +
   (p.description ? '<p>' + esc(p.description) + '</p>' : '') +
-  '<p class="tags blog-meta"><span class="category-chip">' + esc(category.name) + '</span>' + (day(p.date) ? '<span>' + day(p.date) + '</span>' : '') + '</p>' +
-  '<p class="tags blog-meta blog-read-time"><span>' + minutes(p) + ' min read</span></p></div>' +
+  '<p class="tags blog-meta">' + (day(p.date) ? '<span>' + day(p.date) + '</span>' : '') + '</p>' +
+  '<p class="tags blog-meta blog-read-time"><span>' + minutes(p) + ' min read</span><span class="category-chip">' + esc(category.name) + '</span></p></div>' +
   '<a class="post-card-link" href="' + p.url + '" aria-label="Read article: ' + esc(p.title) + '"></a></li>'
 }
 const blog = read('docs/blog/index.md').data
