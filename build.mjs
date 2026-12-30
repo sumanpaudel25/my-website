@@ -432,23 +432,30 @@ const card = (p, lead) => {
   '<a class="post-card-link" href="' + p.url + '" aria-label="Read article: ' + esc(p.title) + '"></a></li>'
 }
 const blog = read('docs/blog/index.md').data
+const blogCategoryCounts = blogCategories.map(category => ({
+  ...category,
+  count: posts.filter(post => blogCategoryOf(post).id === category.id).length
+})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+const blogCategoryTabs = [
+  { id: 'all', name: 'All', count: posts.length },
+  ...blogCategoryCounts
+].map(category => '<button type="button" class="blog-category-tab' + (category.id === 'all' ? ' is-active' : '') + '" data-category="' + esc(category.id) + '" aria-pressed="' + (category.id === 'all' ? 'true' : 'false') + '">' + esc(category.name) + '<span class="blog-category-count">' + category.count + '</span></button>').join('')
 page('blog/index.html', {
   title: 'Blog', seoTitle: 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', description: blog.description,
   body: `<div class="pagehead">
   <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
 </div>
-<div class="rt blog-toolbar" role="group" aria-label="Filter and sort blog posts">
-  <label class="rt-select" title="Filter by category">${ui.filter}<select id="blog-category-filter" aria-label="Filter blog posts by category">
-    <option value="all">All categories</option>
-    ${blogCategoryOptions}
-  </select></label>
-  <label class="rt-select" title="Sort posts">${ui.sort}<select id="blog-sort-filter" aria-label="Sort blog posts">
-    <option value="date-desc">Newest first</option>
-    <option value="date-asc">Oldest first</option>
-    <option value="title-asc">Title A–Z</option>
-    <option value="title-desc">Title Z–A</option>
-  </select></label>
-  <span id="blog-result-count">${posts.length} ${posts.length === 1 ? 'article' : 'articles'}</span>
+<div class="blog-toolbar">
+  <div class="blog-category-tabs" id="blog-category-tabs" role="group" aria-label="Filter blog posts by category">${blogCategoryTabs}</div>
+  <div class="blog-sort-row">
+    <label class="rt-select" title="Sort posts">${ui.sort}<select id="blog-sort-filter" aria-label="Sort blog posts">
+      <option value="date-desc">Newest first</option>
+      <option value="date-asc">Oldest first</option>
+      <option value="title-asc">Title A–Z</option>
+      <option value="title-desc">Title Z–A</option>
+    </select></label>
+    <span id="blog-result-count">${posts.length} ${posts.length === 1 ? 'article' : 'articles'}</span>
+  </div>
 </div>${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
 ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-label="Blog pages"></nav>' : ''}
 <p id="none" class="empty" hidden>Nothing matches that search.</p>`,
@@ -456,8 +463,9 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
 (() => {
   const cards = [...document.querySelectorAll('.post')]
   const search = document.getElementById('q')
-  const category = document.getElementById('blog-category-filter')
+  const categoryTabs = [...document.querySelectorAll('.blog-category-tab')]
   const sort = document.getElementById('blog-sort-filter')
+  let selectedCategory = 'all'
   const list = document.querySelector('.posts')
   const count = document.getElementById('blog-result-count')
   const none = document.getElementById('none')
@@ -466,10 +474,9 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
   let currentPage = 1
   function render() {
     const term = search ? search.value.trim().toLowerCase() : ''
-    const selected = category ? category.value : 'all'
     const mode = sort ? sort.value : 'date-desc'
     const filtered = cards.filter(card =>
-      (selected === 'all' || card.dataset.cat === selected) && card.dataset.text.includes(term)
+      (selectedCategory === 'all' || card.dataset.cat === selectedCategory) && card.dataset.text.includes(term)
     )
     filtered.sort((a, b) => {
       if (mode.startsWith('title')) return a.dataset.title.localeCompare(b.dataset.title) * (mode === 'title-asc' ? 1 : -1)
@@ -501,16 +508,25 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
     addButton('Next', currentPage + 1, currentPage === pageCount)
   }
   if (search) search.addEventListener('input', () => { currentPage = 1; render() })
-  if (category) {
-    const initialCategory = decodeURIComponent(location.hash.slice(1))
-    if ([...category.options].some(option => option.value === initialCategory)) category.value = initialCategory
-    category.addEventListener('change', () => {
-      const hash = category.value === 'all' ? '' : '#' + encodeURIComponent(category.value)
+  const initialCategory = decodeURIComponent(location.hash.slice(1))
+  if (categoryTabs.some(tab => tab.dataset.category === initialCategory)) selectedCategory = initialCategory
+  categoryTabs.forEach(tab => {
+    const active = tab.dataset.category === selectedCategory
+    tab.classList.toggle('is-active', active)
+    tab.setAttribute('aria-pressed', String(active))
+    tab.addEventListener('click', () => {
+      selectedCategory = tab.dataset.category
+      categoryTabs.forEach(item => {
+        const selected = item === tab
+        item.classList.toggle('is-active', selected)
+        item.setAttribute('aria-pressed', String(selected))
+      })
+      const hash = selectedCategory === 'all' ? '' : '#' + encodeURIComponent(selectedCategory)
       history.replaceState(null, '', location.pathname + location.search + hash)
       currentPage = 1
       render()
     })
-  }
+  })
   if (sort) sort.addEventListener('change', () => { currentPage = 1; render() })
   render()
 })()
@@ -553,11 +569,11 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const summary = e.description && !isAbout ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
-${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
+${isBlog ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">Blog</a><span aria-hidden="true">›</span><a href="/blog/#${encodeURIComponent(blogCategory.id)}">${esc(blogCategory.name)}</a></nav>` : back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
 ${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
-${isBlog ? '<p class="article-category"><a class="category-chip" href="/blog/#' + encodeURIComponent(blogCategory.id) + '">' + esc(blogCategory.name) + '</a></p>' : ''}
+
 ${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
