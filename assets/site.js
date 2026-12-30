@@ -26,12 +26,29 @@
   })
 
   const top = $('to-top'), bar = $('progress'), article = document.querySelector('.blog-article')
+  let fadeTimer, hideTimer
   const scroll = () => {
-    top.hidden = scrollY < 600
     const page = document.documentElement.scrollHeight - innerHeight
     top.style.setProperty('--read', `${page > 0 ? Math.min(100, scrollY / page * 100) : 0}%`)
     const max = document.documentElement.scrollHeight - innerHeight
-    bar.style.transform = `scaleX(${article && max > 0 ? Math.min(1, scrollY / max) : 0})`
+    bar.style.transform = `scaleX(`${article && max > 0 ? Math.min(1, scrollY / max) : 0})`
+
+    clearTimeout(fadeTimer)
+    clearTimeout(hideTimer)
+    if (scrollY < 600) {
+      top.hidden = true
+      top.classList.remove('is-fading')
+      return
+    }
+    top.hidden = false
+    top.classList.remove('is-fading')
+    fadeTimer = setTimeout(() => {
+      top.classList.add('is-fading')
+      hideTimer = setTimeout(() => {
+        top.hidden = true
+        top.classList.remove('is-fading')
+      }, 500)
+    }, 1000)
   }
   addEventListener('scroll', scroll, { passive: true }); scroll()
   top.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
