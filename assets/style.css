@@ -627,3 +627,11 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
  .blog-sort-row{justify-content:space-between}
  .blog-sort-row .rt-select{min-width:0}
 }
+
+/* Blog category tabs: wrap naturally on all screen sizes; no horizontal scrolling */
+.blog-category-tabs{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;overflow:visible;white-space:normal;scroll-snap-type:none;padding:2px 0;margin:18px 0 22px}
+.blog-category-tab{flex:0 0 auto;scroll-snap-align:none}
+@media(max-width:760px){
+ .blog-category-tabs{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal;margin:16px 0 20px;padding:2px 0}
+ .blog-category-tab{min-height:36px;padding:6px 10px;font-size:.82rem}
+}
