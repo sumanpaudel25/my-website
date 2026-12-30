@@ -11,6 +11,7 @@ const basePath = process.env.SITE_BASE_PATH || ''
 const host = (process.env.SITE_URL || 'https://sumanpdl.com.np').replace(/\/$/, '') + basePath
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const styleVersion = createHash('sha1').update(readFileSync('assets/style.css')).digest('hex').slice(0, 8)
+const scriptVersion = createHash('sha1').update(readFileSync('assets/site.js')).digest('hex').slice(0, 8)
 const read = f => existsSync(f) ? matter(readFileSync(f, 'utf8')) : { data: {}, content: '' }
 const settings = {
   name: 'Er. Suman Paudel', tagline: 'Civil engineering resources', email: '',
@@ -59,6 +60,14 @@ const groups = [...categories, ...(resources.some(r => groupOf(r) === OTHER) ? [
 const nav = [['/', 'Home'], ['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About'],
   ...pages.filter(p => p.menu).map(p => [p.url, p.title])]
 
+const stroke = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
+const ui = {
+  search: stroke('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4'),
+  filter: stroke('M4 5h16l-6 7v6l-4 2v-8Z'),
+  sort: stroke('M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'),
+  list: stroke('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),
+  grid: stroke('M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z')
+}
 const urls = []
 const lastmod = {}
 // Share image: a prepared 1200x630 copy if there is one, otherwise the page's own image
@@ -155,6 +164,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
       <button type="button" data-theme-choice="system"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span>System</span><i class="fa-solid fa-check theme-check" aria-hidden="true"></i></button>
     </div>
   </div>
+  <button class="find-btn" id="find-btn" type="button" aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)">${ui.search}</button>
   <button class="mobile-nav-trigger" id="mobile-nav-trigger" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
 </header>
 <button class="mobile-nav-backdrop" id="mobile-nav-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
@@ -168,6 +178,13 @@ ${body}
     ...(settings.links || []).filter(l => l && l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label || l.url)}</a>`)
   ].filter(Boolean).join('')}</p>
 </footer>
+<dialog class="find" id="find" aria-label="Search the site">
+  <input id="find-q" type="search" placeholder="Search resources and articles…" aria-label="Search" autocomplete="off">
+  <ul id="find-list"></ul>
+</dialog>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="/site.js?v=${scriptVersion}" defer></script>
 <script>
 (function(){
   const nav=document.getElementById('main-nav'), navTrigger=document.getElementById('mobile-nav-trigger'), navBackdrop=document.getElementById('mobile-nav-backdrop');
@@ -264,6 +281,7 @@ page('index.html', {
   </div>
 </section>
 <figure class="visual">${visual}</figure>
+<nav class="cats" aria-label="Browse by category">${groups.map(g => { const n = resources.filter(r => groupOf(r).id === g.id).length; return n ? `<a href="/resources/#${encodeURI(g.id)}">${iconMarkup(g.icon)}<strong>${esc(g.name)}</strong><small>${n} ${n === 1 ? 'item' : 'items'}</small></a>` : '' }).join('')}</nav>
 <div class="columns">
   <section>
     <h2>Recently Added Resources</h2>
@@ -284,14 +302,6 @@ const resourceRow = r => {
     <p class="tags"><span>${esc(g.name)}</span>${day(r.date) ? `<span>${day(r.date)}</span>` : ''}</p>
   </div>
 </li>`
-}
-const stroke = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
-const ui = {
-  search: stroke('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4'),
-  filter: stroke('M4 5h16l-6 7v6l-4 2v-8Z'),
-  sort: stroke('M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'),
-  list: stroke('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),
-  grid: stroke('M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z')
 }
 const res = read('docs/resources/index.md').data
 page('resources/index.html', {
@@ -635,6 +645,7 @@ for (const t of existsSync('dist/tools') ? readdirSync('dist/tools') : []) {
   writeFileSync(f, html)
   urls.push(url)
 }
+writeFileSync('dist/search.json', JSON.stringify([...resources.map(r => ({ t: r.title, d: r.description || '', u: r.url, k: groupOf(r).name })), ...posts.map(p => ({ t: p.title, d: p.description || '', u: p.url, k: 'Article' }))]))
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc>${lastmod[u] ? `<lastmod>${lastmod[u]}</lastmod>` : ''}</url>`).join('')}</urlset>`)
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${host}/sitemap.xml\n`)
 writeFileSync('dist/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(settings.name)}</title><link>${host}/</link><description>${esc(settings.tagline)}</description>${[...posts, ...resources].map(p => `<item><title>${esc(p.title)}</title><link>${host}${p.url}</link><guid>${host}${p.url}</guid><description>${esc(p.description || '')}</description></item>`).join('')}</channel></rss>`)

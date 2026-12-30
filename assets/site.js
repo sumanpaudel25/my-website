@@ -1,0 +1,45 @@
+(() => {
+  const $ = id => document.getElementById(id)
+  const box = $('find'), q = $('find-q'), list = $('find-list')
+  let data
+  const show = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean)
+    const hits = (data || []).filter(i => words.every(w => `${i.t} ${i.d} ${i.k}`.toLowerCase().includes(w))).slice(0, 8)
+    list.replaceChildren(...hits.map(i => {
+      const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('small')
+      a.href = i.u; a.textContent = i.t; s.textContent = i.k; a.append(s); li.append(a); return li
+    }))
+    if (!hits.length) list.textContent = data ? 'Nothing matches that search.' : 'Loading…'
+  }
+  const open = async () => {
+    if (!box.showModal || box.open) return
+    box.showModal(); q.value = ''; q.focus(); show()
+    if (!data) try { data = await (await fetch('/search.json')).json(); show() } catch { list.textContent = 'Search is unavailable right now.' }
+  }
+  $('find-btn').addEventListener('click', open)
+  q.addEventListener('input', show)
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') list.querySelector('a')?.click() })
+  box.addEventListener('click', e => { if (e.target === box) box.close() })
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open() }
+  })
+
+  const top = $('to-top'), bar = $('progress'), article = document.querySelector('.blog-article')
+  const scroll = () => {
+    top.hidden = scrollY < 600
+    const max = document.documentElement.scrollHeight - innerHeight
+    bar.style.transform = `scaleX(${article && max > 0 ? Math.min(1, scrollY / max) : 0})`
+  }
+  addEventListener('scroll', scroll, { passive: true }); scroll()
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
+
+  document.querySelectorAll('.prose pre').forEach(pre => {
+    const b = document.createElement('button')
+    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy'
+    const text = pre.textContent
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied' } catch { b.textContent = 'Select and copy' }
+    })
+    pre.append(b)
+  })
+})()

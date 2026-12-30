@@ -542,3 +542,28 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   grid-column: 1;
   width: 100%;
 }
+
+/* Search, category cards, reading aids */
+.find-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.find-btn svg{width:18px;height:18px}
+.find{width:min(560px,92vw);margin:12vh auto auto;padding:14px;border:1px solid var(--rule);border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 24px 70px #0004}
+.find::backdrop{background:#0b1626aa;backdrop-filter:blur(4px)}
+.find input{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--rule);border-radius:10px;background:var(--tint);color:var(--ink)}
+.find ul{list-style:none;margin:10px 0 0;padding:0;max-height:55vh;overflow:auto}
+.find a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.find a:hover,.find a:focus{background:var(--tint)}
+.find small{display:block;color:var(--soft);font-weight:400}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0}
+.cats a{display:grid;gap:4px;padding:18px;border:1px solid var(--rule);border-radius:16px;color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cats a:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 12px 28px #14243a1a}
+.cats i{font-size:1.4rem;color:var(--blue)}
+.cats small{color:var(--soft)}
+.columns .register{border:0;display:grid;gap:10px}
+.columns .register li{border:1px solid var(--rule);border-radius:14px;padding:0 14px;transition:border-color .2s}
+.columns .register li:hover{border-color:var(--blue)}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:15;width:44px;height:44px;border:0;border-radius:50%;background:var(--blue);color:var(--paper);font-size:1.2rem;cursor:pointer}
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:30;background:var(--red);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.prose pre{position:relative}
+.copy{position:absolute;top:8px;right:8px;font:600 .75rem system-ui;padding:4px 9px;border-radius:6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+@media(max-width:760px){.find-btn{margin-left:auto}.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.site-header{flex-wrap:nowrap}.site-header .find-btn{order:2;flex:none;margin-left:auto}.site-header .theme-switcher{margin-left:0}}
