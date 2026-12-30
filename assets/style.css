@@ -635,3 +635,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
  .blog-category-tabs{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal;margin:16px 0 20px;padding:2px 0}
  .blog-category-tab{min-height:36px;padding:6px 10px;font-size:.82rem}
 }
+
+/* Keep the blog category badge on the right of the reading-time row */
+.post .blog-read-time{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:2px}
+.post .blog-read-time .category-chip{margin-left:auto;flex:0 0 auto}
