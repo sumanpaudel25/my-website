@@ -1,5 +1,6 @@
 ---
 title: Nepal Rate Analysis Norms 2083 – PDF Downloads
+category: tools-resources
 date: 2026-12-22
 author: Er. Suman Paudel
 description: >-
