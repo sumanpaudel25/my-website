@@ -309,8 +309,7 @@ page('resources/index.html', {
   title: 'Resources', seoTitle: 'Civil Engineering Resources: Tools, Excel Sheets, Norms and PDFs', description: res.description,
   body: `<h1>Resources</h1>
 <p class="lead">${esc(res.intro || 'Files and notes, sorted by type.')}</p>
-<div class="rt" role="search" aria-label="Filter and display resources">
-  <label class="rt-search">${ui.search}<input id="q" type="search" placeholder="Search…" aria-label="Search resources" autocomplete="off"></label>
+<div class="rt" role="group" aria-label="Filter and display resources">
   <label class="rt-select" title="Category">${ui.filter}<select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option>${groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select></label>
   <label class="rt-select" title="Sort by">${ui.sort}<select id="sort-order" aria-label="Sort resources"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option></select></label>
   <div class="rt-seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="true" aria-label="List view" title="List view">${ui.list}</button><button type="button" data-view="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">${ui.grid}</button></div>
@@ -407,7 +406,6 @@ page('blog/index.html', {
   title: 'Blog', seoTitle: 'Civil Engineering Blog: NBC Codes, Norms and Site Notes', description: blog.description,
   body: `<div class="pagehead">
   <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
-  ${posts.length > 1 ? '<input id="q" type="search" placeholder="Search articles" aria-label="Search articles">' : ''}
 </div>
 ${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
 ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-label="Blog pages"></nav>' : ''}

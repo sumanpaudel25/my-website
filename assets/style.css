@@ -582,3 +582,6 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .foot .foot-nav a{margin:0;color:var(--ink);font-weight:600;text-decoration:none}
 .foot .foot-nav a:hover{text-decoration:underline}
 .foot p{margin:4px 0}
+
+/* Resource toolbar without its own search box */
+.rt{width:fit-content;max-width:100%;margin-left:auto}
