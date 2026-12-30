@@ -203,8 +203,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 ${body}
 </main>
 <footer class="wrap foot">
-  <nav class="foot-nav" aria-label="Footer">${nav.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join('')}<a href="/feed.xml">RSS</a></nav>
-  <p>© ${new Date().getFullYear()} ${esc(settings.name)}${settings.note ? `. ${esc(settings.note)}` : ''}</p>
+  <div class="foot-copyright"><p>© ${new Date().getFullYear()} ${esc(settings.name)}${settings.note ? `. ${esc(settings.note)}` : ''}</p><a class="foot-rss" href="/feed.xml">RSS</a></div>
   <p>${[
     settings.email && `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`,
     ...(settings.links || []).filter(l => l && l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label || l.url)}</a>`)
