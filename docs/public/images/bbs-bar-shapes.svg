@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Common reinforcement bar shapes used in a bar bending schedule</title>
+<desc id="desc">Four panels showing straight, L-shaped, U-shaped and rectangular link bars with dimensions and bend labels.</desc>
+<rect width="1200" height="760" rx="28" fill="#f4f7fb"/>
+<text x="60" y="76" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#15324b">Common bar shapes in a BBS</text>
+<text x="60" y="112" font-family="Arial,sans-serif" font-size="19" fill="#53677a">Identify the shape and dimensions from the approved reinforcement detail.</text>
+<g fill="#fff" stroke="#d8e1eb" stroke-width="2">
+<rect x="50" y="145" width="530" height="265" rx="20"/>
+<rect x="620" y="145" width="530" height="265" rx="20"/>
+<rect x="50" y="440" width="530" height="265" rx="20"/>
+<rect x="620" y="440" width="530" height="265" rx="20"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#15324b">
+<text x="82" y="190" font-size="25" font-weight="700">1. Straight bar</text>
+<text x="652" y="190" font-size="25" font-weight="700">2. L-shaped bar</text>
+<text x="82" y="485" font-size="25" font-weight="700">3. U-shaped bar</text>
+<text x="652" y="485" font-size="25" font-weight="700">4. Closed link / stirrup</text>
+</g>
+<g fill="none" stroke="#d97706" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M125 295 H500"/>
+<path d="M730 330 V245 Q730 230 745 230 H1050"/>
+<path d="M135 620 V545 Q135 530 150 530 H475 Q490 530 490 545 V620"/>
+<path d="M760 625 V565 Q760 550 775 550 H1020 Q1035 550 1035 565 V625"/>
+</g>
+<g stroke="#315b7d" stroke-width="2.5" fill="none">
+<path d="M125 255 V232 M500 255 V232 M125 244 H500"/>
+<path d="M695 245 H670 M695 330 H670 M680 245 V330"/>
+<path d="M730 230 V210 M1050 230 V210 M730 218 H1050"/>
+<path d="M135 645 V665 M490 645 V665 M135 656 H490"/>
+<path d="M730 550 H710 M760 625 H710 M720 550 V625"/>
+<path d="M760 645 V670 M1035 645 V670 M760 658 H1035"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#315b7d">
+<text x="312" y="225" text-anchor="middle">L</text>
+<text x="662" y="292" text-anchor="middle">A</text>
+<text x="890" y="204" text-anchor="middle">B</text>
+<text x="312" y="685" text-anchor="middle">B</text>
+<text x="700" y="592" text-anchor="middle">A</text>
+<text x="895" y="687" text-anchor="middle">B</text>
+<text x="1048" y="596" font-size="17">Hook tails</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="16" fill="#53677a">
+<text x="82" y="365">Cut length = dimension along the bar centreline.</text>
+<text x="652" y="365">A and B are scheduled legs; specify bend radius.</text>
+<text x="82" y="675">Show the inside/outside/centreline dimension convention.</text>
+<text x="652" y="675">Show hook angle, extension and bend diameter clearly.</text>
+</g>
+<g fill="#fff" stroke="#d97706" stroke-width="2">
+<circle cx="730" cy="230" r="8"/>
+<circle cx="760" cy="550" r="8"/>
+</g>
+</svg>
