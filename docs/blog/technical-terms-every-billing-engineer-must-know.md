@@ -4,8 +4,9 @@ date: 2026-12-30
 author: Er. Suman Paudel
 description: >-
   A simple guide to 20 essential civil construction billing terms, from BOQ,
-  quantity measurement and rate analysis to RA bills, IPCs, variations and final accounts.
-imageUrl: https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=85
+  quantity measurement and rate analysis to RA bills, IPCs, variations and final
+  accounts.
+imageUrl: https://www.avanse.com/blogs/images/43.jpg
 draft: false
 ---
 A billing engineer does much more than prepare payment bills. The role involves checking drawings, measuring completed work, verifying quantities, applying contract rates, tracking variations and maintaining clear payment records.
