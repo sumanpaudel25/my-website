@@ -1,5 +1,5 @@
 ---
-heading: Namaste, & Welcome !!!
+heading: Namaste and Welcome
 intro: >-
   Here you'll find civil engineering resources, practical guides, and a few
   off-topic blogs along the way. It's simply a growing collection of things
@@ -7,5 +7,6 @@ intro: >-
 image: /images/cover-image.jpeg
 description: >-
   Official website of Er. Suman Paudel, civil engineer from Nepal. Free civil
-  engineering resources, PDFs, software guides, Excel sheets and latest articles.
+  engineering resources, PDFs, software guides, Excel sheets and latest
+  articles.
 ---
