@@ -425,10 +425,11 @@ const card = (p, lead) => {
   const category = blogCategoryOf(p)
   return '<li class="post' + (lead ? ' latest' : '') + ' has-image" data-cat="' + esc(category.id) + '" data-title="' + esc(p.title.toLowerCase()) + '" data-date="' + esc(p.date || '') + '" data-text="' + esc((p.title + ' ' + (p.description || '') + ' ' + category.name).toLowerCase()) + '">' +
   '<img src="' + esc(encodeURI(thumb(cardImage))) + '" alt="" loading="lazy" decoding="async">' +
-  '<div><h2>' + esc(p.title) + '</h2>' +
+  '<div><p class="blog-card-category"><span class="category-chip">' + esc(category.name) + '</span></p>' +
+  '<h2>' + esc(p.title) + '</h2>' +
   (p.description ? '<p>' + esc(p.description) + '</p>' : '') +
-  '<p class="tags blog-meta">' + (day(p.date) ? '<span>' + day(p.date) + '</span>' : '') + '</p>' +
-  '<p class="tags blog-meta blog-read-time"><span>' + minutes(p) + ' min read</span><span class="category-chip">' + esc(category.name) + '</span></p></div>' +
+  '<p class="tags blog-meta blog-card-footer">' + (day(p.date) ? '<span class="blog-published-date">' + day(p.date) + '</span>' : '<span></span>') +
+  '<span class="blog-read-time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>' + minutes(p) + '</span></span></p></div>' +
   '<a class="post-card-link" href="' + p.url + '" aria-label="Read article: ' + esc(p.title) + '"></a></li>'
 }
 const blog = read('docs/blog/index.md').data
