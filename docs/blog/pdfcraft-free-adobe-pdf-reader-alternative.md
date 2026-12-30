@@ -1,5 +1,6 @@
 ---
 title: "I Found a Free Adobe PDF Reader Alternative: Meet PdfCraft"
+category: technology
 date: 2026-12-27
 author: Er. Suman Paudel
 description: >-
