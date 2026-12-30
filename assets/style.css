@@ -639,3 +639,11 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 /* Keep the blog category badge on the right of the reading-time row */
 .post .blog-read-time{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:2px}
 .post .blog-read-time .category-chip{margin-left:auto;flex:0 0 auto}
+
+/* Blog card metadata hierarchy: category above title; date and eye/read time share footer */
+.post .blog-card-category{margin:0 0 7px;line-height:1.2}
+.post .blog-card-category .category-chip{margin:0}
+.post .blog-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:10px 0 0}
+.post .blog-card-footer .blog-published-date{min-width:0}
+.post .blog-card-footer .blog-read-time{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;width:auto;margin:0 0 0 auto;white-space:nowrap;color:var(--soft);font-size:.82rem}
+.post .blog-card-footer .blog-read-time svg{display:block;width:16px;height:16px;flex:0 0 16px}
