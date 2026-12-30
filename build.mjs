@@ -51,6 +51,18 @@ const pages = collection('pages', true)
 
 // Categories are managed in Pages CMS (docs/categories). A resource stores the category's file name.
 const slugOf = v => String(v || '').split('/').pop().replace(/\.md$/, '').trim().toLowerCase().replace(/\s+/g, '-')
+const blogCategories = [
+  { id: 'engineering', name: 'Engineering' },
+  { id: 'guides', name: 'Guides' },
+  { id: 'tips', name: 'Tips & Tutorials' },
+  { id: 'news', name: 'News & Updates' },
+  { id: 'developments', name: 'Project Developments' },
+  { id: 'codes-standards', name: 'Codes & Standards' },
+  { id: 'tools-resources', name: 'Tools & Resources' },
+  { id: 'technology', name: 'Technology' }
+]
+const blogCategoryOf = post => blogCategories.find(category => category.id === slugOf(post.category)) || { id: 'uncategorized', name: 'Uncategorized' }
+const blogCategoryOptions = blogCategories.map(category => '<option value="' + esc(category.id) + '">' + esc(category.name) + '</option>').join('')
 const categories = collection('categories')
   .map(c => ({ id: slugOf(c.out.replace(/\.html$/, '')), name: c.title, icon: c.icon, order: c.order ?? 99 }))
   .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
@@ -410,15 +422,14 @@ const authorOf = p => p.author || 'Er. Suman Paudel'
 const card = (p, lead) => {
   // Give every blog-list card a cover image; use the site's default when none is uploaded.
   const cardImage = p.image || '/og/default.jpg'
-  return `<li class="post${lead ? ' latest' : ''} has-image" data-text="${esc(`${p.title} ${p.description || ''}`.toLowerCase())}">
-  <img src="${esc(encodeURI(thumb(cardImage)))}" alt="" loading="lazy" decoding="async">
-  <div>
-    <h2>${esc(p.title)}</h2>
-    ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-    <p class="tags blog-meta">${day(p.date) ? `<span>${day(p.date)}</span>` : ''} </p><p class="tags blog-meta blog-read-time"><span>${minutes(p)} min read</span> </p>
-  </div>
-  <a class="post-card-link" href="${p.url}" aria-label="Read article: ${esc(p.title)}"></a>
-</li>`
+  const category = blogCategoryOf(p)
+  return '<li class="post' + (lead ? ' latest' : '') + ' has-image" data-cat="' + esc(category.id) + '" data-title="' + esc(p.title.toLowerCase()) + '" data-date="' + esc(p.date || '') + '" data-text="' + esc((p.title + ' ' + (p.description || '') + ' ' + category.name).toLowerCase()) + '">' +
+  '<img src="' + esc(encodeURI(thumb(cardImage))) + '" alt="" loading="lazy" decoding="async">' +
+  '<div><h2>' + esc(p.title) + '</h2>' +
+  (p.description ? '<p>' + esc(p.description) + '</p>' : '') +
+  '<p class="tags blog-meta"><span class="category-chip">' + esc(category.name) + '</span>' + (day(p.date) ? '<span>' + day(p.date) + '</span>' : '') + '</p>' +
+  '<p class="tags blog-meta blog-read-time"><span>' + minutes(p) + ' min read</span></p></div>' +
+  '<a class="post-card-link" href="' + p.url + '" aria-label="Read article: ' + esc(p.title) + '"></a></li>'
 }
 const blog = read('docs/blog/index.md').data
 page('blog/index.html', {
@@ -426,26 +437,52 @@ page('blog/index.html', {
   body: `<div class="pagehead">
   <div><h1>Blog</h1><p class="lead">${esc(blog.intro || 'Notes from site and desk.')}</p></div>
 </div>
-${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
+<div class="rt blog-toolbar" role="group" aria-label="Filter and sort blog posts">
+  <label class="rt-select" title="Filter by category">${ui.filter}<select id="blog-category-filter" aria-label="Filter blog posts by category">
+    <option value="all">All categories</option>
+    ${blogCategoryOptions}
+  </select></label>
+  <label class="rt-select" title="Sort posts">${ui.sort}<select id="blog-sort-filter" aria-label="Sort blog posts">
+    <option value="date-desc">Newest first</option>
+    <option value="date-asc">Oldest first</option>
+    <option value="title-asc">Title A–Z</option>
+    <option value="title-desc">Title Z–A</option>
+  </select></label>
+  <span id="blog-result-count">${posts.length} ${posts.length === 1 ? 'article' : 'articles'}</span>
+</div>${posts.length ? `<ul class="posts">${posts.map((p, i) => card(p, i === 0)).join('')}</ul>` : '<p class="empty">No articles yet.</p>'}
 ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-label="Blog pages"></nav>' : ''}
 <p id="none" class="empty" hidden>Nothing matches that search.</p>`,
-  script: (posts.length > 1 ? `<script>
+  script: (posts.length ? `<script>
 (() => {
   const cards = [...document.querySelectorAll('.post')]
   const search = document.getElementById('q')
+  const category = document.getElementById('blog-category-filter')
+  const sort = document.getElementById('blog-sort-filter')
+  const list = document.querySelector('.posts')
+  const count = document.getElementById('blog-result-count')
   const none = document.getElementById('none')
   const pagination = document.getElementById('blog-pagination')
   const pageSize = 6
   let currentPage = 1
   function render() {
     const term = search ? search.value.trim().toLowerCase() : ''
-    const filtered = cards.filter(card => card.dataset.text.includes(term))
+    const selected = category ? category.value : 'all'
+    const mode = sort ? sort.value : 'date-desc'
+    const filtered = cards.filter(card =>
+      (selected === 'all' || card.dataset.cat === selected) && card.dataset.text.includes(term)
+    )
+    filtered.sort((a, b) => {
+      if (mode.startsWith('title')) return a.dataset.title.localeCompare(b.dataset.title) * (mode === 'title-asc' ? 1 : -1)
+      const delta = (Date.parse(a.dataset.date) || 0) - (Date.parse(b.dataset.date) || 0)
+      return delta * (mode === 'date-asc' ? 1 : -1) || a.dataset.title.localeCompare(b.dataset.title)
+    })
     const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
     currentPage = Math.min(currentPage, pageCount)
     const start = (currentPage - 1) * pageSize
     cards.forEach(card => { card.hidden = true })
-    filtered.slice(start, start + pageSize).forEach(card => { card.hidden = false })
+    filtered.slice(start, start + pageSize).forEach(card => { card.hidden = false; list.appendChild(card) })
     none.hidden = filtered.length > 0
+    if (count) count.textContent = filtered.length + ' ' + (filtered.length === 1 ? 'article' : 'articles')
     if (!pagination) return
     pagination.innerHTML = ''
     if (pageCount <= 1) { pagination.hidden = true; return }
@@ -464,6 +501,17 @@ ${posts.length > 6 ? '<nav class="blog-pagination" id="blog-pagination" aria-lab
     addButton('Next', currentPage + 1, currentPage === pageCount)
   }
   if (search) search.addEventListener('input', () => { currentPage = 1; render() })
+  if (category) {
+    const initialCategory = decodeURIComponent(location.hash.slice(1))
+    if ([...category.options].some(option => option.value === initialCategory)) category.value = initialCategory
+    category.addEventListener('change', () => {
+      const hash = category.value === 'all' ? '' : '#' + encodeURIComponent(category.value)
+      history.replaceState(null, '', location.pathname + location.search + hash)
+      currentPage = 1
+      render()
+    })
+  }
+  if (sort) sort.addEventListener('change', () => { currentPage = 1; render() })
   render()
 })()
 </script>` : '')
@@ -495,6 +543,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const tocLinks = headingItems.map(item => `<a class="toc-link toc-level-${item.depth}" href="#${encodeURIComponent(item.id)}" data-toc-id="${item.id}">${esc(item.text)}</a>`).join('')
   const toc = headingItems.length ? `<nav aria-label="On this page">${tocLinks}</nav>` : ''
   const isBlog = e.out.startsWith('blog/')
+  const blogCategory = isBlog ? blogCategoryOf(e) : null
   const isResource = e.out.startsWith('resources/')
   const isEditorial = isBlog || isResource
   const isAbout = e.out === 'about.html'
@@ -508,6 +557,7 @@ ${back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidd
 ${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
+${isBlog ? '<p class="article-category"><a class="category-chip" href="/blog/#' + encodeURIComponent(blogCategory.id) + '">' + esc(blogCategory.name) + '</a></p>' : ''}
 ${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
