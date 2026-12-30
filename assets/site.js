@@ -31,7 +31,7 @@
     const page = document.documentElement.scrollHeight - innerHeight
     top.style.setProperty('--read', `${page > 0 ? Math.min(100, scrollY / page * 100) : 0}%`)
     const max = document.documentElement.scrollHeight - innerHeight
-    bar.style.transform = `scaleX(`${article && max > 0 ? Math.min(1, scrollY / max) : 0})`
+    bar.style.transform = `scaleX(${article && max > 0 ? Math.min(1, scrollY / max) : 0})`
 
     clearTimeout(fadeTimer)
     clearTimeout(hideTimer)
