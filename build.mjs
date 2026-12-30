@@ -429,7 +429,7 @@ const card = (p, lead) => {
   '<h2>' + esc(p.title) + '</h2>' +
   (p.description ? '<p>' + esc(p.description) + '</p>' : '') +
   '<p class="tags blog-meta blog-card-footer">' + (day(p.date) ? '<span class="blog-published-date">' + day(p.date) + '</span>' : '<span></span>') +
-  '<span class="blog-read-time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>' + minutes(p) + '</span></span></p></div>' +
+  '<span class="blog-read-time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>' + minutes(p) + ' min</span></span></p></div>' +
   '<a class="post-card-link" href="' + p.url + '" aria-label="Read article: ' + esc(p.title) + '"></a></li>'
 }
 const blog = read('docs/blog/index.md').data
