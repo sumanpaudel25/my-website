@@ -12,19 +12,19 @@
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <meta name="description" content="Isolated sloped footing designer (IS 456:2000) by Er. Suman Paudel, free civil engineering design tool.">
 <meta name="claude:search" content="An isolated column footing calculator to IS 456:2000 for sloped or flat pads, with cost comparison. Enter column load, moments, size, concrete grade and soil capacity to get footing dimensions, reinforcement, column bar anchorage, code checks, drawings and a printable report.">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e8ecef;--paper:#fff;--ink:#14222e;--line:#aab7c2;--blue:#14558f;--red:#b3341f;--ok:#17713a;--soil:#d9e2e8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161b;--paper:#19222a;--ink:#e3eaf0;--line:#4a5a67;--blue:#79b8ee;--red:#ff8a75;--ok:#66d18e;--soil:#2a3742;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10161b;--paper:#19222a;--ink:#e3eaf0;--line:#4a5a67;--blue:#79b8ee;--red:#ff8a75;--ok:#66d18e;--soil:#2a3742;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "IBM Plex Sans",sans-serif}
-main{max-width:920px;margin:auto;padding:16px}h1,h2,h3{font-family:"IBM Plex Serif",serif;line-height:1.25}h2{border-bottom:2px solid var(--blue);padding-bottom:4px;margin-top:28px;break-after:avoid}h3{margin:16px 0 4px;break-after:avoid}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Instrument Sans",sans-serif}
+main{max-width:920px;margin:auto;padding:16px}h1,h2,h3{font-family:"Newsreader",serif;line-height:1.25}h2{border-bottom:2px solid var(--blue);padding-bottom:4px;margin-top:28px;break-after:avoid}h3{margin:16px 0 4px;break-after:avoid}
 .sheet{background:var(--paper);padding:22px;border:1px solid var(--line);margin-bottom:16px}
 fieldset{border:1px solid var(--line);margin:0 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}legend{font-weight:600}
 input,select{width:100%;padding:6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:inherit}
-button{background:var(--blue);color:var(--paper);border:0;padding:11px 22px;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+button{background:var(--blue);color:var(--paper);border:0;padding:11px 22px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}
-.cl{color:var(--blue);font:600 12px "IBM Plex Sans",sans-serif}.PASS{color:var(--ok);font-weight:600}.FAIL{color:var(--red);font-weight:600}
+.cl{color:var(--blue);font:600 12px "Instrument Sans",sans-serif}.PASS{color:var(--ok);font-weight:600}.FAIL{color:var(--red);font-weight:600}
 .dwg{width:100%;height:auto;display:block;margin:8px 0;break-inside:avoid}.dwg text{fill:var(--ink);font-size:12px}
 .eq{margin:4px 0;overflow:visible;break-inside:avoid}.q{font-weight:600;margin-right:6px}#err{color:var(--red);font-weight:600}
 @media print{@page{size:A4;margin:14mm}:root,:root[data-theme]{--bg:#fff!important;--paper:#fff!important;--ink:#000!important;--line:#777!important;--blue:#123f6b!important;--red:#900!important;--ok:#063!important;--soil:#ddd!important}form,.noprint{display:none}main{max-width:none;padding:0}.sheet{border:0;padding:0}body{font-size:11px}tr{break-inside:avoid}}
@@ -41,7 +41,7 @@ mjx-container svg,mjx-container svg *{stroke:none!important}mjx-container{font-w
 header{background-color:#14406b;background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:24px 24px;color:#fff;padding:22px 24px;border-radius:10px;margin-bottom:14px}header h1{margin:0;font-size:28px}header p{margin:8px 0 0;max-width:68ch}
 summary{cursor:pointer;font-weight:600;padding:8px 0}
 #in{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}#in fieldset{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:14px;margin:0 0 10px;align-content:start;min-width:0}#in fieldset:nth-child(n+3){grid-column:1/-1}@media(max-width:640px){#in{grid-template-columns:1fr}}
-legend{font-family:"IBM Plex Serif",serif;font-size:16px;color:var(--blue);padding:0 6px}label{font-size:13px}
+legend{font-family:"Newsreader",serif;font-size:16px;color:var(--blue);padding:0 6px}label{font-size:13px}
 input,select{margin-top:3px;border-radius:6px;padding:8px 10px}input:hover,select:hover{border-color:var(--blue)}input:focus,select:focus{outline:3px solid #3d8fd666;border-color:var(--blue)}
 button{border-radius:6px}button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid #3d8fd6;outline-offset:2px}button.alt{background:var(--paper);color:var(--blue);border:1px solid var(--blue)}
 .go{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.go p{margin:0}#live{flex:1 1 260px}#err{flex-basis:100%}#err:empty{display:none}
@@ -62,8 +62,8 @@ header h1{font-size:clamp(24px,5vw,34px);letter-spacing:-.01em}header p{color:#d
 #in fieldset{border:1px solid var(--edge);border-radius:14px;box-shadow:var(--shadow);padding:6px 18px 18px;margin:0;gap:12px 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 #in fieldset{grid-column:1/-1}
 #in legend{float:left;width:100%;grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 0 10px;border-bottom:1px solid var(--edge)}
-.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--blue);color:var(--paper);font:600 13px "IBM Plex Sans",sans-serif;flex:none}
-.sub{grid-column:1/-1;margin:8px 0 -4px;font:600 11px "IBM Plex Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--blue);color:var(--paper);font:600 13px "Instrument Sans",sans-serif;flex:none}
+.sub{grid-column:1/-1;margin:8px 0 -4px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
 .fld{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;color:var(--mute);font-size:12.5px;line-height:1.35}
 .fld.wide{grid-column:span 2}
 .ctl{display:flex;align-items:center;margin-top:5px;background:var(--field);border:1px solid var(--edge);border-radius:9px;transition:border-color .15s,box-shadow .15s}
