@@ -119,8 +119,9 @@ const person = {
   description: aboutData.description,
   image: aboutData.image ? host + encodeURI(aboutData.image) : undefined,
   nationality: { '@type': 'Country', name: 'Nepal' },
+  worksFor: { '@type': 'Organization', name: 'Kumar Shrestha Nirman Sewa' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Purwanchal Campus, Institute of Engineering, Dharan' },
-  knowsAbout: ['Civil engineering', 'Structural analysis', 'Building design', 'Foundation design', 'Rate analysis'],
+  knowsAbout: ['Civil engineering', 'Structural analysis', 'Building design', 'Foundation design', 'Rate analysis', 'Quantity surveying', 'Construction billing'],
   sameAs: (aboutData.social || []).map(l => l?.url || '').filter(u => /^https:/.test(u) && !u.startsWith(host) && !u.includes('wa.me'))
 }
 function page(out, { title, seoTitle, description, image, body, script = '', date, author }) {
@@ -302,9 +303,17 @@ const iconClass = name => {
   return /^fa-[a-z0-9-]+$/.test(candidate) ? candidate : 'fa-folder'
 }
 const iconMarkup = name => `<i class="fa-solid ${iconClass(name)}" aria-hidden="true"></i>`
+const tiles = categories.map(c => ({ ...c, count: resources.filter(r => groupOf(r).id === c.id).length }))
+  .filter(c => c.count)
+  .map(c => `<a href="/resources/#${encodeURIComponent(c.id)}"><span class="ico">${iconMarkup(c.icon)}</span><span><strong>${esc(c.name)}</strong><small>${c.count} ${c.count === 1 ? 'item' : 'items'}</small></span></a>`).join('')
+const meet = aboutData.summary ? `<section class="meet sheet">
+  ${aboutData.image ? `<img src="${esc(encodeURI(optimized(aboutData.image, 400)))}" alt="${esc(settings.name)}" width="160" height="160" loading="lazy">` : ''}
+  <div><h2>About me</h2><p>${esc(aboutData.summary)}</p>
+  <p class="actions"><a class="button" href="/about">See my experience</a><a class="button ghost" href="/about#contact">Get in touch</a></p></div>
+</section>` : ''
 page('index.html', {
   title: 'Home', description: home.description,
-  body: `<section class="hero">
+  body: `<section class="hero sheet">
   <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
   <div>
     <p class="lead">${esc(home.intro || '')}</p>
@@ -313,13 +322,15 @@ page('index.html', {
   </div>
 </section>
 <figure class="visual">${visual}</figure>
+${tiles ? `<nav class="tiles" aria-label="Resource categories">${tiles}</nav>` : ''}
 <div class="columns">
   <section>
     <div class="sec-head"><h2>Recently Added Resources</h2><a href="/resources/" aria-label="View all resources">View all</a></div>
     ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
   </section>
   ${posts.length ? `<section><div class="sec-head"><h2>Newest Articles for You</h2><a href="/blog/" aria-label="View all articles">View all</a></div>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg', 240)))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
-</div>`
+</div>
+${meet}`
 })
 
 // Resources index: category menu, search, and one row per resource
@@ -521,6 +532,16 @@ const tocSlug = value => String(value || '')
   .replace(/[^\w\s-]/g, '')
   .replace(/\s+/g, '-')
   .replace(/-+/g, '-')
+// About page: "##" sections with "###" entries become timelines, those with only a list become cards
+const aboutSections = html => html.split(/(?=<h2[ >])/).map(part => {
+  if (!part.startsWith('<h2')) return `<div class="ab-intro">${part}</div>`
+  if (part.includes('<h3')) {
+    const [head, ...entries] = part.split(/(?=<h3[ >])/)
+    return `<section>${head}<ol class="timeline">${entries.map(x => `<li>${x}</li>`).join('')}</ol></section>`
+  }
+  // A closing paragraph stays outside the card grid
+  return `<section class="skills">${part}</section>`
+}).join('')
 const blogBody = (e, { back, extra = '', after = '' }) => {
   const markdown = e.content.replace(/<script setup>[\s\S]*?<\/script>/g, '')
   const headings = marked.lexer(markdown).filter(token => token.type === 'heading' && token.depth >= 1 && token.depth <= 3)
@@ -551,14 +572,14 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
 ${isBlog ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">Blog</a><span aria-hidden="true">›</span><a href="/blog/#${encodeURIComponent(blogCategory.id)}">${esc(blogCategory.name)}</a></nav>` : isResource ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">›</span><a href="/resources/#${encodeURIComponent(resourceCategory.id)}">${esc(resourceCategory.name)}</a></nav>` : back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
-${isAbout ? `<header class="about-head"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}${e.role ? `<p>${esc(e.role)}</p>` : ''}</header>` : `<h1>${esc(e.title)}</h1>`}
+${isAbout ? `<header class="about-head sheet"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}<div class="about-meta">${e.role ? `<p>${esc(e.role)}</p>` : ''}${e.location ? `<p class="where"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(e.location)}</p>` : ''}<p class="actions"><a class="button" href="#contact">Get in touch</a><a class="button ghost" href="#work-experience">Work experience</a></p></div></header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
 
 ${share}
 ${summary}
 ${isEditorial && toc ? `<details class="mobile-toc"><summary>Table of contents</summary>${toc}</details>` : ''}
-${isAbout ? '<div class="prose about-prose">' + contentHtml + '</div>' + contact : (e.image ? '<img class="cover" src="' + esc(optimized(e.image, 1360)) + '" data-file="' + esc(fileName(e.image)) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
+${isAbout ? '<div class="prose about-prose">' + aboutSections(contentHtml) + '</div>' + contact : (e.image ? '<img class="cover" src="' + esc(optimized(e.image, 1360)) + '" data-file="' + esc(fileName(e.image)) + '" alt="">' : '') + extra + '<div class="prose">' + contentHtml + '</div>'}
 ${after}
 </article>
 ${isEditorial && toc ? `<aside class="desktop-toc"><p class="toc-title">On this page</p>${toc}</aside>` : ''}

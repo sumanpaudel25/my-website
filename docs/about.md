@@ -2,8 +2,13 @@
 title: Er. Suman Paudel
 role: Registered Civil Engineer
 description: >-
-  Er. Suman Paudel is a registered civil engineer from Nepal with experience in
-  building design, structural analysis, teaching and billing engineering.
+  About Er. Suman Paudel, registered civil engineer in Nepal: education at IOE
+  Dharan, work in billing, design, drafting and teaching, skills and contact.
+summary: >-
+  I studied civil engineering at IOE Dharan. Since then I have designed and
+  drafted buildings, taught diploma students, and moved into billing and site
+  work.
+location: Itahari, Koshi Province, Nepal
 image: /images/er-suman-paudel.jpeg
 social:
   - icon: fa-solid fa-phone
@@ -31,12 +36,57 @@ social:
     label: Telegram
     url: https://t.me/sumanpaudel
 ---
-Namaste! I’m Suman Paudel, a civil engineer from Nepal.
+Namaste! I’m Suman Paudel, a civil engineer registered with the Nepal Engineering Council. Since 2021 I have worked across design and drafting, teaching, quantity surveying and site execution.
 
-I completed my Bachelor’s degree in Civil Engineering at Purwanchal Campus, Dharan, under the Institute of Engineering (IOE).
+I like work where the drawing, the quantity and what is actually built on site all agree. Teaching taught me to explain things simply, and that is why I share tools and notes here.
 
-After graduating, I worked on a range of residential and commercial buildings, covering design, drafting, 3D modelling and structural analysis. I also spent about three years as a Lecturer at a CTEVT college. Explaining engineering to students sharpened my own understanding of the basics, and it is a big part of why I like sharing what I know.
+## Work experience
 
-For the last two years I have been working as a Billing Engineer at a hydropower company, where I prepare estimates, running bills, IPS, IPC, material stock analysis, rate analysis and site supervision.
+### Billing Engineer
 
-This is where I share resources, tools and notes that I find useful, for students, fresh graduates and fellow engineers. If you have a question, a suggestion or a project to discuss, I would be glad to hear from you.
+*Jul 2024 to present, Kumar Shrestha Nirman Sewa, Bajhang*
+
+- Prepare running bills, Interim Payment Certificates (IPCs), quantity estimates and measurement verification documents.
+- Draft and revise construction drawings in AutoCAD to suit site conditions and approved designs.
+- Coordinate daily civil works with supervisors, subcontractors, survey crews and the field workforce.
+- Look after quality control, site safety and inspection records, material tracking, rate analysis and progress reports.
+
+### Lecturer, Civil Engineering
+
+*Sep 2021 to May 2024, NBK Polytechnic College*
+
+- Taught Engineering Surveying, Engineering Drawing, Estimating and Costing, and AutoCAD to diploma students.
+- Ran laboratory sessions, field survey workshops and computer drafting training.
+- Mentored student projects in quantity take-off and architectural drafting.
+
+### Civil Engineer
+
+*Jun 2021 to May 2024, Abhyudaya Engineering Pvt. Ltd.*
+
+- Drafted architectural and structural drawings in 2D and 3D for residential and commercial buildings.
+- Supported structural analysis, client consultations and site design coordination.
+- Prepared quantity estimates, Bills of Quantities (BOQ) and project proposals.
+
+## Education
+
+### Bachelor of Civil Engineering
+
+*2021, Institute of Engineering (IOE), Purwanchal Campus, Dharan, Tribhuvan University*
+
+### Intermediate in Science (+2)
+
+*2016, Greenland College, Biratnagar*
+
+### School Leaving Certificate (SLC)
+
+*2014, Raising Secondary School, Sijuwa, Morang*
+
+## Skills
+
+- **Quantity surveying and billing:** IPCs, BOQs, quantity take-off, estimating and costing
+- **Drafting and software:** AutoCAD, SketchUp, Excel, Word, PowerPoint
+- **Site work:** Construction execution, supervision, quality control, safety
+- **Surveying and people:** Field surveying, teaching, technical communication, team leadership
+- **Languages:** Nepali (native), English (fluent), Hindi (conversational)
+
+If you have a question, a suggestion or a project to discuss, I would be glad to hear from you.
