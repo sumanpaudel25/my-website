@@ -558,27 +558,14 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const link = (l, inner, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}>${inner}</a>`
   const mail = social.find(l => l.url.startsWith('mailto:'))
   const chat = social.find(l => l.url.includes('wa.me'))
-  const contactIcon = l => {
-    const url = l.url.toLowerCase()
-    const key = url.startsWith('mailto:') ? 'mail' : url.includes('wa.me') ? 'chat' : url.includes('facebook.com') ? 'facebook' : url.includes('linkedin.com') ? 'linkedin' : url.includes('t.me') ? 'telegram' : 'globe'
-    const paths = {
-      mail: '<path d="M3 6.5 12 13l9-6.5"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
-      chat: '<path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.6-.8L4 20l1.2-3.4A7.1 7.1 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/><path d="M8 10.5c.8 2 2.4 3.6 4.5 4.5l1.5-1.2 2 1"/>',
-      facebook: '<path d="M14.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8.5v3h2.6v8"/>',
-      linkedin: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7.2v.1M12 17v-7h3v1.1a2.8 2.8 0 0 1 5 1.9V17"/>',
-      telegram: '<path d="m22 3-7 18-4-7-7-4Z"/><path d="m22 3-11 11"/>',
-      globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
-    }
-    return '<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + paths[key] + '</svg>'
-  }
   const contactLinks = social.filter(l => !l.url.startsWith(host))
-  const rows = contactLinks.filter(l => l !== mail && l !== chat).map(l => '<li>' + link(l, contactIcon(l) + '<span>' + esc(l.label || l.url) + '</span>', 'contact-link') + '</li>').join('')
-  const contact = social.length ? '<section class="contact" id="contact"><div class="contact-intro"><h2>Get in touch</h2><p>Have a question, an engineering idea or a project to discuss? Feel free to reach out. I would be happy to connect.</p><div class="contact-actions">' + (mail ? link(mail, contactIcon(mail) + '<span>Send an email</span>', 'contact-button') : '') + (chat ? link(chat, contactIcon(chat) + '<span>WhatsApp</span>', 'contact-button') : '') + '</div></div><ul class="contact-socials">' + rows + '</ul></section>' : ''
+  const rows = contactLinks.filter(l => l !== mail && l !== chat).map(l => '<li>' + link(l, '<span>' + esc(l.label || l.url) + '</span>') + '</li>').join('')
+  const contact = social.length ? '<section class="contact" id="contact"><div><h2>Get in touch</h2><p>Have a question, an engineering idea or a project to discuss? Feel free to reach out. I would be happy to connect.</p><div class="actions">' + (mail ? link(mail, 'Send an email', 'button') : '') + (chat ? link(chat, 'WhatsApp', 'button ghost') : '') + '</div></div><ul>' + rows + '</ul></section>' : ''
   const summary = e.description && !isAbout ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
 ${isBlog ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">Blog</a><span aria-hidden="true">›</span><a href="/blog/#${encodeURIComponent(blogCategory.id)}">${esc(blogCategory.name)}</a></nav>` : isResource ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">›</span><a href="/resources/#${encodeURIComponent(resourceCategory.id)}">${esc(resourceCategory.name)}</a></nav>` : back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
-${isAbout ? `<header class="about-head">${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}<div class="about-copy"><div class="about-name"><img class="about-logo" src="/logo.svg" alt="" width="44" height="44"><h1>${esc(e.title)}</h1></div>${e.role ? `<p>${esc(e.role)}</p>` : ''}<p class="actions"><a class="button" href="#contact">Get in touch</a></p></div></header>` : `<h1>${esc(e.title)}</h1>`}
+${isAbout ? `<header class="about-head">${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}<div class="about-copy"><h1>${esc(e.title)}</h1>${e.role ? `<p>${esc(e.role)}</p>` : ''}<p class="actions"><a class="button" href="#contact">Get in touch</a></p></div></header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a class="article-author" href="/about"><strong><u>${esc(authorOf(e))}</u></strong></a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
 
