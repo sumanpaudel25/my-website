@@ -31,9 +31,9 @@ Namaste! I’m Er. Suman Paudel, a Civil Engineer registered with the Nepal Engi
 
 My work includes preparing running bills and Interim Payment Certificates (IPCs), taking off and checking quantities, revising AutoCAD drawings to reflect approved designs and actual site conditions, coordinating site teams, and supporting quality and safety compliance. Earlier, I worked on building design and taught diploma-level civil engineering subjects. Through this website, I share practical engineering notes, resources, and tools that connect technical knowledge with day-to-day engineering work.
 
-## Experience
+## **Experience**
 
-### ++Billing Engineer++
+### **Billing Engineer**
 
 *Kumar Shrestha Nirman Sewa*  
 *Sunigad Hydro Power Project (11.05 MW)*  
@@ -56,7 +56,7 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - Prepared course materials, assignments, technical examinations, and practical evaluation criteria.
 - Guided students on quantity-take-off work, architectural drafting, and professional engineering practices.
 
-### ++Civil Engineer++
+### **Civil Engineer**
 
 *Abhyudaya Engineering Pvt. Ltd., Nepal*  
 *Jun 2021 – May 2024*
@@ -66,43 +66,43 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - Prepared quantity estimates, Bills of Quantities (BOQs), and supporting project proposals.
 - Coordinated drawing and project deliverables with stakeholders to support planned project milestones.
 
-## Skills
+## **Skills**
 
-### ++Quantity Surveying and Billing++
+### **Quantity Surveying and Billing**
 
 - Interim Payment Certificates (IPCs), running bills, and client-billing documentation.
 - BOQ preparation, quantity take-offs, measurement verification, estimation, and costing.
 - Material-quantity tracking and preparation of daily and monthly progress reports.
 
-### ++Software Skills++
+### **Software Skills**
 
 - AutoCAD 2D and 3D for drafting and modelling.
 - SketchUp for 3D architectural and structural modelling.
 - Microsoft Excel, Word, and PowerPoint for calculations, reports, documentation, and presentations.
 - Web designs
 
-### ++Construction Execution and Site Management++
+### **Construction Execution and Site Management**
 
 - Construction execution, site supervision, and coordination of civil works.
 - Quality control, inspection records, structural compliance, and site-safety management.
 - Coordination with supervisors, subcontractors, survey teams, and field workers.
 
-### ++Surveying, Communication, and Leadership++
+### **Surveying, Communication, and Leadership**
 
 - Engineering and field-surveying fundamentals.
 - Technical communication, team coordination, and cross-functional leadership.
 - Academic instruction, practical training, mentoring, and analytical problem-solving.
 
-## Education
+## **Education**
 
-### ++Bachelor of Civil Engineering++
+### **Bachelor of Civil Engineering**
 
 *Tribhuvan University, Institute of Engineering (IOE) · 2021*
 
-Aggregate percentage: **75.67%**
+Aggregate percentage: 75.67%
 
-### ++Intermediate Level in Science (+2)++
+### **Intermediate Level in Science (+2)**
 
 *Greenland College, Biratnagar, Morang, Nepal · 2016*
 
-Aggregate percentage: **82.40%**
+Aggregate percentage: 82.40%
