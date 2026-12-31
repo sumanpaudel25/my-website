@@ -317,7 +317,10 @@ const iconMarkup = name => `<i class="fa-solid ${iconClass(name)}" aria-hidden="
 page('index.html', {
   title: 'Home', description: home.description,
   body: `<section class="hero">
-  <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
+  <div>
+    <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
+    <p class="bs-date" id="bs-date" lang="ne" hidden></p>
+  </div>
   <div>
     <p class="lead">${esc(home.intro || '')}</p>
     <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button red" href="/blog/">Read the blog</a></p>

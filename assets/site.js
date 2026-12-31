@@ -83,4 +83,37 @@
     })
     pre.append(b)
   })
+
+  // Today's Nepali (Bikram Sambat) date on the home page, by Nepal time
+  const bsDate = document.getElementById('bs-date')
+  if (bsDate) {
+    // Days in each month from Baisakh to Chaitra (source: github.com/medic/bikram-sambat)
+    const years = {
+      2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+      2084: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30],
+      2085: [31, 32, 31, 32, 30, 31, 30, 30, 29, 30, 30, 30],
+      2086: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 30, 30],
+      2087: [31, 31, 32, 31, 31, 31, 30, 30, 29, 30, 30, 30],
+      2088: [30, 31, 32, 32, 30, 31, 30, 30, 29, 30, 30, 30],
+      2089: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 30, 30],
+      2090: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 30, 30]
+    }
+    const months = ['बैशाख', 'जेठ', 'असार', 'साउन', 'भदौ', 'असोज', 'कात्तिक', 'मंसिर', 'पुष', 'माघ', 'फागुन', 'चैत']
+    const weekdays = ['आइतबार', 'सोमबार', 'मंगलबार', 'बुधबार', 'बिहीबार', 'शुक्रबार', 'शनिबार']
+    const digits = n => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d])
+    // Nepal is UTC+5:45
+    const now = new Date(Date.now() + 345 * 60000)
+    // 1 Baisakh 2083 = 14 April 2026
+    let days = Math.floor((now.getTime() - Date.UTC(2026, 3, 14)) / 86400000)
+    for (let year = 2083; days >= 0 && years[year]; year++) {
+      let m = 0
+      const lengths = years[year]
+      while (m < 12 && days >= lengths[m]) days -= lengths[m++]
+      if (m < 12) {
+        bsDate.textContent = `${digits(year)} ${months[m]} ${digits(days + 1)}, ${weekdays[now.getUTCDay()]}`
+        bsDate.hidden = false
+        break
+      }
+    }
+  }
 })()
