@@ -744,27 +744,27 @@ article>h1,.blog-article>h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);l
 .to-top{background:var(--ink)}
 .to-top::before{inset:2px}
 
-/* Contact: a black panel with a row for each way to reach me */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 48px;max-width:58rem;margin:56px auto 0;padding:clamp(24px,4.5vw,48px);background:#111;color:#fff;scroll-margin-top:90px}
+/* Contact panel with compact, outlined contact buttons */
+.contact{display:block;max-width:58rem;margin:56px auto 0;padding:clamp(24px,4.5vw,48px);background:#111;color:#fff;scroll-margin-top:90px}
 :root[data-theme="dark"] .contact{background:#222}
+.contact-intro{max-width:44rem}
 .contact h2{margin:0 0 12px;font-size:clamp(2.2rem,4.5vw,3rem);line-height:1.1;color:#fff}
 .contact p{margin:0;color:#c4c4c4}
-.contact .actions{display:grid;gap:10px;margin-top:28px;justify-items:stretch}
-.contact .button{display:block;height:auto;padding:12px 18px;border:1.5px solid #fff;border-radius:0;background:#fff;color:#111;font-size:.95rem;text-align:center}
-.contact .button.ghost{background:none;color:#fff}
-.contact .button:hover{background:#c9c9c9;border-color:#c9c9c9;color:#111}
-.contact ul{display:block;margin:0;padding:0;list-style:none}
-.contact li{border-bottom:1px solid #383838}
-.contact li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;height:auto;padding:14px 2px;border:0;border-radius:0;color:#fff;font-size:.95rem;text-decoration:none}
-.contact li:first-child a{padding-top:0}
-.contact li span{color:#a8a8a8}
-.contact li strong{font-weight:500;text-align:right;overflow-wrap:anywhere;min-width:0}
-.contact li a:hover{background:none}
-.contact li a:hover strong{text-decoration:underline;text-underline-offset:5px}
+.contact-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.contact-link{display:flex;align-items:center;gap:13px;min-height:66px;padding:12px 14px;border:1px solid #484848;background:transparent;color:#fff;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.contact-link:hover{background:#202020;border-color:#fff;color:#fff;transform:translateY(-2px)}
+.contact-link-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;color:#fff}
+.contact-link-icon svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.contact-link-copy{display:grid;gap:1px;min-width:0}
+.contact-link-copy strong{color:#fff;font-size:.94rem;font-weight:600;overflow-wrap:anywhere}
+.contact-link-copy small{color:#bdbdbd;font-size:.81rem;line-height:1.4;overflow-wrap:anywhere}
+.contact-link:hover .contact-link-copy strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .contact :focus-visible{outline-color:#fff}
-.role p+p{margin-top:8px;font-size:.98rem;line-height:1.7}
 @media(max-width:760px){
-  .contact{grid-template-columns:minmax(0,1fr)}
+  .contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .contact-links{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Tighter space around headings, smaller article summary */
