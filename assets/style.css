@@ -785,3 +785,26 @@ article>h1,.blog-article>h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);l
   .blog-article>.lead{font-size:1rem}
 }
 .about-head .actions{margin-bottom:0}
+
+/* About identity and contact links */
+.about-name{display:flex;align-items:center;gap:14px;min-width:0}
+.about-name h1{min-width:0}
+.about-logo{display:block;flex:0 0 44px;width:44px;height:44px;object-fit:contain}
+.about-copy{min-width:0}
+@media(max-width:760px){.about-name{justify-content:center}.about-name h1{font-size:clamp(2rem,8vw,3rem)}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:30px 48px}
+.contact .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.contact .contact-button,.contact .contact-link{display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;min-height:48px;padding:11px 14px;border:1px solid #555;border-radius:0;background:transparent;color:#fff;text-decoration:none;font-size:.94rem;font-weight:500;transition:background .18s,border-color .18s}
+.contact .contact-button{border-color:#fff;background:#fff;color:#111}
+.contact .contact-button:hover{background:#ddd;border-color:#ddd;color:#111}
+.contact .contact-link:hover{background:#292929;border-color:#aaa;color:#fff}
+.contact-icon{display:block;flex:0 0 21px;width:21px;height:21px;color:#fff}
+.contact .contact-button .contact-icon{color:#111}
+.contact .contact-socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.contact .contact-socials li{border:0;min-width:0}
+.contact .contact-socials .contact-link{width:100%;height:100%;overflow-wrap:anywhere}
+.contact .contact-socials .contact-link span{color:#fff}
+.contact .contact-socials .contact-link .contact-icon{flex:0 0 21px}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}.contact .contact-socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.contact .contact-socials{grid-template-columns:minmax(0,1fr)}}
+.article-author,.article-author strong,.article-author u{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
