@@ -46,7 +46,7 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - Monitor quality requirements, structural compliance, site safety, and inspection documentation during construction.
 - Track material use and prepare daily and monthly progress information for project management.
 
-### ++Lecturer++
+### **Lecturer**
 
 *NBK Polytechnic College, Nepal*  
 *Sep 2021 – May 2024*
