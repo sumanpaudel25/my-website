@@ -12,7 +12,7 @@ social:
     label: +977 986-2208996
     url: tel:+9779862208996
   - icon: whatsapp
-    label: @sumanpaudel25
+    label: "@sumanpaudel25"
     url: https://wa.me/sumanpaudel25
   - icon: email
     label: Send an email
