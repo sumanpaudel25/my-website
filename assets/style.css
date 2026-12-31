@@ -788,3 +788,7 @@ article>h1,.blog-article>h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);l
 /* Home page: red "Read the blog" button */
 .button.red,:root[data-theme="dark"] .button.red{background:#c62828;border-color:#c62828;color:#fff}
 .button.red:hover,:root[data-theme="dark"] .button.red:hover{background:#a31f1f;border-color:#a31f1f;color:#fff}
+
+/* Blog: red selected category filter and red category label on cards */
+.blog-category-tab.is-active,.blog-category-tab.is-active:hover,.post .category-chip,:root[data-theme="dark"] .blog-category-tab.is-active,:root[data-theme="dark"] .post .category-chip{background:#c62828;border-color:#c62828;color:#fff}
+.blog-category-tab.is-active .blog-category-count{background:rgba(255,255,255,.2);color:#fff}
