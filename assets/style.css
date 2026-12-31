@@ -766,3 +766,22 @@ article>h1,.blog-article>h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);l
 @media(max-width:760px){
   .contact{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Tighter space around headings, smaller article summary */
+.blog-article>.lead{font-size:1.05rem;line-height:1.6}
+.blog-article>h1{margin-bottom:.3em}
+.blog-article .prose>:first-child{margin-top:0}
+.blog-article .prose h1,.blog-article .prose h2{margin:1.1em 0 .4em}
+.blog-article .prose h3,.blog-article .prose h4{margin:.9em 0 .3em}
+.blog-article .prose h1+*,.blog-article .prose h2+*,.blog-article .prose h3+*,.blog-article .prose h4+*{margin-top:0}
+.about-head{padding:0 0 20px}
+.about-prose{margin-top:18px}
+.ab{margin-top:24px;padding-top:14px}
+.role{margin-bottom:14px}
+.role ul{margin-top:6px;line-height:1.6}
+.ab .role ul{list-style:disc;padding-left:18px;margin-top:6px}
+.contact{margin-top:32px}
+@media(max-width:760px){
+  .blog-article>.lead{font-size:1rem}
+}
+.about-head .actions{margin-bottom:0}

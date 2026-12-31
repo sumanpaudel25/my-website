@@ -39,19 +39,26 @@ Namaste! I’m Suman Paudel, a civil engineer registered with the Nepal Engineer
 
 *Kumar Shrestha Nirman Sewa, Jul 2024 to present*
 
-I prepare running bills, IPCs and quantity estimates, and verify measurements for client billing. I also revise construction drawings to suit site conditions, coordinate daily civil works and keep a check on quality and safety.
+- Prepare running bills, IPCs and quantity estimates
+- Verify measurements for client billing
+- Revise construction drawings to suit site conditions
+- Coordinate daily civil works and check quality and safety
 
 ### Lecturer, Civil Engineering
 
 *NBK Polytechnic College, Sep 2021 to May 2024*
 
-I taught Engineering Surveying, Engineering Drawing, Estimating and Costing, and AutoCAD to diploma students. I also ran practical sessions and field survey workshops, set assessments and mentored student projects.
+- Taught Engineering Surveying, Engineering Drawing, Estimating and Costing, and AutoCAD
+- Ran practical sessions and field survey workshops
+- Set assessments and mentored student projects
 
 ### Civil Engineer
 
 *Abhyudaya Engineering Pvt. Ltd., Jun 2021 to May 2024*
 
-I drafted 2D and 3D architectural and structural drawings for residential and commercial buildings. I prepared quantity estimates, BOQs and project proposals, and helped with structural analysis and client consultations.
+- Drafted 2D and 3D architectural and structural drawings for residential and commercial buildings
+- Prepared quantity estimates, BOQs and project proposals
+- Helped with structural analysis and client consultations
 
 ## Education
 
