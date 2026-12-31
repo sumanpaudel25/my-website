@@ -1,5 +1,5 @@
 ---
-heading: Namaste, I’m Suman Paudel
+heading: Namaste and welcome
 intro: >-
   I’m a civil engineer from Nepal. Here you’ll find free tools, Excel sheets,
   PDFs, software guides and articles for students, fresh graduates and working

@@ -555,11 +555,19 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const isAbout = e.out === 'about.html'
   const share = isEditorial ? "<div class=\"share-page\" aria-label=\"Share this page\"><span class=\"share-label\">Share this page</span><div class=\"share-icons\"><a class=\"share-action facebook\" data-share=\"facebook\" href=\"#\" aria-label=\"Share on Facebook\" title=\"Facebook\"><i class=\"fa-brands fa-facebook-f\" aria-hidden=\"true\"></i></a><a class=\"share-action x-twitter\" data-share=\"x\" href=\"#\" aria-label=\"Share on X\" title=\"X\"><i class=\"fa-brands fa-x-twitter\" aria-hidden=\"true\"></i></a><a class=\"share-action linkedin\" data-share=\"linkedin\" href=\"#\" aria-label=\"Share on LinkedIn\" title=\"LinkedIn\"><i class=\"fa-brands fa-linkedin-in\" aria-hidden=\"true\"></i></a><a class=\"share-action whatsapp\" data-share=\"whatsapp\" href=\"#\" aria-label=\"Share on WhatsApp\" title=\"WhatsApp\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i></a><a class=\"share-action telegram\" data-share=\"telegram\" href=\"#\" aria-label=\"Share on Telegram\" title=\"Telegram\"><i class=\"fa-brands fa-telegram\" aria-hidden=\"true\"></i></a><button class=\"share-action native-share\" data-share=\"native\" type=\"button\" aria-label=\"Share this page\" title=\"Share\"><i class=\"fa-solid fa-share-nodes\" aria-hidden=\"true\"></i></button></div><span class=\"share-feedback\" aria-live=\"polite\"></span></div>" : ''
   const social = isAbout ? (e.social || []).filter(l => l && l.url) : []
-  const linkTo = (l, text) => `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}>${esc(text)}</a>`
+  const link = (l, inner, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}>${inner}</a>`
   const mail = social.find(l => l.url.startsWith('mailto:'))
+  const chat = social.find(l => l.url.includes('wa.me'))
+  // What each row shows: the address or number for mail and phone, otherwise the profile name from the link
+  const rowOf = l => {
+    if (l.url.startsWith('mailto:')) return ['Email', l.url.slice(7)]
+    if (l.url.startsWith('tel:')) return ['Phone', l.label]
+    if (l === chat) return ['WhatsApp', social.find(p => p.url.startsWith('tel:') && p.url.endsWith(l.url.split('/').pop()))?.label || '+' + l.url.split('/').pop()]
+    return [l.label, l.url.replace(/\/$/, '').split('/').pop()]
+  }
   // The site's own address is left out: the visitor is already here
-  const others = social.filter(l => l !== mail && !l.url.startsWith(host))
-  const contact = social.length ? `<section class="contact" id="contact"><h2>Get in touch</h2><p>Questions, suggestions or a project to discuss? Write to me.</p>${mail ? `<p class="contact-mail">${linkTo(mail, mail.label || mail.url.slice(7))}</p>` : ''}<ul>${others.map(l => `<li>${linkTo(l, l.url.startsWith('tel:') ? l.label : l.label || l.url)}</li>`).join('')}</ul></section>` : ''
+  const rows = social.filter(l => !l.url.startsWith(host)).map(l => { const [name, value] = rowOf(l); return `<li>${link(l, `<span>${esc(name)}</span><strong>${esc(value)}</strong>`)}</li>` }).join('')
+  const contact = social.length ? `<section class="contact" id="contact"><div class="contact-intro"><h2>Get in touch</h2><p>Questions, suggestions or a project to discuss? I would be glad to hear from you.</p><p class="actions">${mail ? link(mail, 'Send an email', 'button') : ''}${chat ? link(chat, 'Message on WhatsApp', 'button ghost') : ''}</p></div><ul>${rows}</ul></section>` : ''
   const summary = e.description && !isAbout ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
