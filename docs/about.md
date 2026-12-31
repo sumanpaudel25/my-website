@@ -81,13 +81,13 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - Microsoft Excel, Word, and PowerPoint for calculations, reports, documentation, and presentations.
 - Web designs
 
-### **Construction Execution and Site Management**
+### **Site Management**
 
 - Construction execution, site supervision, and coordination of civil works.
 - Quality control, inspection records, structural compliance, and site-safety management.
 - Coordination with supervisors, subcontractors, survey teams, and field workers.
 
-### **Surveying, Communication, and Leadership**
+### **Surveying and Leadership**
 
 - Engineering and field-surveying fundamentals.
 - Technical communication, team coordination, and cross-functional leadership.
