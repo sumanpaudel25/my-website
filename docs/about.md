@@ -4,11 +4,6 @@ role: Registered Civil Engineer
 description: >-
   About Er. Suman Paudel, registered civil engineer in Nepal: education at IOE
   Dharan, work in billing, design, drafting and teaching, skills and contact.
-summary: >-
-  I studied civil engineering at IOE Dharan. Since then I have designed and
-  drafted buildings, taught diploma students, and moved into billing and site
-  work.
-location: Itahari, Koshi Province, Nepal
 image: /images/er-suman-paudel.jpeg
 social:
   - icon: fa-solid fa-phone
@@ -36,57 +31,32 @@ social:
     label: Telegram
     url: https://t.me/sumanpaudel
 ---
-Namaste! I’m Suman Paudel, a civil engineer registered with the Nepal Engineering Council. Since 2021 I have worked across design and drafting, teaching, quantity surveying and site execution.
+Namaste! I’m Suman Paudel, a civil engineer registered with the Nepal Engineering Council. I work across billing, drafting and site execution, and I share the tools and notes I find useful.
 
-I like work where the drawing, the quantity and what is actually built on site all agree. Teaching taught me to explain things simply, and that is why I share tools and notes here.
-
-## Work experience
+## Experience
 
 ### Billing Engineer
 
-*Jul 2024 to present, Kumar Shrestha Nirman Sewa, Bajhang*
-
-- Prepare running bills, Interim Payment Certificates (IPCs), quantity estimates and measurement verification documents.
-- Draft and revise construction drawings in AutoCAD to suit site conditions and approved designs.
-- Coordinate daily civil works with supervisors, subcontractors, survey crews and the field workforce.
-- Look after quality control, site safety and inspection records, material tracking, rate analysis and progress reports.
+*Kumar Shrestha Nirman Sewa, Jul 2024 to present*
 
 ### Lecturer, Civil Engineering
 
-*Sep 2021 to May 2024, NBK Polytechnic College*
-
-- Taught Engineering Surveying, Engineering Drawing, Estimating and Costing, and AutoCAD to diploma students.
-- Ran laboratory sessions, field survey workshops and computer drafting training.
-- Mentored student projects in quantity take-off and architectural drafting.
+*NBK Polytechnic College, Sep 2021 to May 2024*
 
 ### Civil Engineer
 
-*Jun 2021 to May 2024, Abhyudaya Engineering Pvt. Ltd.*
-
-- Drafted architectural and structural drawings in 2D and 3D for residential and commercial buildings.
-- Supported structural analysis, client consultations and site design coordination.
-- Prepared quantity estimates, Bills of Quantities (BOQ) and project proposals.
+*Abhyudaya Engineering Pvt. Ltd., Jun 2021 to May 2024*
 
 ## Education
 
 ### Bachelor of Civil Engineering
 
-*2021, Institute of Engineering (IOE), Purwanchal Campus, Dharan, Tribhuvan University*
+*IOE Purwanchal Campus, Dharan, 2021*
 
 ### Intermediate in Science (+2)
 
-*2016, Greenland College, Biratnagar*
-
-### School Leaving Certificate (SLC)
-
-*2014, Raising Secondary School, Sijuwa, Morang*
+*Greenland College, Biratnagar, 2016*
 
 ## Skills
 
-- **Quantity surveying and billing:** IPCs, BOQs, quantity take-off, estimating and costing
-- **Drafting and software:** AutoCAD, SketchUp, Excel, Word, PowerPoint
-- **Site work:** Construction execution, supervision, quality control, safety
-- **Surveying and people:** Field surveying, teaching, technical communication, team leadership
-- **Languages:** Nepali (native), English (fluent), Hindi (conversational)
-
-If you have a question, a suggestion or a project to discuss, I would be glad to hear from you.
+Quantity surveying, billing and IPCs, BOQ and estimating, AutoCAD, SketchUp, site supervision, quality and safety.

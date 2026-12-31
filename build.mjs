@@ -303,44 +303,24 @@ const iconClass = name => {
   return /^fa-[a-z0-9-]+$/.test(candidate) ? candidate : 'fa-folder'
 }
 const iconMarkup = name => `<i class="fa-solid ${iconClass(name)}" aria-hidden="true"></i>`
-const trussVersion = createHash('sha1').update(readFileSync('assets/truss.js')).digest('hex').slice(0, 8)
-const readout = [['Largest tension', 't-max', 'tension'], ['Largest compression', 'c-max', 'compression'], ['Left support', 'r-left', ''], ['Right support', 'r-right', '']]
-  .map(([label, id, tone]) => `<div${tone ? ` class="${tone}"` : ''}><dt>${label}</dt><dd id="${id}">0 kN</dd></div>`).join('')
-const bridge = `<figure class="bridge">
-  <svg id="truss" viewBox="0 0 1080 232" role="img" aria-label="A 40 metre steel truss bridge. Member colours show tension and compression as a 100 kN load moves across."></svg>
-  <input id="load" type="range" min="0" max="40" step="0.1" value="14" aria-label="Position of the load on the bridge">
-  <dl>${readout}</dl>
-  <figcaption>Move across the bridge to shift a 100 kN load. This 40 m Pratt truss is solved joint by joint, including 10 kN of its own weight at each deck joint.</figcaption>
-</figure>`
-const row = (href, name, text, meta) => `<li><a href="${href}"><h3>${esc(name)}</h3><p>${esc(text || '')}</p><span>${esc(meta)}</span></a></li>`
-const [lead, ...more] = posts
 page('index.html', {
   title: 'Home', description: home.description,
-  script: `<script src="/truss.js?v=${trussVersion}" defer></script>`,
-  body: `<section class="opening">
+  body: `<section class="hero">
   <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
-  <div class="opening-text">
-    <p class="lead">${esc(home.intro || '')}</p>
-    <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button ghost" href="/about">About me</a></p>
-  </div>
-</section>
-${bridge}
-<section class="band">
-  <div class="band-head"><h2>Resources</h2><a href="/resources/">View all</a><button type="button" class="text-search" data-find>Search the site</button></div>
-  ${resources.length ? `<ul class="index">${resources.slice(0, 5).map(r => row(r.url, r.title, r.description, groupOf(r).name)).join('')}</ul>` : '<p>The first files are on the way.</p>'}
-</section>
-${lead ? `<section class="band">
-  <div class="band-head"><h2>Writing</h2><a href="/blog/">View all</a></div>
   <div>
-    <a class="feature" href="${lead.url}"><img src="${esc(encodeURI(thumb(lead.image || '/og/default.jpg', 900)))}" alt="" loading="lazy" decoding="async"><h3>${esc(lead.title)}</h3><p>${esc(lead.description || '')}</p></a>
-    <ul class="index">${more.slice(0, 3).map(p => row(p.url, p.title, p.description, day(p.date))).join('')}</ul>
+    <p class="lead">${esc(home.intro || '')}</p>
+    <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button ghost" href="/blog/">Read the blog</a></p>
+    <button class="hero-search" type="button" data-find>${ui.search}<span>Search tools, sheets and articles</span></button>
   </div>
-</section>` : ''}
+</section>
 <figure class="visual">${visual}</figure>
-${aboutData.summary ? `<section class="meet">
-  ${aboutData.image ? `<img src="${esc(encodeURI(optimized(aboutData.image, 400)))}" alt="${esc(settings.name)}" width="180" height="220" loading="lazy">` : ''}
-  <div><p>${esc(aboutData.summary)}</p><p class="actions"><a class="button ghost" href="/about#contact">Get in touch</a></p></div>
-</section>` : ''}`
+<div class="columns">
+  <section>
+    <div class="sec-head"><h2>Recently Added Resources</h2><a href="/resources/" aria-label="View all resources">View all</a></div>
+    ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
+  </section>
+  ${posts.length ? `<section><div class="sec-head"><h2>Newest Articles for You</h2><a href="/blog/" aria-label="View all articles">View all</a></div>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg', 240)))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
+</div>`
 })
 
 // Resources index: category menu, search, and one row per resource
@@ -575,12 +555,16 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const isAbout = e.out === 'about.html'
   const share = isEditorial ? "<div class=\"share-page\" aria-label=\"Share this page\"><span class=\"share-label\">Share this page</span><div class=\"share-icons\"><a class=\"share-action facebook\" data-share=\"facebook\" href=\"#\" aria-label=\"Share on Facebook\" title=\"Facebook\"><i class=\"fa-brands fa-facebook-f\" aria-hidden=\"true\"></i></a><a class=\"share-action x-twitter\" data-share=\"x\" href=\"#\" aria-label=\"Share on X\" title=\"X\"><i class=\"fa-brands fa-x-twitter\" aria-hidden=\"true\"></i></a><a class=\"share-action linkedin\" data-share=\"linkedin\" href=\"#\" aria-label=\"Share on LinkedIn\" title=\"LinkedIn\"><i class=\"fa-brands fa-linkedin-in\" aria-hidden=\"true\"></i></a><a class=\"share-action whatsapp\" data-share=\"whatsapp\" href=\"#\" aria-label=\"Share on WhatsApp\" title=\"WhatsApp\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i></a><a class=\"share-action telegram\" data-share=\"telegram\" href=\"#\" aria-label=\"Share on Telegram\" title=\"Telegram\"><i class=\"fa-brands fa-telegram\" aria-hidden=\"true\"></i></a><button class=\"share-action native-share\" data-share=\"native\" type=\"button\" aria-label=\"Share this page\" title=\"Share\"><i class=\"fa-solid fa-share-nodes\" aria-hidden=\"true\"></i></button></div><span class=\"share-feedback\" aria-live=\"polite\"></span></div>" : ''
   const social = isAbout ? (e.social || []).filter(l => l && l.url) : []
-  const contact = social.length ? `<section class="contact" id="contact"><h2>Get in touch</h2><ul>${social.map(l => `<li><a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}><i class="${esc(l.icon || 'fa-solid fa-link')}" aria-hidden="true"></i><span>${esc(l.label || l.url)}</span></a></li>`).join('')}</ul></section>` : ''
+  const linkTo = (l, text) => `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}>${esc(text)}</a>`
+  const mail = social.find(l => l.url.startsWith('mailto:'))
+  // The site's own address is left out: the visitor is already here
+  const others = social.filter(l => l !== mail && !l.url.startsWith(host))
+  const contact = social.length ? `<section class="contact" id="contact"><h2>Get in touch</h2><p>Questions, suggestions or a project to discuss? Write to me.</p>${mail ? `<p class="contact-mail">${linkTo(mail, mail.label || mail.url.slice(7))}</p>` : ''}<ul>${others.map(l => `<li>${linkTo(l, l.url.startsWith('tel:') ? l.label : l.label || l.url)}</li>`).join('')}</ul></section>` : ''
   const summary = e.description && !isAbout ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
 ${isBlog ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">Blog</a><span aria-hidden="true">›</span><a href="/blog/#${encodeURIComponent(blogCategory.id)}">${esc(blogCategory.name)}</a></nav>` : isResource ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">›</span><a href="/resources/#${encodeURIComponent(resourceCategory.id)}">${esc(resourceCategory.name)}</a></nav>` : back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
-${isAbout ? `<header class="about-head">${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}<div><h1>${esc(e.title)}</h1><p>${[e.role, e.location].filter(Boolean).map(esc).join(', ')}</p><p class="actions"><a class="button" href="#contact">Get in touch</a></p></div></header>` : `<h1>${esc(e.title)}</h1>`}
+${isAbout ? `<header class="about-head">${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}<div><h1>${esc(e.title)}</h1>${e.role ? `<p>${esc(e.role)}</p>` : ''}<p class="actions"><a class="button" href="#contact">Get in touch</a></p></div></header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
 

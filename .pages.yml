@@ -117,8 +117,6 @@ content:
     fields:
       - { name: title, label: Title, type: string }
       - { name: role, label: Professional title, type: string, description: Shown under your name. }
-      - { name: location, label: Location, type: string, description: Shown next to your photo. }
-      - { name: summary, label: Short introduction, type: text, description: Shown in the About box on the home page. }
       - { name: description, label: Search engine description, type: text }
       - { name: image, label: Cover image, type: image, options: { media: images } }
       - { name: body, label: Content, type: rich-text, options: { media: images } }
