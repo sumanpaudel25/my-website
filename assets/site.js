@@ -84,7 +84,7 @@
     pre.append(b)
   })
 
-  // Today's Nepali (Bikram Sambat) date on the home page, by Nepal time
+  // Today's Nepali (Bikram Sambat) date in the footer, by Nepal time
   const bsDates = document.querySelectorAll('.bs-date')
   if (bsDates.length) {
     // Days in each month from Baisakh to Chaitra (source: github.com/medic/bikram-sambat)
