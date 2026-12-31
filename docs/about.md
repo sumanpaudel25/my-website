@@ -33,9 +33,9 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ## Experience
 
-### Billing Engineer
+### ++Billing Engineer++
 
-*Kumar Shrestha Nirman Sewa*   
+*Kumar Shrestha Nirman Sewa*  
 *Sunigad Hydro Power Project (11.05 MW)*  
 *Jul 2024 – Present*
 
@@ -46,9 +46,9 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - Monitor quality requirements, structural compliance, site safety, and inspection documentation during construction.
 - Track material use and prepare daily and monthly progress information for project management.
 
-### Lecturer — Civil Engineering
+### ++Lecturer++
 
-*NBK Polytechnic College, Nepal*   
+*NBK Polytechnic College, Nepal*  
 *Sep 2021 – May 2024*
 
 - Taught Engineering Surveying, Engineering Drawing, Estimation and Costing, and AutoCAD to diploma-level students.
@@ -56,9 +56,9 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - Prepared course materials, assignments, technical examinations, and practical evaluation criteria.
 - Guided students on quantity-take-off work, architectural drafting, and professional engineering practices.
 
-### Civil Engineer
+### ++Civil Enginee++r
 
-*Abhyudaya Engineering Pvt. Ltd., Nepal*   
+*Abhyudaya Engineering Pvt. Ltd., Nepal*  
 *Jun 2021 – May 2024*
 
 - Prepared 2D and 3D architectural and structural drawings in AutoCAD and SketchUp for residential and commercial developments.
@@ -68,26 +68,26 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ## Skills
 
-### Quantity Surveying and Billing
+### ++Quantity Surveying and Billing++
 
 - Interim Payment Certificates (IPCs), running bills, and client-billing documentation.
 - BOQ preparation, quantity take-offs, measurement verification, estimation, and costing.
 - Material-quantity tracking and preparation of daily and monthly progress reports.
 
-### Software Skills
+### ++Software Skills++
 
 - AutoCAD 2D and 3D for drafting and modelling.
 - SketchUp for 3D architectural and structural modelling.
 - Microsoft Excel, Word, and PowerPoint for calculations, reports, documentation, and presentations.
 - Web designs
 
-### Construction Execution and Site Management
+### ++Construction Execution and Site Management++
 
 - Construction execution, site supervision, and coordination of civil works.
 - Quality control, inspection records, structural compliance, and site-safety management.
 - Coordination with supervisors, subcontractors, survey teams, and field workers.
 
-### Surveying, Communication, and Leadership
+### ++Surveying, Communication, and Leadership++
 
 - Engineering and field-surveying fundamentals.
 - Technical communication, team coordination, and cross-functional leadership.
@@ -95,20 +95,14 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ## Education
 
-### Bachelor of Civil Engineering
+### ++Bachelor of Civil Engineering++
 
 *Tribhuvan University, Institute of Engineering (IOE) · 2021*
 
 Aggregate percentage: **75.67%**
 
-### Intermediate Level in Science (+2)
+### ++Intermediate Level in Science (+2)++
 
 *Greenland College, Biratnagar, Morang, Nepal · 2016*
 
 Aggregate percentage: **82.40%**
-
-## Languages
-
-- Nepali — Native
-- English — Conversational / Fluent
-- Hindi — Conversational
