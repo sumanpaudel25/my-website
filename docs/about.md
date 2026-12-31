@@ -97,7 +97,7 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ### **Bachelor of Civil Engineering**
 
-*Tribhuvan University, Institute of Engineering (IOE) · 2021*
+*Tribhuvan University, Institute of Engineering · 2021*
 
 Aggregate percentage: 75.67%
 
