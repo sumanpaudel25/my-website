@@ -564,7 +564,12 @@ const contactLinkMarkup = l => {
   if (type === 'whatsapp') { title = 'WhatsApp'; detail = l.label || '@sumanpaudel25' }
   if (type === 'email') { title = 'Send an email'; detail = href.replace(/^mailto:/i, '') }
   if (type === 'website') { title = l.label || 'sumanpdl.com.np'; detail = 'Website' }
-  if (type === 'linkedin' || type === 'facebook' || type === 'telegram') title = l.label || type
+  if (type === 'linkedin' || type === 'facebook' || type === 'telegram') {
+    title = { linkedin: 'LinkedIn', facebook: 'Facebook', telegram: 'Telegram' }[type]
+    // Username is the last part of the profile link, so it stays right when the link is edited
+    const user = href.split(/[?#]/)[0].replace(/\/+$/, '').split('/').pop()
+    detail = user && !user.endsWith('.php') ? '@' + user.replace(/^@/, '') : ''
+  }
   const external = /^https?:/i.test(href) ? ' target="_blank" rel="noopener me"' : ''
   const accessible = [title, detail].filter(Boolean).join(': ')
   return '<li><a class="contact-link" href="' + esc(href) + '"' + external + ' aria-label="' + esc(accessible) + '"><span class="contact-link-icon">' + contactIconMarkup(type) + '</span><span class="contact-link-copy"><strong>' + esc(title) + '</strong>' + (detail ? '<small>' + esc(detail) + '</small>' : '') + '</span></a></li>'
