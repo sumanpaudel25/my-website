@@ -530,6 +530,45 @@ const aboutSections = html => html.split(/(?=<h2[ >])/).map(part => {
   const inner = rest.includes('<h3') ? rest.split(/(?=<h3[ >])/).filter(x => x.trim()).map(x => `<div class="role">${x}</div>`).join('') : rest
   return `<section class="ab">${head}<div>${inner}</div></section>`
 }).join('')
+const contactType = l => {
+  const href = String(l.url || '').toLowerCase()
+  const hint = String(l.icon || '').toLowerCase()
+  if (href.startsWith('tel:') || hint.includes('phone')) return 'phone'
+  if (href.startsWith('mailto:') || hint.includes('envelope') || hint.includes('email')) return 'email'
+  if (href.includes('wa.me') || hint.includes('whatsapp')) return 'whatsapp'
+  if (href.includes('linkedin') || hint.includes('linkedin')) return 'linkedin'
+  if (href.includes('facebook') || hint.includes('facebook')) return 'facebook'
+  if (href.includes('telegram') || hint.includes('telegram')) return 'telegram'
+  if (href.includes('sumanpdl.com.np') || hint.includes('website') || hint.includes('globe')) return 'website'
+  return 'link'
+}
+const contactIconMarkup = type => {
+  const paths = {
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.92a16 16 0 0 0 6 6l1.29-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92Z"/>',
+    whatsapp: '<path d="M20.2 11.5a8.2 8.2 0 0 1-12.1 7.2L3 20l1.3-4.8a8.2 8.2 0 1 1 15.9-3.7Z"/><path d="M8.8 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4 0 .5l-.5.6c-.2.2-.2.3-.1.5.4.7 1 1.3 1.7 1.7.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.5.7c.3.1.4.2.4.4 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.3-.9-3.4-1.9-1.2-1-2-2.3-2.2-3.3-.1-.7.1-1.4.5-1.9Z"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    linkedin: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7.2v.1M12 17v-4a3 3 0 0 1 6 0v4M12 10v7"/>',
+    facebook: '<path d="M14.2 21v-8.2H17l.4-3h-3.2V8c0-.9.3-1.5 1.6-1.5h1.7V3.8c-.3 0-1.4-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.4v1.7H8v3h2.8V21"/>',
+    telegram: '<path d="m22 3-7 18-4.1-7.9L3 9.5 22 3Z"/><path d="m10.9 13.1 5.2-4.7"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>'
+  }
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (paths[type] || paths.link) + '</svg>'
+}
+const contactLinkMarkup = l => {
+  const href = String(l.url || '')
+  const type = contactType(l)
+  let title = l.label || href
+  let detail = ''
+  if (type === 'phone') { title = 'Phone'; detail = l.label || href.replace(/^tel:/, '') }
+  if (type === 'whatsapp') { title = 'WhatsApp'; detail = l.label || '@sumanpaudel25' }
+  if (type === 'email') { title = 'Send an email'; detail = href.replace(/^mailto:/i, '') }
+  if (type === 'website') { title = l.label || 'sumanpdl.com.np'; detail = 'Website' }
+  if (type === 'linkedin' || type === 'facebook' || type === 'telegram') title = l.label || type
+  const external = /^https?:/i.test(href) ? ' target="_blank" rel="noopener me"' : ''
+  const accessible = [title, detail].filter(Boolean).join(': ')
+  return '<li><a class="contact-link" href="' + esc(href) + '"' + external + ' aria-label="' + esc(accessible) + '"><span class="contact-link-icon">' + contactIconMarkup(type) + '</span><span class="contact-link-copy"><strong>' + esc(title) + '</strong>' + (detail ? '<small>' + esc(detail) + '</small>' : '') + '</span></a></li>'
+}
 const blogBody = (e, { back, extra = '', after = '' }) => {
   const markdown = e.content.replace(/<script setup>[\s\S]*?<\/script>/g, '')
   const headings = marked.lexer(markdown).filter(token => token.type === 'heading' && token.depth >= 1 && token.depth <= 3)
@@ -555,12 +594,8 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const isAbout = e.out === 'about.html'
   const share = isEditorial ? "<div class=\"share-page\" aria-label=\"Share this page\"><span class=\"share-label\">Share this page</span><div class=\"share-icons\"><a class=\"share-action facebook\" data-share=\"facebook\" href=\"#\" aria-label=\"Share on Facebook\" title=\"Facebook\"><i class=\"fa-brands fa-facebook-f\" aria-hidden=\"true\"></i></a><a class=\"share-action x-twitter\" data-share=\"x\" href=\"#\" aria-label=\"Share on X\" title=\"X\"><i class=\"fa-brands fa-x-twitter\" aria-hidden=\"true\"></i></a><a class=\"share-action linkedin\" data-share=\"linkedin\" href=\"#\" aria-label=\"Share on LinkedIn\" title=\"LinkedIn\"><i class=\"fa-brands fa-linkedin-in\" aria-hidden=\"true\"></i></a><a class=\"share-action whatsapp\" data-share=\"whatsapp\" href=\"#\" aria-label=\"Share on WhatsApp\" title=\"WhatsApp\"><i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i></a><a class=\"share-action telegram\" data-share=\"telegram\" href=\"#\" aria-label=\"Share on Telegram\" title=\"Telegram\"><i class=\"fa-brands fa-telegram\" aria-hidden=\"true\"></i></a><button class=\"share-action native-share\" data-share=\"native\" type=\"button\" aria-label=\"Share this page\" title=\"Share\"><i class=\"fa-solid fa-share-nodes\" aria-hidden=\"true\"></i></button></div><span class=\"share-feedback\" aria-live=\"polite\"></span></div>" : ''
   const social = isAbout ? (e.social || []).filter(l => l && l.url) : []
-  const link = (l, inner, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener me"' : ''}>${inner}</a>`
-  const mail = social.find(l => l.url.startsWith('mailto:'))
-  const chat = social.find(l => l.url.includes('wa.me'))
-  const contactLinks = social.filter(l => !l.url.startsWith(host))
-  const rows = contactLinks.filter(l => l !== mail && l !== chat).map(l => '<li>' + link(l, '<span>' + esc(l.label || l.url) + '</span>') + '</li>').join('')
-  const contact = social.length ? '<section class="contact" id="contact"><div><h2>Get in touch</h2><p>Have a question, an engineering idea or a project to discuss? Feel free to reach out. I would be happy to connect.</p><div class="actions">' + (mail ? link(mail, 'Send an email', 'button') : '') + (chat ? link(chat, 'WhatsApp', 'button ghost') : '') + '</div></div><ul>' + rows + '</ul></section>' : ''
+  const contactLinks = social.map(contactLinkMarkup).join('')
+  const contact = social.length ? '<section class="contact" id="contact"><div class="contact-intro"><h2>Get in touch</h2><p>Have a question, an engineering idea or a project to discuss? Feel free to reach out. I would be happy to connect.</p></div><ul class="contact-links">' + contactLinks + '</ul></section>' : ''
   const summary = e.description && !isAbout ? `<p class="lead">${esc(e.description)}</p>` : ''
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
