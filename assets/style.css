@@ -776,6 +776,7 @@ article>h1,.blog-article>h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);l
 .blog-article .prose h1+*,.blog-article .prose h2+*,.blog-article .prose h3+*,.blog-article .prose h4+*{margin-top:0}
 .about-head{padding:0 0 20px}
 .about-prose{margin-top:18px}
+.about-prose > .ab-intro{font-size:.96rem;line-height:1.72}
 .ab{margin-top:24px;padding-top:14px}
 .role{margin-bottom:14px}
 .role ul{margin-top:6px;line-height:1.6}
