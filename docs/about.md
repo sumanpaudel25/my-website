@@ -39,7 +39,7 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 ### Billing Engineer
 
 *Kumar Shrestha Nirman Sewa*   
-*Sunigad Hydro Power Project (11.05 MW), Bajhang, Nepal*   
+*Sunigad Hydro Power Project (11.05 MW)*  
 *Jul 2024 – Present*
 
 - Prepare running bills, Interim Payment Certificates (IPCs), quantity estimates, and measurement-verification documents for client billing.
