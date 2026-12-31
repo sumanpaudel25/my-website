@@ -215,7 +215,7 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 ${body}
 </main>
 <footer class="wrap foot">
-  <div class="foot-copyright"><p>© ${new Date().getFullYear()} ${esc(settings.name)}${settings.note ? `. ${esc(settings.note)}` : ''}</p><a class="foot-rss" href="/feed.xml">RSS</a></div>
+  <div class="foot-copyright"><p class="bs-date" lang="ne" hidden></p><p class="foot-owner">© ${new Date().getFullYear()} ${esc(settings.name)}${settings.note ? `. ${esc(settings.note)}` : ''}</p></div>
   <p>${[
     settings.email && `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`,
     ...(settings.links || []).filter(l => l && l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label || l.url)}</a>`)
@@ -319,7 +319,7 @@ page('index.html', {
   body: `<section class="hero">
   <div>
     <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
-    <p class="bs-date" id="bs-date" lang="ne" hidden></p>
+    <p class="bs-date" lang="ne" hidden></p>
   </div>
   <div>
     <p class="lead">${esc(home.intro || '')}</p>

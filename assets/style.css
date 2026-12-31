@@ -653,8 +653,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .foot .foot-nav{display:none}
 .foot-copyright{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
 .foot-copyright p{margin:0}
-.foot-rss{margin-left:auto;color:var(--soft);font-size:.85rem;text-decoration:none}
-.foot-rss:hover{color:var(--blue);text-decoration:underline}
+.foot-copyright{flex-wrap:wrap}
+.foot-copyright .foot-owner{margin-left:auto;text-align:right}
 
 
 /* Fade the back-to-top control away one second after scrolling stops */
@@ -796,3 +796,6 @@ article>h1,.blog-article>h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);l
 /* Home page: Nepali date under the welcome heading */
 .hero .bs-date{margin:14px 0 0;font-size:1.6rem;font-weight:700;color:#8b0000}
 :root[data-theme="dark"] .hero .bs-date{color:#e57373}
+
+/* Footer: room for the back-to-top button below the date and name */
+.foot{padding-bottom:84px}

@@ -85,8 +85,8 @@
   })
 
   // Today's Nepali (Bikram Sambat) date on the home page, by Nepal time
-  const bsDate = document.getElementById('bs-date')
-  if (bsDate) {
+  const bsDates = document.querySelectorAll('.bs-date')
+  if (bsDates.length) {
     // Days in each month from Baisakh to Chaitra (source: github.com/medic/bikram-sambat)
     const years = {
       2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
@@ -110,8 +110,8 @@
       const lengths = years[year]
       while (m < 12 && days >= lengths[m]) days -= lengths[m++]
       if (m < 12) {
-        bsDate.textContent = `${digits(year)} ${months[m]} ${digits(days + 1)}, ${weekdays[now.getUTCDay()]}`
-        bsDate.hidden = false
+        const text = `${digits(year)} ${months[m]} ${digits(days + 1)}, ${weekdays[now.getUTCDay()]}`
+        bsDates.forEach(el => { el.textContent = text; el.hidden = false })
         break
       }
     }
