@@ -173,8 +173,8 @@ ${sized ? '<meta property="og:image:width" content="1200">\n<meta property="og:i
 <script type="application/ld+json">${json(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap"></noscript>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
@@ -303,34 +303,44 @@ const iconClass = name => {
   return /^fa-[a-z0-9-]+$/.test(candidate) ? candidate : 'fa-folder'
 }
 const iconMarkup = name => `<i class="fa-solid ${iconClass(name)}" aria-hidden="true"></i>`
-const tiles = categories.map(c => ({ ...c, count: resources.filter(r => groupOf(r).id === c.id).length }))
-  .filter(c => c.count)
-  .map(c => `<a href="/resources/#${encodeURIComponent(c.id)}"><span class="ico">${iconMarkup(c.icon)}</span><span><strong>${esc(c.name)}</strong><small>${c.count} ${c.count === 1 ? 'item' : 'items'}</small></span></a>`).join('')
-const meet = aboutData.summary ? `<section class="meet sheet">
-  ${aboutData.image ? `<img src="${esc(encodeURI(optimized(aboutData.image, 400)))}" alt="${esc(settings.name)}" width="160" height="160" loading="lazy">` : ''}
-  <div><h2>About me</h2><p>${esc(aboutData.summary)}</p>
-  <p class="actions"><a class="button" href="/about">See my experience</a><a class="button ghost" href="/about#contact">Get in touch</a></p></div>
-</section>` : ''
+const trussVersion = createHash('sha1').update(readFileSync('assets/truss.js')).digest('hex').slice(0, 8)
+const readout = [['Largest tension', 't-max', 'tension'], ['Largest compression', 'c-max', 'compression'], ['Left support', 'r-left', ''], ['Right support', 'r-right', '']]
+  .map(([label, id, tone]) => `<div${tone ? ` class="${tone}"` : ''}><dt>${label}</dt><dd id="${id}">0 kN</dd></div>`).join('')
+const bridge = `<figure class="bridge">
+  <svg id="truss" viewBox="0 0 1080 232" role="img" aria-label="A 40 metre steel truss bridge. Member colours show tension and compression as a 100 kN load moves across."></svg>
+  <input id="load" type="range" min="0" max="40" step="0.1" value="14" aria-label="Position of the load on the bridge">
+  <dl>${readout}</dl>
+  <figcaption>Move across the bridge to shift a 100 kN load. This 40 m Pratt truss is solved joint by joint, including 10 kN of its own weight at each deck joint.</figcaption>
+</figure>`
+const row = (href, name, text, meta) => `<li><a href="${href}"><h3>${esc(name)}</h3><p>${esc(text || '')}</p><span>${esc(meta)}</span></a></li>`
+const [lead, ...more] = posts
 page('index.html', {
   title: 'Home', description: home.description,
-  body: `<section class="hero sheet">
+  script: `<script src="/truss.js?v=${trussVersion}" defer></script>`,
+  body: `<section class="opening">
   <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
-  <div>
+  <div class="opening-text">
     <p class="lead">${esc(home.intro || '')}</p>
-    <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button ghost" href="/blog/">Read the blog</a></p>
-    <button class="hero-search" type="button" data-find>${ui.search}<span>Search tools, sheets and articles</span></button>
+    <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button ghost" href="/about">About me</a></p>
   </div>
 </section>
+${bridge}
+<section class="band">
+  <div class="band-head"><h2>Resources</h2><a href="/resources/">View all</a><button type="button" class="text-search" data-find>Search the site</button></div>
+  ${resources.length ? `<ul class="index">${resources.slice(0, 5).map(r => row(r.url, r.title, r.description, groupOf(r).name)).join('')}</ul>` : '<p>The first files are on the way.</p>'}
+</section>
+${lead ? `<section class="band">
+  <div class="band-head"><h2>Writing</h2><a href="/blog/">View all</a></div>
+  <div>
+    <a class="feature" href="${lead.url}"><img src="${esc(encodeURI(thumb(lead.image || '/og/default.jpg', 900)))}" alt="" loading="lazy" decoding="async"><h3>${esc(lead.title)}</h3><p>${esc(lead.description || '')}</p></a>
+    <ul class="index">${more.slice(0, 3).map(p => row(p.url, p.title, p.description, day(p.date))).join('')}</ul>
+  </div>
+</section>` : ''}
 <figure class="visual">${visual}</figure>
-${tiles ? `<nav class="tiles" aria-label="Resource categories">${tiles}</nav>` : ''}
-<div class="columns">
-  <section>
-    <div class="sec-head"><h2>Recently Added Resources</h2><a href="/resources/" aria-label="View all resources">View all</a></div>
-    ${resources.length ? `<ul class="register">${resources.slice(0, 5).map(r => `<li><a class="with-media" href="${r.url}"><span class="ico" title="${esc(groupOf(r).name)}">${iconMarkup(groupOf(r).icon)}</span><span><span class="name">${esc(r.title)}</span>${r.description ? `<span class="desc">${esc(r.description)}</span>` : ''}</span></a></li>`).join('')}</ul>` : '<p>The first files are on the way.</p>'}
-  </section>
-  ${posts.length ? `<section><div class="sec-head"><h2>Newest Articles for You</h2><a href="/blog/" aria-label="View all articles">View all</a></div>${`<ul class="register">${posts.slice(0, 4).map(p => `<li><a class="with-media" href="${p.url}"><img class="thumb" src="${esc(encodeURI(thumb(p.image || '/og/default.jpg', 240)))}" alt="" width="72" height="54" loading="lazy" decoding="async"><span><span class="name">${esc(p.title)}</span>${p.description ? `<span class="desc">${esc(p.description)}</span>` : ''}</span></a></li>`).join('')}</ul>`}</section>` : ''}
-</div>
-${meet}`
+${aboutData.summary ? `<section class="meet">
+  ${aboutData.image ? `<img src="${esc(encodeURI(optimized(aboutData.image, 400)))}" alt="${esc(settings.name)}" width="180" height="220" loading="lazy">` : ''}
+  <div><p>${esc(aboutData.summary)}</p><p class="actions"><a class="button ghost" href="/about#contact">Get in touch</a></p></div>
+</section>` : ''}`
 })
 
 // Resources index: category menu, search, and one row per resource
@@ -532,15 +542,13 @@ const tocSlug = value => String(value || '')
   .replace(/[^\w\s-]/g, '')
   .replace(/\s+/g, '-')
   .replace(/-+/g, '-')
-// About page: "##" sections with "###" entries become timelines, those with only a list become cards
+// About page: each "##" heading sits in the margin beside its content; "###" entries become ruled rows
 const aboutSections = html => html.split(/(?=<h2[ >])/).map(part => {
   if (!part.startsWith('<h2')) return `<div class="ab-intro">${part}</div>`
-  if (part.includes('<h3')) {
-    const [head, ...entries] = part.split(/(?=<h3[ >])/)
-    return `<section>${head}<ol class="timeline">${entries.map(x => `<li>${x}</li>`).join('')}</ol></section>`
-  }
-  // A closing paragraph stays outside the card grid
-  return `<section class="skills">${part}</section>`
+  const head = part.slice(0, part.indexOf('</h2>') + 5)
+  const rest = part.slice(head.length)
+  const inner = rest.includes('<h3') ? rest.split(/(?=<h3[ >])/).filter(x => x.trim()).map(x => `<div class="role">${x}</div>`).join('') : rest
+  return `<section class="ab">${head}<div>${inner}</div></section>`
 }).join('')
 const blogBody = (e, { back, extra = '', after = '' }) => {
   const markdown = e.content.replace(/<script setup>[\s\S]*?<\/script>/g, '')
@@ -572,7 +580,7 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   return `<div class="${isEditorial ? 'blog-layout' : 'entry-layout'}">
 <article${isEditorial ? ' class="blog-article"' : ''}>
 ${isBlog ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">Blog</a><span aria-hidden="true">›</span><a href="/blog/#${encodeURIComponent(blogCategory.id)}">${esc(blogCategory.name)}</a></nav>` : isResource ? `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">›</span><a href="/resources/#${encodeURIComponent(resourceCategory.id)}">${esc(resourceCategory.name)}</a></nav>` : back ? `<p class="back"><a href="${back[0]}"><span class="back-icon" aria-hidden="true">&lt;</span> <span class="back-label">${back[1]}</span></a></p>` : ''}
-${isAbout ? `<header class="about-head sheet"><h1>${esc(e.title)}</h1>${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}<div class="about-meta">${e.role ? `<p>${esc(e.role)}</p>` : ''}${e.location ? `<p class="where"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(e.location)}</p>` : ''}<p class="actions"><a class="button" href="#contact">Get in touch</a><a class="button ghost" href="#work-experience">Work experience</a></p></div></header>` : `<h1>${esc(e.title)}</h1>`}
+${isAbout ? `<header class="about-head">${e.image ? `<img class="about-photo" src="${esc(encodeURI(optimized(e.image, 400)))}" alt="${esc(e.title || 'About')}, civil engineer from Nepal">` : ''}<div><h1>${esc(e.title)}</h1><p>${[e.role, e.location].filter(Boolean).map(esc).join(', ')}</p><p class="actions"><a class="button" href="#contact">Get in touch</a></p></div></header>` : `<h1>${esc(e.title)}</h1>`}
 ${!isBlog && day(e.date) ? `<p class="date">${day(e.date)}</p>` : ''}
 ${isBlog ? `<p class="date">By <a href="/about">${esc(authorOf(e))}</a>${day(e.date) ? ` on <time datetime="${new Date(e.date).toISOString().slice(0, 10)}">${day(e.date)}</time>` : ''}</p>` : ''}
 
