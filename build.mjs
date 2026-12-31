@@ -7,6 +7,17 @@ import { marked } from 'marked'
 import sharp from 'sharp'
 
 marked.setOptions({ gfm: true, breaks: false })
+// The editor saves underline as ++text++
+marked.use({ extensions: [{
+  name: 'underline',
+  level: 'inline',
+  start(src) { const i = src.indexOf('++'); return i < 0 ? undefined : i },
+  tokenizer(src) {
+    const match = /^\+\+(?=[^\s+])([\s\S]*?[^\s+])\+\+(?!\+)/.exec(src)
+    if (match) return { type: 'underline', raw: match[0], tokens: this.lexer.inlineTokens(match[1]) }
+  },
+  renderer(token) { return `<u>${this.parser.parseInline(token.tokens)}</u>` }
+}] })
 
 const basePath = process.env.SITE_BASE_PATH || ''
 const host = (process.env.SITE_URL || 'https://sumanpdl.com.np').replace(/\/$/, '') + basePath
@@ -579,10 +590,10 @@ const blogBody = (e, { back, extra = '', after = '' }) => {
   const headings = marked.lexer(markdown).filter(token => token.type === 'heading' && token.depth >= 1 && token.depth <= 3)
   const used = new Map()
   const headingItems = headings.map(token => {
-    const base = tocSlug(token.text) || 'section'
+    const base = tocSlug(token.text.replace(/\+\+/g, '')) || 'section'
     const count = used.get(base) || 0
     used.set(base, count + 1)
-    return { id: count ? `${base}-${count + 1}` : base, text: token.text, depth: token.depth }
+    return { id: count ? `${base}-${count + 1}` : base, text: token.text.replace(/\+\+([^\n]+?)\+\+/g, '$1'), depth: token.depth }
   })
   let headingIndex = 0
   const contentHtml = marked.parse(markdown).replace(/<img src="(\/images\/[^"]+)"/g, (_, src) => `<img src="${optimized(src, 1360)}" data-file="${esc(fileName(src))}"`).replace(/<img /g, '<img loading="lazy" decoding="async" ').replace(/<h([123])([^>]*)>([\s\S]*?)<\/h[123]>/g, (match, level, attrs, inner) => {

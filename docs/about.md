@@ -56,7 +56,7 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - Prepared course materials, assignments, technical examinations, and practical evaluation criteria.
 - Guided students on quantity-take-off work, architectural drafting, and professional engineering practices.
 
-### ++Civil Enginee++r
+### ++Civil Engineer++
 
 *Abhyudaya Engineering Pvt. Ltd., Nepal*  
 *Jun 2021 – May 2024*

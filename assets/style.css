@@ -784,7 +784,3 @@ article>h1,.blog-article>h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);l
 
 
 .article-author,.article-author strong,.article-author u{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-
-/* About page: underlined section headings and clearer divider lines */
-.prose .ab>h2{justify-self:start;align-self:start;padding-bottom:4px;border-bottom:2px solid var(--ink)}
-.about-head,.about-prose .ab{border-color:color-mix(in srgb,var(--ink) 32%,transparent)}
