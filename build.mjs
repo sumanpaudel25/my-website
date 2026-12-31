@@ -70,7 +70,7 @@ const OTHER = { id: 'other', name: 'Other', icon: 'Folder' }
 const groupOf = r => categories.find(c => c.id === slugOf(r.category)) || categories.find(c => slugOf(c.name) === slugOf(r.category)) || OTHER
 const groups = [...categories, ...(resources.some(r => groupOf(r) === OTHER) ? [OTHER] : [])]
 
-const nav = [['/', 'Home'], ['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About'],
+const nav = [['/', 'Home'], ['/resources/', 'Resources'], ['/blog/', 'Blog'], ['/about', 'About Me'],
   ...pages.filter(p => p.menu).map(p => [p.url, p.title])]
 
 const stroke = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
