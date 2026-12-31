@@ -2,8 +2,8 @@
 title: Er. Suman Paudel
 role: Registered Engineer — Nepal Engineering Council (NEC)
 description: >-
-  Er. Suman Paudel is a Nepal Engineering Council–registered Civil Engineer
-  with more than four years of experience in hydropower construction, quantity
+  Er. Suman Paudel is a Nepal Engineering Council–registered Civil Engineer with
+  more than four years of experience in hydropower construction, quantity
   surveying and billing, architectural and structural drafting, and civil
   engineering education.
 image: /images/er-suman-paudel.jpeg
@@ -38,7 +38,9 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ### Billing Engineer
 
-*Kumar Shrestha Nirman Sewa — Sunigad Hydro Power Project (11.05 MW), Bajhang, Nepal · Jul 2024 – Present*
+*Kumar Shrestha Nirman Sewa*   
+*Sunigad Hydro Power Project (11.05 MW), Bajhang, Nepal*   
+*Jul 2024 – Present*
 
 - Prepare running bills, Interim Payment Certificates (IPCs), quantity estimates, and measurement-verification documents for client billing.
 - Carry out quantity take-offs and verify site measurements against drawings and executed work.
@@ -49,7 +51,8 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ### Lecturer — Civil Engineering
 
-*NBK Polytechnic College, Nepal · Sep 2021 – May 2024*
+*NBK Polytechnic College, Nepal*   
+*Sep 2021 – May 2024*
 
 - Taught Engineering Surveying, Engineering Drawing, Estimation and Costing, and AutoCAD to diploma-level students.
 - Conducted practical laboratory sessions, field-survey workshops, and computer-aided drafting exercises.
@@ -58,7 +61,8 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ### Civil Engineer
 
-*Abhyudaya Engineering Pvt. Ltd., Nepal · Jun 2021 – May 2024*
+*Abhyudaya Engineering Pvt. Ltd., Nepal*   
+*Jun 2021 – May 2024*
 
 - Prepared 2D and 3D architectural and structural drawings in AutoCAD and SketchUp for residential and commercial developments.
 - Assisted with structural-analysis coordination, client consultations, and aligning designs with site requirements.
@@ -73,11 +77,12 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 - BOQ preparation, quantity take-offs, measurement verification, estimation, and costing.
 - Material-quantity tracking and preparation of daily and monthly progress reports.
 
-### Software and Technical Drafting
+### Software Skills
 
-- AutoCAD for 2D construction drawings, drafting, and site-condition revisions.
+- AutoCAD 2D and 3D for drafting and modelling.
 - SketchUp for 3D architectural and structural modelling.
 - Microsoft Excel, Word, and PowerPoint for calculations, reports, documentation, and presentations.
+- Web designs
 
 ### Construction Execution and Site Management
 
@@ -95,7 +100,7 @@ My work includes preparing running bills and Interim Payment Certificates (IPCs)
 
 ### Bachelor of Civil Engineering
 
-*Tribhuvan University, Institute of Engineering (IOE), Dharan, Nepal · 2021*
+*Tribhuvan University, Institute of Engineering (IOE) · 2021*
 
 Aggregate percentage: **75.67%**
 
@@ -104,12 +109,6 @@ Aggregate percentage: **75.67%**
 *Greenland College, Biratnagar, Morang, Nepal · 2016*
 
 Aggregate percentage: **82.40%**
-
-### School Leaving Certificate (SLC)
-
-*Raising Secondary School, Sijuwa, Morang, Nepal · 2014*
-
-Aggregate percentage: **84.75%**
 
 ## Languages
 
