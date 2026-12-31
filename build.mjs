@@ -320,7 +320,7 @@ page('index.html', {
   <h1>${esc(home.heading || 'Namaste, I’m Suman.')}</h1>
   <div>
     <p class="lead">${esc(home.intro || '')}</p>
-    <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button ghost" href="/blog/">Read the blog</a></p>
+    <p class="actions"><a class="button" href="/resources/">${esc(home.button || 'Browse resources')}</a><a class="button red" href="/blog/">Read the blog</a></p>
     <button class="hero-search" type="button" data-find>${ui.search}<span>Search tools, sheets and articles</span></button>
   </div>
 </section>
